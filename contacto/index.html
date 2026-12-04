@@ -1,1 +1,53 @@
-hola
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN | Contacto</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main class="main">
+  <!-- --- TITULO --- -->
+  <h1>Contacto</h1>
+  <p class="sub">Escribime y hoy mismo empezamos tu diseño. Respondemos en el día.</p>
+
+  <!-- --- BOTONES GRANDES --- -->
+  <div class="contact-box">
+    <!-- --- WHATSAPP --- -->
+    <!-- --- Para cambiar tu numero, cambia solo: 5491100000000 --- -->
+    <a class="contact-item" href="https://wa.me/5491100000000?text=Hola%20Riqsin!%20Quiero%20mi%20cartel%20NFC" target="_blank">💬 WhatsApp → Pedir cartel</a>
+
+    <!-- --- IG --- -->
+    <!-- --- Para cambiar tu usuario, cambia solo: riqsin --- -->
+    <a class="contact-item" href="https://instagram.com/riqsin" target="_blank">📸 IG @riqsin → Ver trabajos</a>
+
+    <!-- --- MAIL --- -->
+    <a class="contact-item" href="mailto:hola@riqsin.com.ar">✉️ hola@riqsin.com.ar → Mandar mail</a>
+
+    <!-- --- INFO --- -->
+    <div class="contact-item">📍 Envíos a todo Argentina • Retiro en zona sur coordinando por WhatsApp</div>
+    <div class="contact-item">⏰ Respondemos en el día • Sin seña para diseñar • Diseño en 24hs</div>
+  </div>
+
+  <!-- --- FORMULARIO RAPIDO --- -->
+  <!-- --- Esto no manda mail solo, abre WhatsApp con lo que escribiste --- -->
+  <div class="form-contacto">
+    <h2>Dejame tu idea acá y te escribimos</h2>
+    <label>¿Qué cartel querés?<input id="c-producto" type="text" placeholder="Ej: Cartel de pareja"></label>
+    <label>Tu nombre<input id="c-nombre" type="text" placeholder="Ej: Kevin"></label>
+    <label>Tu idea / canción<textarea id="c-mensaje" rows="3" placeholder="Ej: Quiero el de pareja con nuestra canción..."></textarea></label>
+    <a id="c-btn" class="btn-primary" href="#" target="_blank">Mandarlo por WhatsApp →</a>
+  </div>
+
+</main>
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
+<script>
+  // --- Esto arma el mensaje de WhatsApp con lo que escribiste arriba ---
+  const btn = document.getElementById("c-btn");
+  btn.onclick = () => {
+    const prod = document.getElementById("c-producto").value || "Cartel NFC";
+    const nom = document.getElementById("c-nombre").value || "Hola";
+    const msg = document.getElementById("c-mensaje").value || "";
+    const texto = `Hola Riqsin! Soy ${nom}. Quiero: ${prod}. Idea: ${msg}`;
+    btn.href = `https://wa.me/5491100000000?text=${encodeURIComponent(texto)}`;
+  };
+</script>
+</body>
+</html>

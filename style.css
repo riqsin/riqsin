@@ -184,18 +184,6 @@ h1 em{color:#ff8c00;font-style:normal}
 .mascota-card p{color:#bbb;margin:8px 0}
 
 /* ================================================== */
-/* --- 9. PAGINA: CONTACTO - contacto/index.html --- */
-/* --- Solo afecta a Contacto --- */
-/* ================================================== */
-
-.contact-box{display:flex;flex-direction:column;gap:12px}
-.contact-item{
-  background:#1a1a1a;border:1px solid #2a2a2a;
-  padding:16px;border-radius:14px;display:block;
-  color:#fff;text-decoration:none
-}
-
-/* ================================================== */
 /* --- 10. PAGINA: TERMINOS - terminos/index.html --- */
 /* --- Solo afecta a Terminos y Condiciones --- */
 /* ================================================== */
@@ -328,4 +316,26 @@ h1 em{color:#ff8c00;font-style:normal}
   .titulo-gigante{font-size:62px}
   .hero-btns{justify-content:center}
   .descripcion{margin:auto}
+}
+
+
+/* ================================================== */
+/* --- PAGINA: CONTACTO - contacto/index.html --- */
+/* ================================================== */
+
+.contact-box{display:flex;flex-direction:column;gap:12px}
+.contact-item{
+  background:#1a1a1a;border:1px solid #2a2a2a;
+  padding:16px;border-radius:14px;display:block;
+  color:#fff;text-decoration:none
+}
+.form-contacto{
+  background:#1a1a1a;border-radius:16px;
+  padding:20px;margin-top:20px;
+  display:flex;flex-direction:column;gap:12px
+}
+.form-contacto label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+.form-contacto input,.form-contacto textarea{
+  padding:12px;border-radius:10px;
+  border:1px solid #333;background:#0f0f0f;color:#fff
 }
