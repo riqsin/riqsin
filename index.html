@@ -3,26 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIQSIN | Inicio</title>
-<link rel="stylesheet" href="style.css">
+<title>RIQSIN | NFC - Tecnología para conectar</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<div id="sidebar-container"></div>
+<!-- ================================================== -->
+<!-- --- 1. PORTADA - LO PRIMERO QUE SE VE --- -->
+<!-- ================================================== -->
 
 <main class="main">
-  <span class="badge">🔥 NFC • HECHO EN ARGENTINA</span>
-  <h1>Tu canción favorita,<br><em>en tu pared.</em></h1>
-  <p>Carteles personalizados con chip NFC. Apoyás el celu y suena tu tema.</p>
-  <div class="hero-btns">
-    <a class="btn-primary" href="personalizar.html">Personalizar el mío →</a>
-    <a class="btn-secondary" href="productos.html">Ver productos</a>
-  </div>
+
+  <section class="portada">
+
+    <!-- --- LADO IZQUIERDO: TEXTO GRANDE --- -->
+    <div class="portada-texto">
+      <!-- --- TITULO GRANDE --- -->
+      <h1 class="titulo-gigante">NFC<br><span>RIQSIN</span></h1>
+
+      <!-- --- SUBTITULO ABAJO DEL TITULO --- -->
+      <p class="subtitulo">Tecnología para conectar.</p>
+      <p class="descripcion">Carteles personalizados con chip NFC. Apoyás el celu y suena tu canción, tu video o tu mensaje. Sin apps, sin QR.</p>
+
+      <!-- --- BOTONES --- -->
+      <!-- --- BOTON 1: va a Productos --- -->
+      <!-- --- BOTON 2: va a Contacto --- -->
+      <div class="hero-btns">
+        <a class="btn-primary" href="/productos/">Productos →</a>
+        <a class="btn-secondary" href="/contacto/">Contacto</a>
+      </div>
+
+      <!-- --- DATITOS ABAJO DE LOS BOTONES --- -->
+      <p class="mini-datos">✔ Sin app &nbsp; ✔ iPhone y Android &nbsp; ✔ Hecho en Argentina</p>
+    </div>
+
+    <!-- --- LADO DERECHO: CELULAR GIGANTE CON ANIMACION --- -->
+    <!-- --- Es solo CSS, no es una foto --- -->
+    <div class="portada-celu">
+      <div class="celu">
+        <div class="celu-notch"></div>
+        <div class="celu-pantalla">
+          <p class="celu-label">RIQSIN</p>
+          <p class="celu-cancion">🎵 Tu canción sonando...</p>
+          <div class="celu-onda onda-1"></div>
+          <div class="celu-onda onda-2"></div>
+          <div class="celu-onda onda-3"></div>
+          <p class="celu-nfc">📱 NFC</p>
+        </div>
+        <!-- --- EL CARTEL CHIQITO ATRAS DEL CELU --- -->
+        <div class="celu-cartel">❤️<br><span>TU CARTEL</span></div>
+      </div>
+      <p class="celu-texto-abajo">Apoyás el celu y conecta solo</p>
+    </div>
+
+  </section>
+
+  <!-- ================================================== -->
+  <!-- --- 2. PREGUNTAS - QUE ES NFC Y ESAS COSAS --- -->
+  <!-- --- Si queres agregar una pregunta, copia un <details> entero --- -->
+  <!-- ================================================== -->
+
+  <section class="preguntas">
+    <h2 class="title">Preguntas que nos hacen siempre</h2>
+    <p class="sub">Si tenés otra duda, escribinos por WhatsApp.</p>
+
+    <!-- --- PREGUNTA 1 --- -->
+    <details>
+      <summary>¿Qué es un NFC?</summary>
+      <p>Es un chip chiquito que está adentro del cartel. Cuando acercás tu celular, el chip le manda un link al celu y abre lo que programamos: tu canción, tu video, tu foto o tu mensaje. Es la misma tecnología que usás para pagar con el celu.</p>
+    </details>
+
+    <!-- --- PREGUNTA 2 --- -->
+    <details>
+      <summary>¿Necesito una app para que ande?</summary>
+      <p>No. No necesitás ninguna app, ni QR, ni contraseña. Solo acercás el celu y anda. Funciona con iPhone y Android que tengan NFC, que son casi todos los de los últimos años.</p>
+    </details>
+
+    <!-- --- PREGUNTA 3 --- -->
+    <details>
+      <summary>¿Qué puedo poner en mi cartel?</summary>
+      <p>Lo que quieras: tu canción de 【entity-Spotify¦canonical_name=Spotify】, un video de YouTube, una playlist, una foto, un mensaje, el video de un gol, lo que se te ocurra. Vos me mandás el link y yo lo programo en el chip.</p>
+    </details>
+
+    <!-- --- PREGUNTA 4 --- -->
+    <details>
+      <summary>¿Se puede cambiar la canción después?</summary>
+      <p>Sí. Si después querés cambiar la canción o el link, me escribís y te lo reprogramamos. No tenés que comprar otro cartel.</p>
+    </details>
+
+    <!-- --- PREGUNTA 5 --- -->
+    <details>
+      <summary>¿Cuánto dura el chip?</summary>
+      <p>No tiene batería, no se gasta. Dura años. Es como el chip de la tarjeta SUBE, no necesita cargarse.</p>
+    </details>
+
+  </section>
+
 </main>
 
-<div id="footer-container"></div>
-
-<script src="sidebar.js"></script>
-<script src="footer.js"></script>
+<!-- --- BARRA Y FOOTER - APARECEN SOLOS --- -->
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
 </body>
 </html>

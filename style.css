@@ -227,3 +227,105 @@ h1 em{color:#ff8c00;font-style:normal}
   .footer-grid{grid-template-columns:1fr 1fr}
   h1{font-size:38px}
 }
+
+/* ================================================== */
+/* --- PAGINA: INICIO - PORTADA NUEVA --- */
+/* --- Solo afecta a la portada de Inicio --- */
+/* ================================================== */
+
+.portada{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:30px;
+  align-items:center;
+  padding:20px 0 50px;
+}
+
+.titulo-gigante{
+  font-size:90px;
+  line-height:.85;
+  letter-spacing:-2px;
+}
+.titulo-gigante span{
+  color:#ff8c00;
+}
+
+.subtitulo{
+  font-size:26px;
+  font-weight:800;
+  margin:14px 0 8px;
+}
+.descripcion{color:#bbb;font-size:17px;max-width:500px}
+.mini-datos{color:#888;font-size:13px;margin-top:14px}
+
+/* --- CELULAR GIGANTE --- */
+
+.portada-celu{text-align:center}
+
+.celu{
+  width:230px;height:460px;
+  background:#000;border:4px solid #333;
+  border-radius:38px;margin:auto;
+  position:relative;overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.6);
+  /* --- ANIMACION: flota para arriba y para abajo --- */
+  animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+.celu-notch{
+  width:90px;height:18px;background:#333;
+  border-radius:999px;margin:12px auto 0;
+}
+
+.celu-pantalla{padding:24px 16px;text-align:center}
+.celu-label{font-size:12px;letter-spacing:3px;color:#ff8c00;font-weight:900}
+.celu-cancion{font-size:22px;font-weight:800;margin:50px 0 20px;line-height:1.2}
+.celu-nfc{
+  background:#ff8c00;color:#000;font-weight:900;
+  display:inline-block;padding:10px 16px;border-radius:999px;margin-top:30px
+}
+
+/* --- ONDAS DEL NFC --- */
+.celu-onda{
+  width:70px;height:70px;border:2px solid #ff8c00;
+  border-radius:50%;margin:10px auto;
+  opacity:0;animation:onda 2s infinite;
+}
+.onda-2{animation-delay:.4s}
+.onda-3{animation-delay:.8s}
+
+@keyframes onda{
+  0%{transform:scale(.5);opacity:1}
+  100%{transform:scale(1.4);opacity:0}
+}
+
+/* --- CARTELITO ATRAS DEL CELU --- */
+.celu-cartel{
+  position:absolute;bottom:14px;left:14px;right:14px;
+  background:#111;border:1px solid #333;
+  border-radius:12px;padding:10px;font-size:22px
+}
+.celu-cartel span{font-size:10px;letter-spacing:2px;color:#aaa}
+.celu-texto-abajo{color:#999;font-size:13px;margin-top:14px}
+
+/* --- PREGUNTAS --- */
+.preguntas{margin-top:20px}
+.preguntas details{
+  background:#1a1a1a;border:1px solid #2a2a2a;
+  border-radius:14px;padding:18px;margin:10px 0;cursor:pointer
+}
+.preguntas summary{font-weight:800;font-size:17px}
+.preguntas p{color:#bbb;margin-top:10px;line-height:1.6}
+
+/* --- EN EL CELU, LA PORTADA SE PONE UNA ABAJO DE LA OTRA --- */
+@media(max-width:760px){
+  .portada{grid-template-columns:1fr;text-align:center}
+  .titulo-gigante{font-size:62px}
+  .hero-btns{justify-content:center}
+  .descripcion{margin:auto}
+}
