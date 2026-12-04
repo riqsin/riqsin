@@ -25,7 +25,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     </div>
 
     <!-- --- TEXTITO ABAJO DEL LOGO --- -->
-    <p class="sidebar-sub">Carteles NFC personalizados</p>
+    <p class="sidebar-sub">Tecnologia para conectar</p>
 
     <!-- --- LINKS DE LA BARRA --- -->
     <!-- --- ACA CAMBIAS LAS PAGINAS --- -->
