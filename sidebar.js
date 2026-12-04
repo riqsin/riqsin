@@ -1,40 +1,97 @@
-// BARRA LATERAL - aparece en todas las páginas que tengan <div id="sidebar-container">
-document.addEventListener('DOMContentLoaded', () => {
-  const container = document.getElementById('sidebar-container');
-  if (!container) return;
+// --------------------------------------------------
+// --- 1. CREAR LA BARRA ---
+// --- Esto crea el boton ☰, el fondo oscuro y la barra, y los mete solos en la pagina ---
+// --- No tenes que poner ningun div en tus paginas, aparece sola ---
+// --------------------------------------------------
 
-  container.innerHTML = `
-    <button id="btn-menu" class="btn-menu">☰</button>
-    <div id="overlay" class="overlay"></div>
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-top">
-        <span class="logo">RIQ<span>SIN</span></span>
-        <button id="btn-close" class="btn-close">✕</button>
-      </div>
-      <p class="sidebar-sub">Carteles NFC personalizados</p>
-      <nav class="sidebar-nav">
-        <a class="nav-link" href="index.html">🏠 Inicio</a>
-        <a class="nav-link" href="productos.html">🛍️ Productos</a>
-        <a class="nav-link" href="como-funciona.html">📱 Cómo funciona</a>
-        <a class="nav-link" href="personalizar.html">✨ Personalizar</a>
-        <a class="nav-link" href="contacto.html">💬 Contacto</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <a class="btn-primary" href="https://wa.me/5491100000000?text=Hola%20Riqsin!%20Quiero%20mi%20cartel" target="_blank">Pedir el mío →</a>
-        <p>riqsin.com.ar<br>Instagram @riqsin</p>
-      </div>
-    </aside>
-  `;
+document.body.insertAdjacentHTML("afterbegin", `
 
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('overlay');
-  document.getElementById('btn-menu').onclick = () => { sidebar.classList.add('open'); overlay.classList.add('show'); };
-  const close = () => { sidebar.classList.remove('open'); overlay.classList.remove('show'); };
-  document.getElementById('btn-close').onclick = close;
-  overlay.onclick = close;
+  <!-- --- BOTON PARA ABRIR LA BARRA --- -->
+  <!-- --- Es el boton con las 3 rayitas que esta arriba a la izquierda --- -->
+  <button id="btn-menu" class="btn-menu">☰</button>
 
-  const current = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.sidebar-nav a').forEach(a => {
-    if (a.getAttribute('href') === current) a.classList.add('active');
-  });
+  <!-- --- FONDO OSCURO --- -->
+  <!-- --- Cuando la barra esta abierta, esto oscurece el resto de la pagina --- -->
+  <!-- --- Si tocas aca afuera, la barra se cierra --- -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- --- LA BARRA LATERAL --- -->
+  <aside id="sidebar" class="sidebar">
+
+    <!-- --- PARTE DE ARRIBA: LOGO Y BOTON PARA CERRAR --- -->
+    <div class="sidebar-top">
+      <span class="logo">RIQSIN</span>
+      <button id="btn-close" class="btn-close">✕</button>
+    </div>
+
+    <!-- --- TEXTITO ABAJO DEL LOGO --- -->
+    <p class="sidebar-sub">Carteles NFC personalizados</p>
+
+    <!-- --- LINKS DE LA BARRA --- -->
+    <!-- --- ACA CAMBIAS LAS PAGINAS --- -->
+    <!-- --- Para agregar una pagina, copia una linea y cambia el emoji, el nombre y el link --- -->
+    <!-- --- Para borrar una, borra toda su linea --- -->
+    <nav class="sidebar-nav">
+      <a class="nav-link" href="/">🏠 Inicio</a>
+      <a class="nav-link" href="/productos/">🛍️ Productos</a>
+      <a class="nav-link" href="/contacto/">💬 Contacto</a>
+    </nav>
+
+    <!-- --- PARTE DE ABAJO: BOTONES --- -->
+    <!-- --- BOTON DE WHATSAPP: toca y abre el chat con tu numero --- -->
+    <!-- --- Para cambiar tu numero, cambia solo los numeros de aca: 5491100000000 --- -->
+    <div class="sidebar-bottom">
+      <a class="btn-primary" href="https://wa.me/5491100000000?text=Hola%20Riqsin!%20Quiero%20mi%20nfc" target="_blank">Pedir el mío →</a>
+
+      <!-- --- BOTON DE IG: toca y va directo a tu perfil --- -->
+      <!-- --- Para cambiar tu usuario, cambia solo lo de aca: riqsin --- -->
+      <a class="link-simple" href="https://instagram.com/nfc.riqsin" target="_blank">IG @nfc.riqsin</a>
+
+      <!-- --- TU DOMINIO --- -->
+      <p>riqsin.com.ar</p>
+    </div>
+
+  </aside>
+`);
+
+// --------------------------------------------------
+// --- 2. ABRIR Y CERRAR LA BARRA ---
+// --- Esto hace que funcione el boton ☰, la ✕ y tocar afuera ---
+// --------------------------------------------------
+
+// --- Agarra la barra y el fondo oscuro para poder abrirlos y cerrarlos ---
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+// --- ABRIR: cuando tocas el boton ☰, le agrega la clase "open" y se muestra ---
+document.getElementById("btn-menu").onclick = () => {
+  sidebar.classList.add("open");
+  overlay.classList.add("show");
+};
+
+// --- CERRAR: esta funcion saca la clase "open" y la esconde ---
+const cerrarBarra = () => {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+};
+
+// --- CERRAR cuando tocas la ✕ ---
+document.getElementById("btn-close").onclick = cerrarBarra;
+
+// --- CERRAR cuando tocas afuera, en el fondo oscuro ---
+overlay.onclick = cerrarBarra;
+
+// --------------------------------------------------
+// --- 3. MARCAR EN NARANJA EN QUE PAGINA ESTAS ---
+// --- Si estas en Productos, el boton de Productos queda naranja ---
+// --------------------------------------------------
+
+// --- Se fija en que pagina estas ahora ---
+const paginaActual = window.location.pathname;
+
+// --- Recorre todos los links y al que coincide lo pinta ---
+document.querySelectorAll(".sidebar-nav a").forEach((a) => {
+  if (a.getAttribute("href") === paginaActual || a.getAttribute("href") === paginaActual + "/") {
+    a.classList.add("active");
+  }
 });
