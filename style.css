@@ -1,30 +1,111 @@
+/* ================================================== */
+/* --- 1. BASE - TODO EL SITIO --- */
+/* --- Esto afecta a todas las paginas --- */
+/* --- Si tocas aca, cambia todo el sitio --- */
+/* ================================================== */
+
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial, sans-serif;background:#0f0f0f;color:#fff;min-height:100vh;display:flex;flex-direction:column}
-.main{flex:1;padding:70px 20px 40px;max-width:1000px;margin:auto;width:100%}
-/* BARRA */
-.btn-menu{position:fixed;top:16px;left:16px;z-index:50;width:48px;height:48px;border-radius:12px;border:none;background:#ff8c00;font-size:22px;cursor:pointer}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:40}
-.overlay.show{opacity:1;pointer-events:auto}
-.sidebar{position:fixed;top:0;left:0;height:100%;width:300px;max-width:85vw;background:#161616;border-right:1px solid #2a2a2a;z-index:60;transform:translateX(-105%);transition:.3s;display:flex;flex-direction:column;padding:20px}
-.sidebar.open{transform:translateX(0)}
-.sidebar-top{display:flex;justify-content:space-between;align-items:center}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#0f0f0f;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.main{
+  flex:1;
+  padding:70px 20px 40px;
+  max-width:1000px;
+  margin:auto;
+  width:100%;
+}
+
+h1{font-size:52px;line-height:.95;margin:18px 0}
+h1 em{color:#ff8c00;font-style:normal}
+
+.title{font-size:36px}
+.sub{color:#aaa;margin:8px 0 24px}
+
 .logo{font-size:28px;font-weight:900;letter-spacing:2px}
 .logo span{color:#ff8c00}
+
+/* ================================================== */
+/* --- 2. BOTONES - SE USAN EN TODAS LAS PAGINAS --- */
+/* ================================================== */
+
+.btn-primary{
+  background:#ff8c00;color:#000;
+  padding:14px 18px;border-radius:999px;
+  font-weight:800;display:inline-block;
+  text-align:center;text-decoration:none;border:none;cursor:pointer
+}
+
+.btn-secondary{
+  border:1px solid #fff;padding:14px 18px;
+  border-radius:999px;font-weight:700;
+  color:#fff;text-decoration:none;display:inline-block
+}
+
+.btn-card{
+  background:#ff8c00;color:#000;padding:11px;
+  border-radius:999px;font-weight:800;
+  display:block;text-align:center;text-decoration:none
+}
+
+.badge{
+  background:#222;border:1px solid #ff8c00;
+  padding:8px 12px;border-radius:999px;
+  font-size:12px;font-weight:700
+}
+
+/* ================================================== */
+/* --- 3. BARRA LATERAL - sidebar.js --- */
+/* --- Esta es la barra que se abre y se cierra --- */
+/* --- Aparece en todas las paginas sola --- */
+/* ================================================== */
+
+.btn-menu{
+  position:fixed;top:16px;left:16px;z-index:50;
+  width:48px;height:48px;border-radius:12px;
+  border:none;background:#ff8c00;
+  font-size:22px;cursor:pointer
+}
+
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transition:.25s;z-index:40
+}
+.overlay.show{opacity:1;pointer-events:auto}
+
+.sidebar{
+  position:fixed;top:0;left:0;height:100%;
+  width:300px;max-width:85vw;
+  background:#161616;border-right:1px solid #2a2a2a;
+  z-index:60;transform:translateX(-105%);
+  transition:.3s;display:flex;flex-direction:column;padding:20px
+}
+.sidebar.open{transform:translateX(0)}
+
+.sidebar-top{display:flex;justify-content:space-between;align-items:center}
 .btn-close{background:#222;color:#fff;border:none;width:36px;height:36px;border-radius:10px;cursor:pointer}
 .sidebar-sub{color:#999;font-size:13px;margin:8px 0 20px}
 .sidebar-nav{display:flex;flex-direction:column;gap:8px}
 .nav-link{display:block;padding:14px;border-radius:12px;font-weight:700;color:#fff;text-decoration:none}
 .nav-link:hover,.nav-link.active{background:#ff8c00;color:#000}
+
 .sidebar-bottom{margin-top:auto;display:flex;flex-direction:column;gap:12px}
 .sidebar-bottom p{color:#888;font-size:12px}
-/* CONTENIDO */
-.btn-primary{background:#ff8c00;color:#000;padding:14px 18px;border-radius:999px;font-weight:800;display:inline-block;text-align:center;text-decoration:none}
-.btn-secondary{border:1px solid #fff;padding:14px 18px;border-radius:999px;font-weight:700;color:#fff;text-decoration:none;display:inline-block}
-.badge{background:#222;border:1px solid #ff8c00;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}
-h1{font-size:52px;line-height:.95;margin:18px 0}
-h1 em{color:#ff8c00;font-style:normal}
-.hero-btns{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
-/* FOOTER */
+.link-simple{color:#fff;text-decoration:none;font-size:14px}
+
+/* ================================================== */
+/* --- 4. FOOTER - footer.js --- */
+/* --- Este es el pie de pagina de abajo --- */
+/* --- Aparece en todas las paginas solo --- */
+/* ================================================== */
+
 .footer{background:#0a0a0a;border-top:1px solid #222;padding:40px 20px 20px;margin-top:40px}
 .footer-grid{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:24px}
 .footer-grid h4{margin-bottom:10px;color:#ff8c00}
@@ -32,4 +113,117 @@ h1 em{color:#ff8c00;font-style:normal}
 .footer-grid a:hover{color:#fff}
 .footer-grid p{color:#999;font-size:14px}
 .footer-bottom{max-width:1000px;margin:28px auto 0;padding-top:16px;border-top:1px solid #222;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#777;font-size:12px}
-@media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}h1{font-size:38px}}
+
+/* ================================================== */
+/* --- 5. PAGINA: INICIO - index.html --- */
+/* --- Solo afecta a la pagina principal --- */
+/* ================================================== */
+
+.hero-btns{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+
+.poster{
+  background:#111;border:1px solid #333;border-radius:18px;
+  padding:22px;text-align:center;max-width:420px;margin-top:20px
+}
+.poster-label{font-size:11px;letter-spacing:3px;color:#ff8c00}
+.poster-img{font-size:64px;background:#222;border-radius:12px;padding:16px 0;margin:12px 0}
+.poster-date{color:#aaa;font-size:13px}
+.nfc{background:#ff8c00;color:#000;font-weight:800;font-size:12px;padding:10px;border-radius:10px;margin-top:12px}
+
+/* ================================================== */
+/* --- 6. PAGINA: PRODUCTOS - productos/index.html --- */
+/* --- Solo afecta a la lista de productos --- */
+/* ================================================== */
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.card{
+  background:#1a1a1a;border:1px solid #2a2a2a;
+  border-radius:16px;padding:20px;position:relative
+}
+.card.featured{border:2px solid #ff8c00}
+.tag{position:absolute;top:-11px;left:16px;background:#ff8c00;color:#000;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px}
+.emoji{font-size:36px}
+.card h3{margin:10px 0 6px}
+.card p{color:#bbb;font-size:14px}
+.price{font-size:24px;font-weight:900;margin:12px 0;color:#fff}
+
+/* ================================================== */
+/* --- 7. PAGINA: PRODUCTO DETALLE - productos/prod-01/index.html --- */
+/* --- Solo afecta a la pagina de un producto solo, ej: prod-01 --- */
+/* ================================================== */
+
+.producto-detalle{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  background:#1a1a1a;border-radius:18px;padding:24px
+}
+.producto-detalle .foto{
+  background:#222;border-radius:14px;
+  min-height:280px;display:flex;align-items:center;justify-content:center;
+  font-size:80px
+}
+.producto-detalle .info h2{font-size:30px;margin-bottom:10px}
+.producto-detalle .info p{color:#bbb;font-size:15px;margin:8px 0}
+.producto-detalle .info .price{font-size:28px}
+
+/* ================================================== */
+/* --- 8. PAGINA: MASCOTAS - mascotas/pet-0001/index.html, pet-0002 --- */
+/* --- Solo afecta a las paginas de mascotas --- */
+/* --- pet-0001 y pet-0002 usan lo mismo --- */
+/* ================================================== */
+
+.mascota-card{
+  background:#1a1a1a;border:1px solid #2a2a2a;
+  border-radius:18px;padding:22px;text-align:center
+}
+.mascota-card .foto-mascota{
+  font-size:90px;background:#222;
+  border-radius:14px;padding:20px 0;margin-bottom:14px
+}
+.mascota-card h2{font-size:28px}
+.mascota-card p{color:#bbb;margin:8px 0}
+
+/* ================================================== */
+/* --- 9. PAGINA: CONTACTO - contacto/index.html --- */
+/* --- Solo afecta a Contacto --- */
+/* ================================================== */
+
+.contact-box{display:flex;flex-direction:column;gap:12px}
+.contact-item{
+  background:#1a1a1a;border:1px solid #2a2a2a;
+  padding:16px;border-radius:14px;display:block;
+  color:#fff;text-decoration:none
+}
+
+/* ================================================== */
+/* --- 10. PAGINA: TERMINOS - terminos/index.html --- */
+/* --- Solo afecta a Terminos y Condiciones --- */
+/* ================================================== */
+
+.pagina-legal h1{font-size:32px}
+.pagina-legal p{color:#bbb;line-height:1.7;margin-top:14px}
+.pagina-legal h2{margin-top:22px;font-size:20px;color:#ff8c00}
+
+/* ================================================== */
+/* --- 11. PAGINA: PRIVACIDAD - privacidad/index.html --- */
+/* --- Solo afecta a Politica de Privacidad --- */
+/* --- Usa lo mismo que Terminos, por eso usa .pagina-legal --- */
+/* ================================================== */
+
+/* ================================================== */
+/* --- 12. PAGINA: LEGAL - legal/index.html --- */
+/* --- Solo afecta a Aviso Legal --- */
+/* --- Usa lo mismo que Terminos, por eso usa .pagina-legal --- */
+/* ================================================== */
+
+/* ================================================== */
+/* --- 13. CELULAR - COMO SE VE EN EL CELU --- */
+/* --- Si tocas aca, cambia como se ve en pantallas chicas --- */
+/* ================================================== */
+
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .producto-detalle{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  h1{font-size:38px}
+}
