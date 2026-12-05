@@ -412,3 +412,278 @@ h1 em{color:#ff8c00;font-style:normal}
   .desc{margin:auto}
   .seccion h2{font-size:30px}
 }
+
+/* --- INICIO - SOLO ESTE BLOQUE --- */
+
+.inicio{
+  width:100%;
+  display:block;
+  margin:0;
+  padding:0;
+}
+
+.portada{
+  width:100%;
+  background:#161616;
+  padding:60px 0 70px;
+  border-bottom:1px solid #222;
+}
+
+.portada-in{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:center;
+  box-sizing:border-box;
+}
+
+.portada-texto{
+  text-align:left;
+}
+
+.portada-texto h1{
+  font-size:110px;
+  line-height:.85;
+  margin:0;
+}
+
+.portada-texto h1 span{
+  color:#ff8c00;
+}
+
+.sub{
+  font-size:30px;
+  font-weight:800;
+  margin:16px 0 10px;
+}
+
+.desc{
+  color:#bbb;
+  font-size:18px;
+  max-width:500px;
+}
+
+.chiquito{
+  color:#ff8c00;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:900;
+  margin-bottom:16px;
+}
+
+.botones{
+  display:flex;
+  gap:12px;
+  margin-top:26px;
+}
+
+.btn1{
+  background:#ff8c00;
+  color:#000;
+  padding:16px 28px;
+  border-radius:999px;
+  font-weight:900;
+  display:inline-block;
+  text-decoration:none;
+}
+
+.btn2{
+  border:1px solid #555;
+  color:#fff;
+  padding:16px 28px;
+  border-radius:999px;
+  font-weight:800;
+  display:inline-block;
+  text-decoration:none;
+}
+
+/* --- CELU --- */
+
+.portada-celu{
+  text-align:center;
+}
+
+.celu{
+  width:250px;
+  height:500px;
+  background:#000;
+  border:3px solid #333;
+  border-radius:42px;
+  margin:0 auto;
+  overflow:hidden;
+}
+
+.celu-top{
+  width:90px;
+  height:18px;
+  background:#222;
+  border-radius:999px;
+  margin:14px auto 0;
+}
+
+.celu-pantalla{
+  padding:40px 20px;
+  text-align:center;
+}
+
+.celu-marca{
+  color:#ff8c00;
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:900;
+}
+
+.celu-grande{
+  font-size:28px;
+  font-weight:900;
+  margin:70px 0 12px;
+}
+
+.celu-chico{
+  color:#999;
+  font-size:14px;
+}
+
+.celu-nfc{
+  display:inline-block;
+  margin-top:40px;
+  background:#ff8c00;
+  color:#000;
+  font-weight:900;
+  padding:10px 18px;
+  border-radius:999px;
+}
+
+/* --- SECCIONES --- */
+
+.seccion{
+  width:100%;
+  padding:70px 0;
+}
+
+.seccion-in{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  box-sizing:border-box;
+}
+
+.seccion.gris{
+  background:#141414;
+}
+
+.seccion h2{
+  font-size:38px;
+  margin-bottom:8px;
+}
+
+.sub2{
+  color:#aaa;
+  margin-bottom:30px;
+}
+
+.tres{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.tres-card{
+  background:#1a1a1a;
+  border:1px solid #2a2a2a;
+  border-radius:20px;
+  padding:28px;
+}
+
+.grid-prod{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card-prod{
+  background:#1e1e1e;
+  border:1px solid #2a2a2a;
+  border-radius:20px;
+  padding:24px;
+  display:block;
+  color:#fff;
+  text-decoration:none;
+}
+
+.prod-foto{
+  background:#111;
+  border-radius:14px;
+  height:170px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#888;
+  padding:10px;
+  text-align:center;
+}
+
+.card-prod h3{
+  font-size:22px;
+  margin:16px 0 6px;
+}
+
+.card-prod p{
+  color:#bbb;
+}
+
+.prod-precio{
+  display:block;
+  margin:14px 0 10px;
+  font-weight:900;
+  color:#ff8c00;
+  font-size:18px;
+}
+
+.prod-ver{
+  display:inline-block;
+  font-weight:800;
+  border-bottom:2px solid #ff8c00;
+}
+
+.centro{
+  text-align:center;
+  margin-top:30px;
+}
+
+.cta{
+  text-align:center;
+  padding:80px 20px;
+  background:#161616;
+  border-top:1px solid #222;
+}
+
+.cta h2{
+  font-size:38px;
+}
+
+.cta p{
+  color:#aaa;
+  margin:12px 0 24px;
+}
+
+/* --- EN CELU TODO ABAJO --- */
+@media(max-width:820px){
+  .portada-in,.tres,.grid-prod{
+    grid-template-columns:1fr;
+  }
+  .portada-texto h1{
+    font-size:72px;
+  }
+  .portada-texto{
+    text-align:center;
+  }
+  .botones{
+    justify-content:center;
+  }
+}
