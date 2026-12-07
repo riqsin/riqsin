@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN | Mi Perfil</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main class="main-cuenta">
+
+  <!-- --- TITULO --- -->
+  <h1>Mi Perfil</h1>
+  <p class="sub-cuenta" id="saludo">Cargando...</p>
+
+  <!-- --- DATOS DEL PERFIL --- -->
+  <!-- --- EDITA ACA: no toques, se llena solo con lo que puso al registrarse --- -->
+  <div class="card-perfil">
+    <h2>Tus datos</h2>
+    <p><b>Nombre:</b> <span id="p-nombre">-</span></p>
+    <p><b>Mail:</b> <span id="p-mail">-</span></p>
+    <p><b>WhatsApp:</b> <span id="p-wa">-</span></p>
+    <button class="btn2" onclick="editarNombre()">Editar nombre</button>
+  </div>
+
+  <!-- --- MIS MASCOTAS - POR AHORA VACIO, LO HACEMOS EN EL PASO DE MASCOTAS --- -->
+  <div class="card-perfil">
+    <h2>Mis mascotas</h2>
+    <p id="lista-mascotas">Todavía no tenés mascotas registradas. Cuando hagamos el paso de mascotas, acá van a aparecer.</p>
+    <a class="btn1" href="/productos/">Ver collares para mascotas</a>
+  </div>
+
+  <!-- --- MIS COMPRAS - POR AHORA VACIO, LO HACEMOS CON EL CARRITO --- -->
+  <div class="card-perfil">
+    <h2>Mis compras</h2>
+    <p>Todavía no tenés compras. Cuando hagamos el carrito, acá van a aparecer.</p>
+  </div>
+
+  <!-- --- MIS PUNTOS - POR AHORA EN 0, LO HACEMOS DESPUES --- -->
+  <div class="card-perfil">
+    <h2>Mis puntos</h2>
+    <p><b>0 puntos</b> - Pronto vas a poder canjearlos por descuentos.</p>
+  </div>
+
+  <button class="btn-salir" onclick="salir()">Cerrar sesión</button>
+
+</main>
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
+<script>
+  // --- Si no esta logueado, lo manda a la cuenta ---
+  const mailSesion = localStorage.getItem("riqsin_sesion");
+  if(!mailSesion){
+    window.location.href = "/cuenta/";
+  } else {
+    const user = JSON.parse(localStorage.getItem("riqsin_user_" + mailSesion));
+    if(user){
+      document.getElementById("saludo").textContent = "Hola " + user.nombre + ", este es tu perfil.";
+      document.getElementById("p-nombre").textContent = user.nombre;
+      document.getElementById("p-mail").textContent = user.mail;
+      document.getElementById("p-wa").textContent = user.wa || "-";
+    }
+  }
+
+  function editarNombre(){
+    const nuevo = prompt("Nuevo nombre:", document.getElementById("p-nombre").textContent);
+    if(!nuevo) return;
+    const user = JSON.parse(localStorage.getItem("riqsin_user_" + mailSesion));
+    user.nombre = nuevo;
+    localStorage.setItem("riqsin_user_" + mailSesion, JSON.stringify(user));
+    location.reload();
+  }
+
+  function salir(){
+    localStorage.removeItem("riqsin_sesion");
+    window.location.href = "/cuenta/";
+  }
+</script>
+</body>
+</html>

@@ -33,6 +33,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <!-- --- Para borrar una, borra toda su linea --- -->
     <nav class="sidebar-nav">
       <a class="nav-link" href="/">🏠 Inicio</a>
+      <a class="nav-link" href="/cuenta/">👤 Mi Cuenta</a>
       <a class="nav-link" href="/productos/">🛍️ Productos</a>
       <a class="nav-link" href="/contacto/">💬 Contacto</a>
     </nav>

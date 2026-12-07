@@ -441,3 +441,21 @@ h1 em{color:#ff8c00;font-style:normal}
     grid-template-columns:1fr;
   }
 }
+
+/* --- CUENTA / PERFIL --- */
+.main-cuenta{width:100%;max-width:600px;margin:0 auto;padding:70px 24px 40px;box-sizing:border-box}
+.sub-cuenta{color:#aaa;margin:10px 0 24px}
+.tabs-cuenta{display:flex;gap:10px;margin-bottom:20px}
+.tab{flex:1;padding:14px;border-radius:999px;border:1px solid #333;background:#1a1a1a;color:#fff;font-weight:800;cursor:pointer}
+.tab.active{background:#ff8c00;color:#000;border-color:#ff8c00}
+.form-cuenta{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.form-cuenta label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.form-cuenta input{padding:13px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff}
+.full{width:100%;text-align:center;box-sizing:border-box}
+.oculto{display:none}
+.msg{color:#ff8c00;font-size:14px;min-height:18px}
+.chico{color:#888;font-size:13px}
+.card-perfil{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:20px;padding:22px;margin-bottom:16px}
+.card-perfil h2{font-size:22px;margin-bottom:10px}
+.card-perfil p{color:#bbb;margin:6px 0}
+.btn-salir{background:none;border:1px solid #ff4444;color:#ff4444;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px}

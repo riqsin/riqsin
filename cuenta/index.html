@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN | Mi Cuenta</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main class="main-cuenta">
+
+  <!-- --- TITULO --- -->
+  <h1>Mi Cuenta</h1>
+  <p class="sub-cuenta">Iniciá sesión o creá tu cuenta</p>
+
+  <!-- --- BOTONES PARA CAMBIAR ENTRE INICIAR Y REGISTRAR --- -->
+  <div class="tabs-cuenta">
+    <button id="tab-login" class="tab active" onclick="mostrar('login')">Iniciar sesión</button>
+    <button id="tab-reg" class="tab" onclick="mostrar('reg')">Registrarse</button>
+  </div>
+
+  <!-- --- FORM INICIAR SESION --- -->
+  <!-- --- EDITA ACA: no toques nada, esto lo hace funcionar el JS de abajo --- -->
+  <div id="form-login" class="form-cuenta">
+    <label>Tu mail<input id="login-mail" type="email" placeholder="tu@mail.com"></label>
+    <label>Contraseña<input id="login-pass" type="password" placeholder="Tu contraseña"></label>
+    <button class="btn1 full" onclick="login()">Entrar</button>
+    <p id="msg-login" class="msg"></p>
+    <p class="chico">¿Olvidaste tu contraseña? Por ahora escribinos por WhatsApp y te ayudamos.</p>
+  </div>
+
+  <!-- --- FORM REGISTRARSE --- -->
+  <div id="form-reg" class="form-cuenta oculto">
+    <label>Tu nombre<input id="reg-nombre" type="text" placeholder="Ej: Kevin"></label>
+    <label>Tu mail<input id="reg-mail" type="email" placeholder="tu@mail.com"></label>
+    <label>Tu WhatsApp<input id="reg-wa" type="text" placeholder="Ej: 1123456789"></label>
+    <label>Creá una contraseña<input id="reg-pass" type="password" placeholder="Mínimo 6 caracteres"></label>
+    <label>Repetí la contraseña<input id="reg-pass2" type="password" placeholder="Repetila"></label>
+    <button class="btn1 full" onclick="registrar()">Crear mi cuenta</button>
+    <p id="msg-reg" class="msg"></p>
+    <p class="chico">Al registrarte aceptás los <a href="/terminos/">Términos</a> y la <a href="/privacidad/">Privacidad</a>.</p>
+  </div>
+
+</main>
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
+<script>
+  // --- CAMBIAR ENTRE INICIAR Y REGISTRAR ---
+  function mostrar(tipo){
+    document.getElementById("form-login").classList.toggle("oculto", tipo !== "login");
+    document.getElementById("form-reg").classList.toggle("oculto", tipo !== "reg");
+    document.getElementById("tab-login").classList.toggle("active", tipo === "login");
+    document.getElementById("tab-reg").classList.toggle("active", tipo === "reg");
+  }
+
+  // --- REGISTRARSE: guarda en el navegador por ahora ---
+  // --- DESPUES LO CAMBIAMOS A FIREBASE ---
+  function registrar(){
+    const nombre = document.getElementById("reg-nombre").value.trim();
+    const mail = document.getElementById("reg-mail").value.trim();
+    const wa = document.getElementById("reg-wa").value.trim();
+    const pass = document.getElementById("reg-pass").value;
+    const pass2 = document.getElementById("reg-pass2").value;
+    const msg = document.getElementById("msg-reg");
+
+    if(!nombre || !mail || !pass){ msg.textContent = "Completá nombre, mail y contraseña"; return; }
+    if(pass.length < 6){ msg.textContent = "La contraseña tiene que tener mínimo 6 caracteres"; return; }
+    if(pass !== pass2){ msg.textContent = "Las contraseñas no coinciden"; return; }
+
+    // --- Guarda la cuenta ---
+    const user = { nombre, mail, wa, pass };
+    localStorage.setItem("riqsin_user_" + mail, JSON.stringify(user));
+    localStorage.setItem("riqsin_sesion", mail);
+    window.location.href = "/perfil/";
+  }
+
+  // --- INICIAR SESION: busca la cuenta guardada ---
+  function login(){
+    const mail = document.getElementById("login-mail").value.trim();
+    const pass = document.getElementById("login-pass").value;
+    const msg = document.getElementById("msg-login");
+    const guardado = localStorage.getItem("riqsin_user_" + mail);
+    if(!guardado){ msg.textContent = "No hay cuenta con ese mail. Registrate primero."; return; }
+    const user = JSON.parse(guardado);
+    if(user.pass !== pass){ msg.textContent = "Contraseña incorrecta"; return; }
+    localStorage.setItem("riqsin_sesion", mail);
+    window.location.href = "/perfil/";
+  }
+
+  // --- Si ya esta logueado, mandalo directo al perfil ---
+  if(localStorage.getItem("riqsin_sesion")){
+    window.location.href = "/perfil/";
+  }
+</script>
+</body>
+</html>
