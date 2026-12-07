@@ -39,53 +39,51 @@
 </main>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
-<script>
-  // --- CAMBIAR ENTRE INICIAR Y REGISTRAR ---
-  function mostrar(tipo){
-    document.getElementById("form-login").classList.toggle("oculto", tipo !== "login");
-    document.getElementById("form-reg").classList.toggle("oculto", tipo !== "reg");
-    document.getElementById("tab-login").classList.toggle("active", tipo === "login");
-    document.getElementById("tab-reg").classList.toggle("active", tipo === "reg");
-  }
+<script type="module">
+import { auth, db } from "/firebase.js";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-  // --- REGISTRARSE: guarda en el navegador por ahora ---
-  // --- DESPUES LO CAMBIAMOS A FIREBASE ---
-  function registrar(){
-    const nombre = document.getElementById("reg-nombre").value.trim();
-    const mail = document.getElementById("reg-mail").value.trim();
-    const wa = document.getElementById("reg-wa").value.trim();
-    const pass = document.getElementById("reg-pass").value;
-    const pass2 = document.getElementById("reg-pass2").value;
-    const msg = document.getElementById("msg-reg");
+function mostrar(tipo){
+  document.getElementById("form-login").classList.toggle("oculto", tipo !== "login");
+  document.getElementById("form-reg").classList.toggle("oculto", tipo !== "reg");
+  document.getElementById("tab-login").classList.toggle("active", tipo === "login");
+  document.getElementById("tab-reg").classList.toggle("active", tipo === "reg");
+}
+window.mostrar = mostrar;
 
-    if(!nombre || !mail || !pass){ msg.textContent = "Completá nombre, mail y contraseña"; return; }
-    if(pass.length < 6){ msg.textContent = "La contraseña tiene que tener mínimo 6 caracteres"; return; }
-    if(pass !== pass2){ msg.textContent = "Las contraseñas no coinciden"; return; }
-
-    // --- Guarda la cuenta ---
-    const user = { nombre, mail, wa, pass };
-    localStorage.setItem("riqsin_user_" + mail, JSON.stringify(user));
-    localStorage.setItem("riqsin_sesion", mail);
+window.registrar = async () => {
+  const nombre = document.getElementById("reg-nombre").value.trim();
+  const mail = document.getElementById("reg-mail").value.trim();
+  const wa = document.getElementById("reg-wa").value.trim();
+  const pass = document.getElementById("reg-pass").value;
+  const pass2 = document.getElementById("reg-pass2").value;
+  const msg = document.getElementById("msg-reg");
+  if(!nombre || !mail || !pass){ msg.textContent = "Completa nombre, mail y contraseña"; return; }
+  if(pass.length < 6){ msg.textContent = "Minimo 6 caracteres"; return; }
+  if(pass !== pass2){ msg.textContent = "Las contraseñas no coinciden"; return; }
+  try{
+    const cred = await createUserWithEmailAndPassword(auth, mail, pass);
+    await setDoc(doc(db, "usuarios", cred.user.uid), {
+      nombre, mail, wa, puntos: 0, creado: new Date().toISOString()
+    });
     window.location.href = "/perfil/";
-  }
+  }catch(e){ msg.textContent = "Error: " + e.message; }
+};
 
-  // --- INICIAR SESION: busca la cuenta guardada ---
-  function login(){
-    const mail = document.getElementById("login-mail").value.trim();
-    const pass = document.getElementById("login-pass").value;
-    const msg = document.getElementById("msg-login");
-    const guardado = localStorage.getItem("riqsin_user_" + mail);
-    if(!guardado){ msg.textContent = "No hay cuenta con ese mail. Registrate primero."; return; }
-    const user = JSON.parse(guardado);
-    if(user.pass !== pass){ msg.textContent = "Contraseña incorrecta"; return; }
-    localStorage.setItem("riqsin_sesion", mail);
+window.login = async () => {
+  const mail = document.getElementById("login-mail").value.trim();
+  const pass = document.getElementById("login-pass").value;
+  const msg = document.getElementById("msg-login");
+  try{
+    await signInWithEmailAndPassword(auth, mail, pass);
     window.location.href = "/perfil/";
-  }
+  }catch(e){ msg.textContent = "Mail o contraseña incorrectos"; }
+};
 
-  // --- Si ya esta logueado, mandalo directo al perfil ---
-  if(localStorage.getItem("riqsin_sesion")){
-    window.location.href = "/perfil/";
-  }
+onAuthStateChanged(auth, (user) => {
+  if(user) window.location.href = "/perfil/";
+});
 </script>
 </body>
 </html>

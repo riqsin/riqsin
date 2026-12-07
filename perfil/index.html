@@ -42,34 +42,34 @@
 </main>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
-<script>
-  // --- Si no esta logueado, lo manda a la cuenta ---
-  const mailSesion = localStorage.getItem("riqsin_sesion");
-  if(!mailSesion){
-    window.location.href = "/cuenta/";
-  } else {
-    const user = JSON.parse(localStorage.getItem("riqsin_user_" + mailSesion));
-    if(user){
-      document.getElementById("saludo").textContent = "Hola " + user.nombre + ", este es tu perfil.";
-      document.getElementById("p-nombre").textContent = user.nombre;
-      document.getElementById("p-mail").textContent = user.mail;
-      document.getElementById("p-wa").textContent = user.wa || "-";
-    }
-  }
+<script type="module">
+import { auth, db } from "/firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-  function editarNombre(){
-    const nuevo = prompt("Nuevo nombre:", document.getElementById("p-nombre").textContent);
-    if(!nuevo) return;
-    const user = JSON.parse(localStorage.getItem("riqsin_user_" + mailSesion));
-    user.nombre = nuevo;
-    localStorage.setItem("riqsin_user_" + mailSesion, JSON.stringify(user));
-    location.reload();
+onAuthStateChanged(auth, async (user) => {
+  if(!user){ window.location.href = "/cuenta/"; return; }
+  const snap = await getDoc(doc(db, "usuarios", user.uid));
+  const data = snap.data();
+  if(data){
+    document.getElementById("saludo").textContent = "Hola " + data.nombre + ", este es tu perfil.";
+    document.getElementById("p-nombre").textContent = data.nombre;
+    document.getElementById("p-mail").textContent = data.mail;
+    document.getElementById("p-wa").textContent = data.wa || "-";
   }
+});
 
-  function salir(){
-    localStorage.removeItem("riqsin_sesion");
-    window.location.href = "/cuenta/";
-  }
+window.editarNombre = async () => {
+  const nuevo = prompt("Nuevo nombre:");
+  if(!nuevo) return;
+  await updateDoc(doc(db, "usuarios", auth.currentUser.uid), { nombre: nuevo });
+  location.reload();
+};
+
+window.salir = async () => {
+  await signOut(auth);
+  window.location.href = "/cuenta/";
+};
 </script>
 </body>
 </html>
