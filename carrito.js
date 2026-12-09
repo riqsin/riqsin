@@ -1,15 +1,17 @@
 // --- CARRITO CON LINKS FIJOS ---
 // --- Cada producto tiene su link con precio fijo, no se puede cambiar ---
 
-// --- EDITA ACA: pone tus links fijos de Mercado Pago por producto ---
-// --- EDITA: cambia el nombre exacto del producto y su link ---
+// --- EDITA ACA: pone tus links fijos de 【entity-Mercado Pago¦canonical_name=Mercado Pago】 por producto ---
 const LINKS_MP = {
-  "EDITA: Nombre producto 1": "EDITA: LINK MP DE PRODUCTO 1",
-  "EDITA: Nombre producto 2": "EDITA: LINK MP DE PRODUCTO 2",
-  "EDITA: Nombre producto 3": "EDITA: LINK MP DE PRODUCTO 3",
-  "EDITA: Nombre producto 4": "EDITA: LINK MP DE PRODUCTO 4",
-  "EDITA: Nombre producto 5": "EDITA: LINK MP DE PRODUCTO 5",
-  "EDITA: Nombre producto 6": "EDITA: LINK MP DE PRODUCTO 6",
+  "Collar NFC Mascotas": "EDITA: LINK MP COLLAR",
+  "Tarjeta NFC Personal": "EDITA: LINK MP PERSONAL",
+  "Placa NFC WiFi": "EDITA: LINK MP WIFI",
+  "Tarjeta NFC Invitacion": "EDITA: LINK MP INVITACION",
+  "Cartel NFC Menu": "EDITA: LINK MP MENU",
+  "Tarjeta NFC Negocios": "EDITA: LINK MP NEGOCIOS",
+  "Cartel NFC Reseñas": "EDITA: LINK MP RESENAS",
+  "Llavero NFC": "EDITA: LINK MP LLAVERO",
+  "Pack Negocio Completo": "EDITA: LINK MP PACK",
 };
 
 function traerCarrito(){
