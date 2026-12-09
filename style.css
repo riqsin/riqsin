@@ -530,3 +530,14 @@ h1 em{color:#ff8c00;font-style:normal}
   font-size:12px;
   margin-top:14px;
 }
+
+/* --- CARRITO --- */
+.main-carrito{width:100%;max-width:700px;margin:0 auto;padding:70px 24px 40px;box-sizing:border-box}
+.sub-carrito{color:#aaa;margin:10px 0 24px}
+.item-carrito{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.item-carrito button{background:#333;color:#fff;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.total-carrito{font-size:24px;font-weight:900;margin:20px 0;text-align:right}
+.btn-mp{display:block;background:#009EE3;color:#fff;padding:16px;text-align:center;border-radius:999px;font-weight:900;text-decoration:none;margin-bottom:10px}
+.btn-wa{display:block;background:#25D366;color:#000;padding:16px;text-align:center;border-radius:999px;font-weight:900;text-decoration:none;margin-bottom:10px}
+.btn-vaciar{background:none;border:1px solid #ff4444;color:#ff4444;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer}
+.chico-carrito{color:#888;font-size:13px;margin-top:16px}

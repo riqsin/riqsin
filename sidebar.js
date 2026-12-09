@@ -35,6 +35,7 @@ document.body.insertAdjacentHTML("afterbegin", `
       <a class="nav-link" href="/">🏠 Inicio</a>
       <a class="nav-link" href="/cuenta/">👤 Mi Cuenta</a>
       <a class="nav-link" href="/productos/">🛍️ Productos</a>
+      <a class="nav-link" href="/carrito/">🛒 Carrito (<span id="num-carrito">0</span>)</a>
       <a class="nav-link" href="/contacto/">💬 Contacto</a>
     </nav>
 
