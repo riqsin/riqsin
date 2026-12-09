@@ -4,34 +4,28 @@
 <body>
 <main class="main-carrito">
   <h1>Tu carrito</h1>
-  <p class="sub-carrito">Revisá tu pedido y pagá por Mercado Pago.</p>
+  <p class="sub-carrito">Revisá tu pedido y pagá por Mercado Pago con precio fijo.</p>
 
   <div id="lista-carrito"></div>
-
   <div id="total-carrito" class="total-carrito"></div>
 
-  <!-- --- BOTONES --- -->
-  <!-- --- EDITA ACA: pone tu link de 【entity-Mercado Pago¦canonical_name=Mercado Pago】 que copiaste --- -->
-  <a id="btn-mp" class="btn-mp" href="https://link.mercadopago.com.ar/riqsin" target="_blank">Pagar con 【entity-Mercado Pago¦canonical_name=Mercado Pago】</a>
-  <a id="btn-wa" class="btn-wa" href="#" target="_blank">Confirmar por WhatsApp</a>
+  <!-- --- BOTONES - SE MUESTRAN SEGUN CUANTOS PRODUCTOS HAY --- -->
+  <div id="zona-pago"></div>
   <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
-
-  <p class="chico-carrito">Al pagar, escribinos por WhatsApp con tu comprobante y coordinamos tu diseño.</p>
+  <p class="chico-carrito">Al pagar, escribinos por 【entity-WhatsApp¦canonical_name=WhatsApp】 con tu comprobante y coordinamos tu diseño.</p>
 </main>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
 <script src="/carrito.js"></script>
 <script>
-  // --- Mostrar carrito ---
   const lista = document.getElementById("lista-carrito");
   const totalDiv = document.getElementById("total-carrito");
+  const zonaPago = document.getElementById("zona-pago");
   const carrito = traerCarrito();
   let total = 0;
 
   if(carrito.length === 0){
     lista.innerHTML = "<p>Tu carrito está vacío. <a href='/productos/'>Ver productos</a></p>";
-    document.getElementById("btn-mp").style.display = "none";
-    document.getElementById("btn-wa").style.display = "none";
   } else {
     carrito.forEach((item, i) => {
       total += item.precio;
@@ -43,11 +37,22 @@
       `;
     });
     totalDiv.innerHTML = "<b>Total: $" + total + "</b>";
-    // --- Arma el mensaje de WhatsApp con el pedido ---
-    const texto = "Hola Riqsin! Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total;
-    document.getElementById("btn-wa").href = "https://wa.me/5491100000000?text=" + encodeURIComponent(texto);
-    // --- Mercado Pago: le pasa el total en el link ---
-    // --- Por ahora es link abierto, despues lo hacemos automatico ---
+
+    // --- Si es 1 solo producto, paga con su link fijo, no se puede cambiar el precio ---
+    if(carrito.length === 1){
+      const linkFijo = LINKS_MP[carrito[0].nombre];
+      zonaPago.innerHTML = `
+        <a class="btn-mp" href="${linkFijo}" target="_blank">Pagar $${total} con Mercado Pago</a>
+        <p class="chico-carrito">Precio fijo, no se puede cambiar.</p>
+      `;
+    } else {
+      // --- Si son 2 o mas, pedimos por 【entity-WhatsApp¦canonical_name=WhatsApp】 para armar el link con el total exacto ---
+      const texto = "Hola Riqsin! Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Quiero el link de pago con este total.";
+      zonaPago.innerHTML = `
+        <a class="btn-wa" href="https://wa.me/5491100000000?text=${encodeURIComponent(texto)}" target="_blank">Pedir link de pago por 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
+        <p class="chico-carrito">Como son ${carrito.length} productos, te armamos el link con el total exacto para que no se pueda cambiar.</p>
+      `;
+    }
   }
 
   function borrarUno(i){

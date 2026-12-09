@@ -1,7 +1,17 @@
-// --- CARRITO ---
-// --- Guarda lo que agregas en el navegador ---
+// --- CARRITO CON LINKS FIJOS ---
+// --- Cada producto tiene su link con precio fijo, no se puede cambiar ---
 
-// --- Traer carrito o empezar vacio ---
+// --- EDITA ACA: pone tus links fijos de Mercado Pago por producto ---
+// --- EDITA: cambia el nombre exacto del producto y su link ---
+const LINKS_MP = {
+  "EDITA: Nombre producto 1": "EDITA: LINK MP DE PRODUCTO 1",
+  "EDITA: Nombre producto 2": "EDITA: LINK MP DE PRODUCTO 2",
+  "EDITA: Nombre producto 3": "EDITA: LINK MP DE PRODUCTO 3",
+  "EDITA: Nombre producto 4": "EDITA: LINK MP DE PRODUCTO 4",
+  "EDITA: Nombre producto 5": "EDITA: LINK MP DE PRODUCTO 5",
+  "EDITA: Nombre producto 6": "EDITA: LINK MP DE PRODUCTO 6",
+};
+
 function traerCarrito(){
   return JSON.parse(localStorage.getItem("riqsin_carrito") || "[]");
 }
@@ -11,8 +21,6 @@ function guardarCarrito(carrito){
   actualizarNumerito();
 }
 
-// --- Agregar un producto ---
-// --- EDITA ACA: lo llamamos desde cada prod-01 con nombre y precio ---
 function agregarAlCarrito(nombre, precio, link){
   const carrito = traerCarrito();
   carrito.push({ nombre, precio: Number(precio), link });
@@ -20,17 +28,14 @@ function agregarAlCarrito(nombre, precio, link){
   alert(nombre + " agregado al carrito");
 }
 
-// --- Actualizar numerito del carrito ---
 function actualizarNumerito(){
   const num = document.getElementById("num-carrito");
   if(num) num.textContent = traerCarrito().length;
 }
 
-// --- Borrar todo ---
 function vaciarCarrito(){
   localStorage.removeItem("riqsin_carrito");
   location.reload();
 }
 
-// --- Cuando carga la pagina, actualiza el numerito ---
 document.addEventListener("DOMContentLoaded", actualizarNumerito);
