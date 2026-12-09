@@ -7,7 +7,7 @@ document.body.insertAdjacentHTML("beforeend", `
       <p class="aviso-emoji">🚧</p>
       <h2>Pagina web en proceso</h2>
       <p class="aviso-texto">Estamos preparando algo para vos.<br>Por ahora podes chusmear, pero el estreno oficial es el:</p>
-      <p class="aviso-fecha">15 de Enero de 2027</p>
+      <p class="aviso-fecha">1 de febrero de 2027</p>
 
       <!-- --- CONTADOR --- -->
       <div class="contador">
@@ -28,8 +28,8 @@ document.getElementById("aviso-btn").onclick = () => {
   document.getElementById("aviso").style.display = "none";
 };
 
-// --- CONTADOR HASTA EL 15 DE ENERO DE 2027 ---
-const fechaEstreno = new Date("2027-01-15T00:00:00").getTime();
+// --- CONTADOR HASTA EL 1 DE FEBRERO DE 2027 ---
+const fechaEstreno = new Date("2027-02-1T00:00:00").getTime();
 
 function actualizarContador(){
   const ahora = new Date().getTime();
