@@ -29,7 +29,7 @@ document.getElementById("aviso-btn").onclick = () => {
 };
 
 // --- CONTADOR HASTA EL 1 DE FEBRERO DE 2027 ---
-const fechaEstreno = new Date("2027-02-1T00:00:00").getTime();
+const fechaEstreno = new Date("2027-02-01T00:00:00").getTime();
 
 function actualizarContador(){
   const ahora = new Date().getTime();
