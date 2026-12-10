@@ -3,15 +3,14 @@
 
 // --- EDITA ACA: pone tus links fijos de 【entity-Mercado Pago¦canonical_name=Mercado Pago】 por producto ---
 const LINKS_MP = {
-  "Collar NFC Mascotas": "EDITA: LINK MP COLLAR",
-  "Tarjeta NFC Personal": "EDITA: LINK MP PERSONAL",
-  "Placa NFC WiFi": "EDITA: LINK MP WIFI",
-  "Tarjeta NFC Invitacion": "EDITA: LINK MP INVITACION",
-  "Cartel NFC Menu": "EDITA: LINK MP MENU",
-  "Tarjeta NFC Negocios": "EDITA: LINK MP NEGOCIOS",
-  "Cartel NFC Reseñas": "EDITA: LINK MP RESENAS",
-  "Llavero NFC": "EDITA: LINK MP LLAVERO",
-  "Pack Negocio Completo": "EDITA: LINK MP PACK",
+  "Collar NFC Mascotas": "https://mpago.la/2Atnq8h",
+  "Tarjeta NFC Personal": "https://mpago.la/1RKxCxs",
+  "Placa NFC WiFi": "https://mpago.la/1K7dRe7",
+  "Tarjeta NFC Invitacion": "https://mpago.la/1cw6j7Y",
+  "Cartel NFC Menu": "https://mpago.la/1e2bfAC",
+  "Tarjeta NFC Negocios": "https://mpago.la/1rJ7td6",
+  "Cartel NFC Reseñas": "https://mpago.la/1q6sjzp",
+  "Llavero NFC": "https://mpago.la/15atMMp",
 };
 
 function traerCarrito(){
