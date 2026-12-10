@@ -10,7 +10,7 @@
 
 <main class="main-carrito">
   <h1>Tu carrito</h1>
-  <p class="sub-carrito">Revisá tu pedido y pagá por 【entity-Mercado Pago¦canonical_name=Mercado Pago】 con precio fijo.</p>
+  <p class="sub-carrito">Revisá tu pedido y pagá por Mercado Pago con precio fijo.</p>
 
   <div id="lista-carrito"></div>
   <div id="total-carrito" class="total-carrito"></div>
@@ -18,7 +18,7 @@
 
   <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
 
-  <p class="chico-carrito">Al pagar, escribinos por 【entity-WhatsApp¦canonical_name=WhatsApp】 con tu comprobante y coordinamos tu diseño.</p>
+  <p class="chico-carrito">Al pagar, escribinos por WhatsApp con tu comprobante y organizamos tu pedido.</p>
   <p class="chico-carrito">Collar Mascotas: $20.000 + $5.000 por mes para que el perfil siga activo.</p>
 </main>
 
@@ -60,7 +60,7 @@
     } else {
       const texto = "Hola Riqsin! Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Quiero el link de pago con este total.";
       zonaPago.innerHTML = `
-        <a class="btn-wa" href="https://wa.me/5491100000000?text=${encodeURIComponent(texto)}" target="_blank">Pedir link de pago por WhatsApp</a>
+        <a class="btn-wa" href="https://wa.me/5491125310268?text=${encodeURIComponent(texto)}" target="_blank">Pedir link de pago por WhatsApp</a>
         <p class="chico-carrito">Como son ${carrito.length} productos, te armamos el link con el total exacto para que no se pueda cambiar.</p>
       `;
     }
