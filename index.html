@@ -5,62 +5,131 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RIQSIN | NFC - Tecnologia para conectar</title>
 <link rel="stylesheet" href="/style.css">
+<style>
+  /* --- PORTADA DOBLE --- */
+  .portada-doble{
+    display: flex;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+  .mitad{
+    flex: 1;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .mitad img{
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .mitad-contenido{
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    color: white;
+  }
+  .mitad-contenido h1{
+    font-size: 52px;
+    line-height: 0.9;
+    margin: 0;
+  }
+  .mitad-contenido h1 span{ color: #ff8a00; }
+  .mitad-contenido p{ margin: 10px 0; }
+  .btn-naranja{
+    display: inline-block;
+    background: #ff8a00;
+    color: black;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+  .btn-blanco{
+    display: inline-block;
+    background: white;
+    color: black;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+  /* --- Animacion del celu --- */
+  .anim-celu{
+    animation: flotar 3s ease-in-out infinite;
+  }
+  @keyframes flotar{
+    0%,100%{ transform: translateY(0) scale(1); }
+    50%{ transform: translateY(-12px) scale(1.02); }
+  }
+  @media (max-width: 750px){
+    .portada-doble{ flex-direction: column; }
+    .mitad{ min-height: 460px; }
+  }
+</style>
 </head>
 <body>
 
 <main class="inicio">
 
-  <!-- PORTADA -->
-  <section class="portada">
-    <div class="portada-in">
+  <!-- PORTADA DOBLE -->
+  <section class="portada-doble">
 
-      <!-- LADO IZQUIERDO -->
-      <div class="portada-texto">
+    <!-- IZQUIERDA: NFC RIQSIN -->
+    <div class="mitad anim-celu">
+      <img src="celu.jpg" alt="Celular RIQSIN NFC">
+      <div class="mitad-contenido">
         <p class="chiquito">Una idea de Kevin Arozamena</p>
         <h1>NFC<br><span>RIQSIN</span></h1>
-        <p class="sub">Tecnologia para conectar.</p>
-        <p class="desc">productos con NFC</p>
-        <div class="botones">
-          <a class="btn1" href="/productos/">Ver Productos</a>
-          <a class="btn2" href="/contacto/">Contacto</a>
-        </div>
+        <p><b>Tecnologia para conectar.</b></p>
+        <p>Productos con NFC para vos y tu negocio.</p>
+        <a class="btn-naranja" href="/productos/">Ver Productos</a>
+        <a class="btn-blanco" href="/contacto/">Contacto</a>
       </div>
-
-      <!-- LADO DERECHO: CELU -->
-      <div class="portada-celu">
-        <div class="celu">
-          <div class="celu-top"></div>
-          <div class="celu-pantalla">
-            <p class="celu-marca">RIQSIN</p>
-            <p class="celu-grande">NFC<br>Tecnologia para conectar</p>
-            <p class="celu-chico">conectando...</p>
-            <span class="celu-nfc">NFC</span>
-          </div>
-        </div>
-      </div>
-
     </div>
+
+    <!-- DERECHA: MASCOTAS -->
+    <div class="mitad">
+      <img src="mascotas.jpg" alt="Perros y gatos">
+      <div class="mitad-contenido">
+        <h1>Mascotas</h1>
+        <p><b>Collar NFC + QR para tu mascota.</b></p>
+        <p>Si se pierde, la encuentran y te llaman al toque.</p>
+        <a class="btn-naranja" href="/mascotas/">Mascotas</a>
+        <a class="btn-blanco" href="/productos/prod-01/">Ver Collar</a>
+      </div>
+    </div>
+
   </section>
 
   <!-- TRES BLOQUES -->
   <section class="seccion">
     <div class="seccion-in">
       <h2>¿Qué es el NFC?</h2>
-      <p class="sub2"> La tecnología que hace que tu cartel haga magia con solo acercar el celu. </p>
-
+      <p class="sub2">La tecnología que hace que tu cartel haga magia con solo acercar el celu.</p>
       <div class="tres">
         <div class="tres-card">
-          <p class="tres-emoji"> 📱 </p>
+          <p class="tres-emoji">📱</p>
           <h3>¿Qué es?</h3>
-          <p>El NFC (Near Field Communication) es una tecnología de comunicación inalámbrica que permite la transferencia de datos entre dispositivos electrónicos cuando están cerca uno del otro. Es la misma tecnología que usás para pagar con el celu. Tu cartel la tiene adentro, invisible y sin batería.</p>
+          <p>El NFC es una tecnología de comunicación inalámbrica que permite la transferencia de datos entre dispositivos cuando están cerca uno del otro. Es la misma tecnología que usás para pagar con el celu. Tu cartel la tiene adentro, invisible y sin batería.</p>
         </div>
         <div class="tres-card">
-          <p class="tres-emoji"> 🕒 </p>
+          <p class="tres-emoji">🕒</p>
           <h3>¿Cómo funciona?</h3>
-          <p>El NFC funciona mediante la transmisión de datos a través de ondas de radio de alta frecuencia. Cuando dos dispositivos NFC están cerca uno del otro, pueden intercambiar información sin necesidad de una conexión Wi-Fi o Bluetooth. Acercás tu teléfono al cartel, sin apps ni códigos raros. Al instante se abre lo que vos elijas: tu Instagram, tu menú, tu WhatsApp</p>
+          <p>Acercás tu teléfono al cartel, sin apps ni códigos raros. Al instante se abre lo que vos elijas: tu Instagram, tu menú, tu WhatsApp.</p>
         </div>
         <div class="tres-card">
-          <p class="tres-emoji"> 🔒 </p>
+          <p class="tres-emoji">🔒</p>
           <h3>¿Es seguro?</h3>
           <p>El NFC es una tecnología segura para la transferencia de datos. Los datos se transmiten a través de ondas de radio y no requieren una conexión a Internet, lo que reduce el riesgo de interceptación.</p>
         </div>
@@ -68,36 +137,34 @@
     </div>
   </section>
 
-  <!-- PRODUCTOS: 3 + 3 -->
+  <!-- PRODUCTOS -->
   <section class="seccion gris">
     <div class="seccion-in">
       <h2>Nuestros mejores productos:</h2>
       <p class="sub2">Descubre nuestra línea de productos con NFC</p>
-
       <div class="grid-prod">
         <a class="card-prod" href="/productos/prod-01/">
-          <div class="prod-foto">EDITA: emoji o foto</div>
+          <div class="prod-foto">EDITA: foto collar</div>
           <h3>Collar NFC</h3>
           <p>Tu collar con NFC para tus mascotas</p>
           <span class="prod-precio">$20.000 ARS</span>
           <span class="prod-ver">Ver</span>
         </a>
         <a class="card-prod" href="/productos/prod-02/">
-          <div class="prod-foto">EDITA: emoji o foto</div>
+          <div class="prod-foto">EDITA: foto tarjeta</div>
           <h3>Tarjetas NFC</h3>
           <p>Tarjetas NFC para diferentes usos</p>
-          <span class="prod-precio">$5.000 ARS</span>
+          <span class="prod-precio">$15.000 ARS</span>
           <span class="prod-ver">Ver</span>
         </a>
         <a class="card-prod" href="/productos/prod-03/">
-          <div class="prod-foto">EDITA: emoji o foto</div>
-          <h3>placa NFC Wifi</h3>
-          <p>Placas con NFC para poner en tu negocio para conectar a internet</p>
-          <span class="prod-precio">$8.000 ARS</span>
+          <div class="prod-foto">EDITA: foto placa</div>
+          <h3>Placa NFC WiFi</h3>
+          <p>Placas con NFC para conectar a internet</p>
+          <span class="prod-precio">$19.999 ARS</span>
           <span class="prod-ver">Ver</span>
         </a>
       </div>
-
       <div class="centro">
         <a class="btn1" href="/productos/">Ver todos los productos</a>
       </div>
@@ -108,7 +175,7 @@
   <section class="cta">
     <h2>CONTACTANOS</h2>
     <p>¿Tienes alguna pregunta? ¡Estamos aquí para ayudarte!</p>
-    <a class="btn1" href="/contacto/"> Contacto </a>
+    <a class="btn1" href="/contacto/">Contacto</a>
   </section>
 
 </main>
