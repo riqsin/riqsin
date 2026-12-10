@@ -22,57 +22,10 @@
   <p class="chico-carrito">Collar Mascotas: $20.000 + $5.000 por mes para que el perfil siga activo.</p>
 </main>
 
+<script src="/firebase.js"></script>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
 <script src="/carrito.js"></script>
-<script>
-  const lista = document.getElementById("lista-carrito");
-  const totalDiv = document.getElementById("total-carrito");
-  const zonaPago = document.getElementById("zona-pago");
-  const carrito = traerCarrito();
-  let total = 0;
-
-  if(carrito.length === 0){
-    lista.innerHTML = "<p>Tu carrito está vacío. <a href='/productos/'>Ver productos</a></p>";
-  } else {
-    carrito.forEach((item, i) => {
-      total += Number(item.precio);
-      lista.innerHTML += `
-        <div class="item-carrito">
-          <div>
-            <b>${item.nombre}</b><br>
-            <span>$${item.precio}</span>
-            ${item.nombre === "Collar NFC Mascotas" ? "<br><small>+ $5.000/mes por perfil activo</small>" : ""}
-          </div>
-          <button onclick="borrarUno(${i})">✕</button>
-        </div>
-      `;
-    });
-
-    totalDiv.innerHTML = "<b>Total: $" + total + "</b>";
-
-    if(carrito.length === 1){
-      const linkFijo = LINKS_MP[carrito[0].nombre];
-      zonaPago.innerHTML = `
-        <a class="btn-mp" href="${linkFijo}" target="_blank">Pagar $${total} con Mercado Pago</a>
-        <p class="chico-carrito">Precio fijo, no se puede cambiar.</p>
-      `;
-    } else {
-      const texto = "Hola Riqsin! Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Quiero el link de pago con este total.";
-      zonaPago.innerHTML = `
-        <a class="btn-wa" href="https://wa.me/5491125310268?text=${encodeURIComponent(texto)}" target="_blank">Pedir link de pago por WhatsApp</a>
-        <p class="chico-carrito">Como son ${carrito.length} productos, te armamos el link con el total exacto para que no se pueda cambiar.</p>
-      `;
-    }
-  }
-
-  function borrarUno(i){
-    const c = traerCarrito();
-    c.splice(i, 1);
-    guardarCarrito(c);
-    location.reload();
-  }
-</script>
 
 </body>
 </html>
