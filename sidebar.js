@@ -1,99 +1,82 @@
-// --------------------------------------------------
-// --- 1. CREAR LA BARRA ---
-// --- Esto crea el boton ☰, el fondo oscuro y la barra, y los mete solos en la pagina ---
-// --- No tenes que poner ningun div en tus paginas, aparece sola ---
-// --------------------------------------------------
+// --- SIDEBAR + BARRA ARRIBA ---
+const topbar = document.createElement("header");
+topbar.className = "topbar";
+topbar.innerHTML = `
+  <button class="btn-menu-top" onclick="toggleMenu()">☰</button>
+  <img class="topbar-logo" src="/logo-blanco.png" alt="Riqsin">
+  <span class="topbar-spacer"></span>
+  <a class="topbar-link" href="/productos/">🛍️ Productos</a>
+  <a class="topbar-link" href="/carrito/">🛒 Carrito <span id="num-carrito">0</span></a>
+  <span id="zona-login"></span>
+`;
+document.body.prepend(topbar);
 
-document.body.insertAdjacentHTML("afterbegin", `
+const overlay = document.createElement("div");
+overlay.className = "overlay";
+overlay.onclick = cerrarMenu;
+document.body.appendChild(overlay);
 
-  <!-- --- BOTON PARA ABRIR LA BARRA --- -->
-  <!-- --- Es el boton con las 3 rayitas que esta arriba a la izquierda --- -->
-  <button id="btn-menu" class="btn-menu">☰</button>
+const sidebar = document.createElement("aside");
+sidebar.className = "sidebar";
+sidebar.innerHTML = `
+  <div class="sidebar-top">
+    <img class="sidebar-logo" src="/logo-blanco.png" alt="Riqsin">
+  </div>
+  <p class="sidebar-sub">Tecnologia para conectar</p>
+  <nav class="sidebar-nav">
+    <a class="nav-link" href="/">🏠 Inicio</a>
+    <a class="nav-link" href="/productos/">🛍️ Productos</a>
+    <a class="nav-link" href="/mascotas/">🐾 Mascotas</a>
+    <a class="nav-link" href="/contacto/">📞 Contacto</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <a class="link-simple" href="/terminos/">📄 Terminos</a>
+    <a class="link-simple" href="/privacidad/">🔒 Privacidad</a>
+    <a class="link-simple" href="/legal/">⚖️ Legal</a>
+    <p>Riqsin - 2026</p>
+  </div>
+`;
+document.body.appendChild(sidebar);
 
-  <!-- --- FONDO OSCURO --- -->
-  <!-- --- Cuando la barra esta abierta, esto oscurece el resto de la pagina --- -->
-  <!-- --- Si tocas aca afuera, la barra se cierra --- -->
-  <div id="overlay" class="overlay"></div>
-
-  <!-- --- LA BARRA LATERAL --- -->
-  <aside id="sidebar" class="sidebar">
-
-    <!-- --- PARTE DE ARRIBA: LOGO Y BOTON PARA CERRAR --- -->
-    <div class="sidebar-top">
-      <span class="logo">RIQSIN</span>
-      <button id="btn-close" class="btn-close">✕</button>
-    </div>
-
-    <!-- --- TEXTITO ABAJO DEL LOGO --- -->
-    <p class="sidebar-sub">Tecnologia para conectar</p>
-
-    <!-- --- LINKS DE LA BARRA --- -->
-    <!-- --- ACA CAMBIAS LAS PAGINAS --- -->
-    <!-- --- Para agregar una pagina, copia una linea y cambia el emoji, el nombre y el link --- -->
-    <!-- --- Para borrar una, borra toda su linea --- -->
-    <nav class="sidebar-nav">
-      <a class="nav-link" href="/">🏠 Inicio</a>
-      <a class="nav-link" href="/cuenta/">👤 Mi Cuenta</a>
-      <a class="nav-link" href="/productos/">🛍️ Productos</a>
-      <a class="nav-link" href="/carrito/">🛒 Carrito (<span id="num-carrito">0</span>)</a>
-      <a class="nav-link" href="/contacto/">💬 Contacto</a>
-    </nav>
-
-    <!-- --- PARTE DE ABAJO: BOTONES --- -->
-    <!-- --- BOTON DE WHATSAPP: toca y abre el chat con tu numero --- -->
-    <!-- --- Para cambiar tu numero, cambia solo los numeros de aca: 5491100000000 --- -->
-    <div class="sidebar-bottom">
-      <a class="btn-primary" href="https://wa.me/5491100000000?text=Hola%20Riqsin!%20Quiero%20mi%20nfc" target="_blank">Pedir el mío →</a>
-
-      <!-- --- BOTON DE IG: toca y va directo a tu perfil --- -->
-      <!-- --- Para cambiar tu usuario, cambia solo lo de aca: riqsin --- -->
-      <a class="link-simple" href="https://instagram.com/nfc.riqsin" target="_blank">IG @nfc.riqsin</a>
-
-      <!-- --- TU DOMINIO --- -->
-      <p>riqsin.com.ar</p>
-    </div>
-
-  </aside>
-`);
-
-// --------------------------------------------------
-// --- 2. ABRIR Y CERRAR LA BARRA ---
-// --- Esto hace que funcione el boton ☰, la ✕ y tocar afuera ---
-// --------------------------------------------------
-
-// --- Agarra la barra y el fondo oscuro para poder abrirlos y cerrarlos ---
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("overlay");
-
-// --- ABRIR: cuando tocas el boton ☰, le agrega la clase "open" y se muestra ---
-document.getElementById("btn-menu").onclick = () => {
+function toggleMenu(){
+  const abierto = sidebar.classList.contains("open");
+  if(abierto){
+    cerrarMenu();
+  } else {
+    abrirMenu();
+  }
+}
+function abrirMenu(){
   sidebar.classList.add("open");
   overlay.classList.add("show");
-};
-
-// --- CERRAR: esta funcion saca la clase "open" y la esconde ---
-const cerrarBarra = () => {
+}
+function cerrarMenu(){
   sidebar.classList.remove("open");
   overlay.classList.remove("show");
-};
+}
 
-// --- CERRAR cuando tocas la ✕ ---
-document.getElementById("btn-close").onclick = cerrarBarra;
+function actualizarNumerito(){
+  const num = document.getElementById("num-carrito");
+  if(!num) return;
+  const carrito = JSON.parse(localStorage.getItem("riqsin_carrito") || "[]");
+  num.textContent = carrito.length;
+}
+actualizarNumerito();
 
-// --- CERRAR cuando tocas afuera, en el fondo oscuro ---
-overlay.onclick = cerrarBarra;
-
-// --------------------------------------------------
-// --- 3. MARCAR EN NARANJA EN QUE PAGINA ESTAS ---
-// --- Si estas en Productos, el boton de Productos queda naranja ---
-// --------------------------------------------------
-
-// --- Se fija en que pagina estas ahora ---
-const paginaActual = window.location.pathname;
-
-// --- Recorre todos los links y al que coincide lo pinta ---
-document.querySelectorAll(".sidebar-nav a").forEach((a) => {
-  if (a.getAttribute("href") === paginaActual || a.getAttribute("href") === paginaActual + "/") {
-    a.classList.add("active");
-  }
-});
+function actualizarLogin(){
+  const zona = document.getElementById("zona-login");
+  if(!zona) return;
+  zona.innerHTML = '<a class="btn-login" href="/cuenta/">👤 Iniciar Sesion</a>';
+  setTimeout(() => {
+    if(window.firebaseAuth && window.firebaseAuth.onAuthStateChanged){
+      window.firebaseAuth.onAuthStateChanged((user) => {
+        if(user){
+          zona.innerHTML = '<a class="btn-login logueado" href="/perfil/">👤 Mi Perfil</a>';
+        } else {
+          zona.innerHTML = '<a class="btn-login" href="/cuenta/">👤 Iniciar Sesion</a>';
+        }
+      });
+    }
+  }, 500);
+}
+actualizarLogin();
