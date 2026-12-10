@@ -18,13 +18,13 @@ h1 em{color:#ff8c00;font-style:normal}
 .logo{font-size:28px;font-weight:900;letter-spacing:2px}
 .logo span{color:#ff8c00}
 
-/* --- 2. BOTONES --- */
+/* --- 2. BOTONES GENERALES --- */
 .btn-primary{background:#ff8c00;color:#000;padding:14px 18px;border-radius:999px;font-weight:800;display:inline-block;text-align:center;text-decoration:none;border:none;cursor:pointer}
-.btn-secondary{border:1px solid #fff;padding:14px 18px;border-radius:999px;font-weight:700;color:#fff;text-decoration:none;display:inline-block}
+.btn-secondary{border:2px solid #fff;background:transparent;padding:14px 18px;border-radius:999px;font-weight:700;color:#fff;text-decoration:none;display:inline-block}
 .btn-card{background:#ff8c00;color:#000;padding:11px;border-radius:999px;font-weight:800;display:block;text-align:center;text-decoration:none}
 .badge{background:#222;border:1px solid #ff8c00;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700}
 .btn1{background:#ff8c00;color:#000;padding:16px 28px;border-radius:999px;font-weight:900;display:inline-block;text-decoration:none}
-.btn2{border:1px solid #555;color:#fff;padding:16px 28px;border-radius:999px;font-weight:800;display:inline-block;text-decoration:none}
+.btn2{border:2px solid #fff;color:#fff;background:transparent;padding:16px 28px;border-radius:999px;font-weight:800;display:inline-block;text-decoration:none}
 
 /* --- 3. BARRA DE ARRIBA --- */
 .topbar{
@@ -169,8 +169,8 @@ h1 em{color:#ff8c00;font-style:normal}
 .mitad-contenido h1{font-size:52px;line-height:.9;margin:0}
 .mitad-contenido h1 span{color:#ff8c00}
 .mitad-contenido p{margin:10px 0}
-.btn-naranja{display:inline-block;background:#ff8a00;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none;margin-top:10px;margin-right:8px}
-.btn-blanco{display:inline-block;background:#fff;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none;margin-top:10px}
+.btn-naranja{display:inline-block;background:#ff8a00;color:#000;font-weight:900;padding:12px 22px;border-radius:30px;text-decoration:none;margin-top:10px;margin-right:8px}
+.btn-blanco{display:inline-block;background:#fff;color:#000;font-weight:900;padding:12px 22px;border-radius:30px;text-decoration:none;margin-top:10px;border:2px solid #000}
 .anim-celu{animation:flotar 3s ease-in-out infinite}
 @keyframes flotar{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.02)}}
 .seccion{width:100%;padding:70px 0;background:transparent}
@@ -230,8 +230,8 @@ h1 em{color:#ff8c00;font-style:normal}
 .prod-cuotas{color:#bbb}
 .prod-stock{color:#00d26a;font-weight:800;margin-top:18px}
 .prod-envio{color:#bbb;margin:8px 0 20px}
-.btn-carrito{width:100%;background:#ff8c00;color:#000;border:none;padding:16px;border-radius:999px;font-weight:900;font-size:17px;cursor:pointer;margin-bottom:10px}
-.btn-whatsapp-prod{width:100%;background:#25D366;color:#000;padding:16px;border-radius:999px;font-weight:900;font-size:17px;display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn-carrito{width:100%;background:#ff8c00;color:#000;border:none;padding:16px;border-radius:999px;font-weight:900;font-size:17px;cursor:pointer;margin-bottom:12px;box-shadow:0 4px 0 #b35e00}
+.btn-whatsapp-prod{width:100%;background:#fff;color:#000;padding:16px;border-radius:999px;font-weight:900;font-size:17px;display:block;text-align:center;text-decoration:none;box-sizing:border-box;border:3px solid #25D366}
 .prod-garantia{color:#bbb;font-size:14px;margin-top:16px}
 .prod-desc{margin-top:40px;background:#161616;border-radius:20px;padding:28px}
 .prod-desc h2{font-size:28px;margin-bottom:12px}
@@ -259,7 +259,7 @@ h1 em{color:#ff8c00;font-style:normal}
 .card-perfil{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:20px;padding:22px;margin-bottom:16px}
 .card-perfil h2{font-size:22px;margin-bottom:10px}
 .card-perfil p{color:#bbb;margin:6px 0}
-.btn-salir{background:none;border:1px solid #ff4444;color:#ff4444;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px}
+.btn-salir{background:#fff;border:2px solid #ff4444;color:#ff4444;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px}
 
 /* --- AVISO --- */
 .aviso{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -275,16 +275,16 @@ h1 em{color:#ff8c00;font-style:normal}
 .aviso-btn{background:#ff8c00;color:#000;border:none;padding:15px 30px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer;width:100%}
 .aviso-chico{color:#777;font-size:12px;margin-top:14px}
 
-/* --- CARRITO --- */
+/* --- CARRITO --- BOTONES BIEN DISTINTOS --- */
 .main-carrito{width:100%;max-width:700px;margin:0 auto;padding:70px 24px 40px;box-sizing:border-box}
 .sub-carrito{color:#ffe8cc;margin:10px 0 24px}
 .item-carrito{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.item-carrito button{background:#333;color:#fff;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer}
-.total-carrito{font-size:24px;font-weight:900;margin:20px 0;text-align:right}
-.btn-mp{display:block;background:#009EE3;color:#fff;padding:16px;text-align:center;border-radius:999px;font-weight:900;text-decoration:none;margin-bottom:10px}
-.btn-wa{display:block;background:#25D366;color:#000;padding:16px;text-align:center;border-radius:999px;font-weight:900;text-decoration:none;margin-bottom:10px}
-.btn-vaciar{background:none;border:1px solid #ff4444;color:#ff4444;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer}
-.chico-carrito{color:#ffe8cc;font-size:13px;margin-top:16px}
+.item-carrito button{background:#fff;color:#000;border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;font-weight:900}
+.total-carrito{font-size:24px;font-weight:900;margin:20px 0;text-align:right;color:#fff;background:#000;padding:14px 18px;border-radius:14px}
+.btn-mp{display:block;background:#009EE3;color:#fff;padding:16px;text-align:center;border-radius:999px;font-weight:900;text-decoration:none;margin-bottom:12px;font-size:16px;box-shadow:0 4px 0 #005f8a}
+.btn-wa{display:block;background:#25D366;color:#000;padding:16px;text-align:center;border-radius:999px;font-weight:900;text-decoration:none;margin-bottom:12px;font-size:16px;box-shadow:0 4px 0 #0f7a3a}
+.btn-vaciar{background:#fff;border:2px solid #ff4444;color:#ff4444;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer}
+.chico-carrito{color:#ffe8cc;font-size:13px;margin-top:16px;background:rgba(0,0,0,0.4);padding:12px;border-radius:12px}
 
 /* --- FONDO OLAS NARANJA --- */
 .fondo-olas{position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg, #ff9d00 0%, #ff6a00 40%, #e84900 70%, #1a0a00 100%);overflow:hidden}
