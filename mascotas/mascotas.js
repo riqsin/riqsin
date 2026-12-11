@@ -55,6 +55,38 @@ async function cargarMisMascotas(uid){
   }
 }
 
+// --- GENERAR ID SECUENCIAL 00000001, 00000002, etc ---
+async function generarIdMascota(){
+  const { doc, getDoc, setDoc } = window.firebaseDB;
+  const db = window.firebaseDB.db;
+  const refContador = doc(db, "contadores", "mascotas");
+
+  // Si firebase.js tiene runTransaction, lo usamos para que no se repita el numero
+  if(window.firebaseDB.runTransaction){
+    const nuevoNumero = await window.firebaseDB.runTransaction(db, async (transaction) => {
+      const snap = await transaction.get(refContador);
+      let actual = 0;
+      if(snap.exists()){
+        actual = snap.data().ultimo || 0;
+      }
+      const siguiente = actual + 1;
+      transaction.set(refContador, { ultimo: siguiente });
+      return siguiente;
+    });
+    return String(nuevoNumero).padStart(8, "0");
+  }
+
+  // Si no tiene runTransaction, lo hacemos simple con get + set
+  const snap = await getDoc(refContador);
+  let actual = 0;
+  if(snap.exists()){
+    actual = snap.data().ultimo || 0;
+  }
+  const siguiente = actual + 1;
+  await setDoc(refContador, { ultimo: siguiente });
+  return String(siguiente).padStart(8, "0");
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if(!usuarioActual){
@@ -65,7 +97,7 @@ form.addEventListener("submit", async (e) => {
     alert("Falta firebase.js");
     return;
   }
-  const { collection, addDoc } = window.firebaseDB;
+  const { doc, setDoc } = window.firebaseDB;
   const datos = {
     nombre: document.getElementById("m-nombre").value,
     raza: document.getElementById("m-raza").value,
@@ -82,9 +114,10 @@ form.addEventListener("submit", async (e) => {
     creado: new Date().toISOString()
   };
   try{
-    const docRef = await addDoc(collection(window.firebaseDB.db, "mascotas"), datos);
+    const idBonito = await generarIdMascota();
+    await setDoc(doc(window.firebaseDB.db, "mascotas", idBonito), datos);
     alert("Listo! Tu mascota quedó creada y en revisión. Cuando verifiquemos tu pago, la activamos.");
-    window.location.href = "/mascotas/pets/?id=" + docRef.id;
+    window.location.href = "/mascotas/pets/?id=" + idBonito;
   } catch(err){
     alert("Error: " + err.message);
   }
