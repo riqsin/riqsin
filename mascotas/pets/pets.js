@@ -3,6 +3,7 @@ const cargando = document.getElementById("cargando-mascota");
 const contenido = document.getElementById("contenido-mascota");
 const zonaEditar = document.getElementById("zona-editar");
 const formEditar = document.getElementById("form-editar");
+const btnEliminar = document.getElementById("btn-eliminar");
 
 const params = new URLSearchParams(window.location.search);
 const idMascota = params.get("id");
@@ -80,7 +81,7 @@ function mostrarMascota(){
     btnLlamar.style.display = "none";
   }
 
-  // Solo el dueño puede editar
+  // Solo el dueño puede editar y eliminar
   if(usuarioActual && usuarioActual.uid === datosMascota.duenoUid){
     zonaEditar.style.display = "block";
     document.getElementById("e-nombre").value = datosMascota.nombre || "";
@@ -116,3 +117,23 @@ formEditar.addEventListener("submit", async (e) => {
     alert("Error: " + err.message);
   }
 });
+
+// --- ELIMINAR MASCOTA, SOLO DUEÑO ---
+if(btnEliminar){
+  btnEliminar.addEventListener("click", async () => {
+    if(!usuarioActual || !datosMascota || usuarioActual.uid !== datosMascota.duenoUid){
+      alert("Solo el dueño puede eliminar");
+      return;
+    }
+    const confirmar = confirm("¿Seguro que querés eliminar a " + datosMascota.nombre + "? No se puede recuperar.");
+    if(!confirmar) return;
+    try{
+      const { doc, deleteDoc } = window.firebaseDB;
+      await deleteDoc(doc(window.firebaseDB.db, "mascotas", idMascota));
+      alert("Mascota eliminada");
+      window.location.href = "/mascotas/";
+    } catch(err){
+      alert("Error: " + err.message);
+    }
+  });
+}
