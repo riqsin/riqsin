@@ -17,10 +17,11 @@ export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// --- ESTO ES LO QUE FALTABA ---
-// Lo dejamos en window para que lo puedan usar carrito.js, mascotas.js, sidebar.js, etc.
-window.firebaseAuth = auth;
-window.firebaseAuth.onAuthStateChanged = (callback) => onAuthStateChanged(auth, callback);
+// --- Para que lo puedan usar carrito.js, mascotas.js, sidebar.js ---
+window.firebaseAuth = {
+  onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
+  get currentUser(){ return auth.currentUser; }
+};
 
 window.firebaseDB = {
   db,
@@ -33,3 +34,5 @@ window.firebaseDB = {
   query,
   where
 };
+
+window.firebaseListo = true;

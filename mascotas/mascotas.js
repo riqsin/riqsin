@@ -1,5 +1,4 @@
 // --- MASCOTAS: crear + ver mis mascotas ---
-const msg = document.getElementById("msg-mascotas");
 const zona = document.getElementById("zona-agregar");
 const form = document.getElementById("form-mascota");
 const listaMis = document.getElementById("lista-mis-mascotas");
@@ -7,43 +6,53 @@ const seccionMis = document.getElementById("mis-mascotas");
 
 let usuarioActual = null;
 
-if(window.firebaseAuth && window.firebaseAuth.onAuthStateChanged){
-  window.firebaseAuth.onAuthStateChanged((user) => {
-    usuarioActual = user;
-    if(!user){
-      zona.innerHTML = `
-        <p class="chico-carrito">Para agregar tu mascota tenés que crear tu cuenta o iniciar sesión.</p>
-        <a class="btn-carrito" href="/cuenta/" style="text-align:center;display:block;text-decoration:none">Iniciar Sesión / Crear cuenta</a>
-      `;
-      form.classList.add("oculto");
-    } else {
-      zona.innerHTML = `<p class="chico-carrito">Creando como: <strong>${user.email}</strong></p>`;
-      form.classList.remove("oculto");
-      cargarMisMascotas(user.uid);
-    }
-  });
+// --- Espera a que cargue firebase.js, si no queda en "Cargando..." ---
+function esperarFirebase(){
+  if(window.firebaseAuth && window.firebaseAuth.onAuthStateChanged){
+    window.firebaseAuth.onAuthStateChanged((user) => {
+      usuarioActual = user;
+      if(!user){
+        zona.innerHTML = `
+          <p class="chico-carrito">Para agregar tu mascota tenés que crear tu cuenta o iniciar sesión.</p>
+          <a class="btn-carrito" href="/cuenta/" style="text-align:center;display:block;text-decoration:none">Iniciar Sesión / Crear cuenta</a>
+        `;
+        form.classList.add("oculto");
+      } else {
+        zona.innerHTML = `<p class="chico-carrito">Creando como: <strong>${user.email}</strong></p>`;
+        form.classList.remove("oculto");
+        cargarMisMascotas(user.uid);
+      }
+    });
+  } else {
+    setTimeout(esperarFirebase, 300);
+  }
 }
+esperarFirebase();
 
 async function cargarMisMascotas(uid){
   if(!window.firebaseDB) return;
-  const { collection, query, where, getDocs } = window.firebaseDB;
-  const q = query(collection(window.firebaseDB.db, "mascotas"), where("duenoUid", "==", uid));
-  const snap = await getDocs(q);
-  if(snap.empty) return;
-  seccionMis.style.display = "block";
-  listaMis.innerHTML = "";
-  snap.forEach((doc) => {
-    const m = doc.data();
-    listaMis.innerHTML += `
-      <div class="item-carrito">
-        <div>
-          <strong>${m.nombre}</strong> - ${m.estado === "activa" ? "✅ Activa" : "⏳ En revisión"}<br>
-          <span>${m.raza || ""}</span>
+  try{
+    const { collection, query, where, getDocs } = window.firebaseDB;
+    const q = query(collection(window.firebaseDB.db, "mascotas"), where("duenoUid", "==", uid));
+    const snap = await getDocs(q);
+    if(snap.empty) return;
+    seccionMis.style.display = "block";
+    listaMis.innerHTML = "";
+    snap.forEach((doc) => {
+      const m = doc.data();
+      listaMis.innerHTML += `
+        <div class="item-carrito">
+          <div>
+            <strong>${m.nombre}</strong> - ${m.estado === "activa" ? "✅ Activa" : "⏳ En revisión"}<br>
+            <span>${m.raza || ""}</span>
+          </div>
+          <a class="btn-login" href="/mascotas/pets/?id=${doc.id}">Ver / Editar</a>
         </div>
-        <a class="btn-login" href="/mascotas/pets/?id=${doc.id}">Ver / Editar</a>
-      </div>
-    `;
-  });
+      `;
+    });
+  } catch(err){
+    console.log("Error cargando mascotas:", err);
+  }
 }
 
 form.addEventListener("submit", async (e) => {
