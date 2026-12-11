@@ -7,19 +7,12 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-
 <main class="main-productos">
-  <a class="volver" href="/mascotas/">← Volver a Mascotas</a>
-
-  <div id="cargando-mascota">
-    <p class="chico">Cargando mascota...</p>
-  </div>
-
+  <a class="volver" href="/mascotas/">Volver a Mascotas</a>
+  <div id="cargando-mascota"><p class="chico">Cargando mascota...</p></div>
   <div id="contenido-mascota" style="display:none">
     <div class="prod-detalle">
-      <div class="prod-foto-principal" id="foto-mascota">
-        <span style="font-size:80px">🐶</span>
-      </div>
+      <div class="prod-foto-principal" id="foto-mascota"><span style="font-size:80px">🐶</span></div>
       <div class="prod-info">
         <span class="prod-categoria" id="estado-mascota">EN REVISION</span>
         <h1 id="nombre-mascota">Nombre</h1>
@@ -29,89 +22,43 @@
         <p><strong>Edad:</strong> <span id="edad-mascota"></span></p>
         <p><strong>Color:</strong> <span id="color-mascota"></span></p>
         <p><strong>Sexo:</strong> <span id="sexo-mascota"></span></p>
-        <p><strong>Tamaño:</strong> <span id="tamano-mascota"></span></p>
+        <p><strong>Tamano:</strong> <span id="tamano-mascota"></span></p>
         <p><strong>Vacunas:</strong> <span id="vacunas-mascota"></span></p>
         <p><strong>Castrado:</strong> <span id="castrado-mascota"></span></p>
-        <p><strong>Instagram:</strong> <a id="instagram-mascota" href="#" target="_blank"></a></p>
+        <p><strong>IG:</strong> <a id="ig-mascota" href="#" target="_blank"></a></p>
         <p><strong>Contacto:</strong> <span id="telefono-mascota"></span></p>
         <p><strong>Zona:</strong> <span id="direccion-mascota"></span></p>
-        <a class="btn-wa" id="btn-llamar" href="#" target="_blank">Contactar al dueño por WhatsApp</a>
+        <a class="btn-wa" id="btn-llamar" href="#" target="_blank">Contactar al dueno</a>
+        <div style="background:#111; border:1px solid #333; border-radius:12px; padding:12px; margin-top:12px">
+          <p><strong>Suscripcion collar:</strong> <span id="suscripcion-mascota"></span></p>
+          <p><strong>Ultimo pago:</strong> <span id="ultimo-pago-mascota"></span></p>
+          <p><strong>Proximo pago:</strong> <span id="proximo-pago-mascota"></span></p>
+          <p class="chico">Para mantener el perfil activo, paga $5.000 por mes y mandanos el comprobante.</p>
+          <a class="btn-wa" href="https://wa.me/5491125310268?text=Hola Riqsin! Quiero pagar la suscripcion de mi mascota" target="_blank">Pagar suscripcion</a>
+        </div>
       </div>
     </div>
-
-    <!-- EDITAR, SOLO SI SOS EL DUEÑO -->
     <div class="prod-desc" id="zona-editar" style="display:none">
       <h2>Editar mi mascota</h2>
       <p class="chico">Solo vos podes cambiar esto.</p>
       <form id="form-editar" class="form-cuenta">
-        <label>Nombre
-          <input id="e-nombre" required>
-        </label>
-        <label>Raza
-          <input id="e-raza">
-        </label>
-        <label>Edad
-          <input id="e-edad" placeholder="Ej: 2 años">
-        </label>
-        <label>Color
-          <input id="e-color" placeholder="Ej: Negro con blanco">
-        </label>
-        <label>Sexo
-          <select id="e-sexo">
-            <option value="">No decir</option>
-            <option value="Macho">Macho</option>
-            <option value="Hembra">Hembra</option>
-          </select>
-        </label>
-        <label>Tamaño
-          <select id="e-tamano">
-            <option value="">No decir</option>
-            <option value="Chico">Chico</option>
-            <option value="Mediano">Mediano</option>
-            <option value="Grande">Grande</option>
-          </select>
-        </label>
-        <label>Vacunas
-          <select id="e-vacunas">
-            <option value="">No decir</option>
-            <option value="Al dia">Al dia</option>
-            <option value="Faltan vacunas">Faltan vacunas</option>
-            <option value="No tiene">No tiene</option>
-          </select>
-        </label>
-        <label>¿Está castrado?
-          <select id="e-castrado">
-            <option value="">No decir</option>
-            <option value="Si">Si</option>
-            <option value="No">No</option>
-          </select>
-        </label>
-        <label>Instagram (sin @)
-          <input id="e-instagram" placeholder="kev07_ok">
-        </label>
-        <label>Numero de contacto
-          <input id="e-telefono" required>
-        </label>
-        <label>Direccion
-          <input id="e-direccion">
-        </label>
-        <label>Foto (link)
-          <input id="e-foto" placeholder="Pega el link de la foto">
-        </label>
-        <label>Nota (alergias, si esta perdida, etc)
-          <input id="e-nota">
-        </label>
-        <label>
-          <span>Esta perdida?</span>
-          <select id="e-perdida">
-            <option value="no">No, esta conmigo</option>
-            <option value="si">Si, esta perdida, ayudenme</option>
-          </select>
-        </label>
+        <label>Nombre<input id="e-nombre" required></label>
+        <label>Raza<input id="e-raza"></label>
+        <label>Edad<input id="e-edad"></label>
+        <label>Color<input id="e-color"></label>
+        <label>Sexo<select id="e-sexo"><option value="">No decir</option><option value="Macho">Macho</option><option value="Hembra">Hembra</option></select></label>
+        <label>Tamano<select id="e-tamano"><option value="">No decir</option><option value="Chico">Chico</option><option value="Mediano">Mediano</option><option value="Grande">Grande</option></select></label>
+        <label>Vacunas<select id="e-vacunas"><option value="">No decir</option><option value="Al dia">Al dia</option><option value="Faltan vacunas">Faltan vacunas</option><option value="No tiene">No tiene</option></select></label>
+        <label>Esta castrado?<select id="e-castrado"><option value="">No decir</option><option value="Si">Si</option><option value="No">No</option></select></label>
+        <label>IG (sin @)<input id="e-ig" placeholder="kev07_ok"></label>
+        <label>Numero de contacto<input id="e-telefono" required></label>
+        <label>Direccion<input id="e-direccion"></label>
+        <label>Foto (link)<input id="e-foto" placeholder="Pega el link de la foto"></label>
+        <label>Nota<input id="e-nota"></label>
+        <label><span>Esta perdida?</span><select id="e-perdida"><option value="no">No, esta conmigo</option><option value="si">Si, esta perdida</option></select></label>
         <button class="btn-carrito" type="submit">Guardar cambios</button>
         <p id="msg-editar" class="msg"></p>
       </form>
-
       <hr style="margin:20px 0; border:1px solid #333">
       <h3 style="color:#ff4444">Zona peligrosa</h3>
       <p class="chico">Si borras la mascota, se borra su pagina para siempre.</p>
@@ -119,11 +66,9 @@
     </div>
   </div>
 </main>
-
 <script type="module" src="/firebase.js"></script>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
 <script src="/mascotas/pets/pets.js"></script>
-
 </body>
 </html>

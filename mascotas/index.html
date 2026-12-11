@@ -7,124 +7,54 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-
 <main class="main-productos">
-  <h1>🐾 Mascotas</h1>
+  <h1>Mascotas</h1>
   <p class="sub-productos">Collar NFC + QR para tu mascota. Si se pierde, la encuentran y te llaman al toque.</p>
-
-  <!-- COLLAR COMO PRODUCTO -->
   <div class="prod-detalle">
-    <div class="prod-foto-principal">
-      <span style="font-size:80px">🐶</span>
-    </div>
+    <div class="prod-foto-principal"><span style="font-size:80px">🐶</span></div>
     <div class="prod-info">
       <span class="prod-categoria">COLLAR NFC</span>
       <h1>Collar NFC Mascotas</h1>
-      <p>Con NFC + QR, tu mascota tiene su propia página con tus datos.</p>
+      <p>Con NFC + QR, tu mascota tiene su propia pagina con tus datos.</p>
       <div class="prod-precio-grande">$20.000</div>
       <p class="prod-cuotas">+ $5.000 por mes para que el perfil siga activo</p>
-      <p class="prod-stock">● En stock</p>
+      <p class="prod-stock">En stock</p>
       <a class="btn-carrito" href="/productos/prod-01/" style="text-align:center;display:block;text-decoration:none">Ver Collar</a>
-      <a class="btn-whatsapp-prod" href="/productos/prod-01/">Comprar Collar</a>
+      <a class="btn-wa" href="/productos/prod-01/">Comprar Collar</a>
     </div>
   </div>
-
-  <!-- AGREGAR MASCOTA -->
   <div class="prod-desc" style="margin-top:30px">
     <h2>Agregar mi mascota</h2>
-    <p>¿Ya compraste el collar? Creá la página de tu mascota. Queda en revisión hasta que verifiquemos tu pago.</p>
+    <p>Ya compraste el collar? Crea la pagina de tu mascota. Queda en revision hasta que verifiquemos tu pago.</p>
     <p id="msg-mascotas" class="msg"></p>
-
-    <div id="zona-agregar">
-      <p class="chico">Cargando...</p>
-    </div>
-
+    <div id="zona-agregar"><p class="chico">Cargando...</p></div>
     <form id="form-mascota" class="form-cuenta oculto">
-      <label>Nombre de tu mascota
-        <input id="m-nombre" required placeholder="Ej: Firulais">
-      </label>
-      <label>Raza
-        <input id="m-raza" placeholder="Ej: Golden, Caniche, Gato naranja">
-      </label>
-      <label>Edad
-        <input id="m-edad" placeholder="Ej: 2 años, 6 meses">
-      </label>
-      <label>Color
-        <input id="m-color" placeholder="Ej: Negro con blanco">
-      </label>
-      <label>Sexo
-        <select id="m-sexo">
-          <option value="">No decir</option>
-          <option value="Macho">Macho</option>
-          <option value="Hembra">Hembra</option>
-        </select>
-      </label>
-      <label>Tamaño
-        <select id="m-tamano">
-          <option value="">No decir</option>
-          <option value="Chico">Chico</option>
-          <option value="Mediano">Mediano</option>
-          <option value="Grande">Grande</option>
-        </select>
-      </label>
-      <label>Vacunas
-        <select id="m-vacunas">
-          <option value="">No decir</option>
-          <option value="Al dia">Al dia</option>
-          <option value="Faltan vacunas">Faltan vacunas</option>
-          <option value="No tiene">No tiene</option>
-        </select>
-      </label>
-      <label>¿Está castrado?
-        <select id="m-castrado">
-          <option value="">No decir</option>
-          <option value="Si">Si</option>
-          <option value="No">No</option>
-        </select>
-      </label>
-      <label>Instagram del dueño (sin @)
-        <input id="m-instagram" placeholder="Ej: kev07_ok">
-      </label>
-      <label>Tu número de contacto
-        <input id="m-telefono" required placeholder="Ej: 11 1234-5678">
-      </label>
-      <label>Dirección
-        <input id="m-direccion" placeholder="Ej: Burzaco, Buenos Aires">
-      </label>
-      <label>Foto de tu mascota (link de la foto)
-        <input id="m-foto" placeholder="Pegá el link de la foto, si tenés">
-      </label>
-      <label>¿Algo más que quieras que se vea? (alergias, si está perdida, etc)
-        <input id="m-nota" placeholder="Ej: Es miedoso, tiene chapita, etc">
-      </label>
-
+      <label>Nombre de tu mascota<input id="m-nombre" required placeholder="Ej: Firulais"></label>
+      <label>Raza<input id="m-raza" placeholder="Ej: Golden, Caniche"></label>
+      <label>Edad<input id="m-edad" placeholder="Ej: 2 años"></label>
+      <label>Color<input id="m-color" placeholder="Ej: Negro con blanco"></label>
+      <label>Sexo<select id="m-sexo"><option value="">No decir</option><option value="Macho">Macho</option><option value="Hembra">Hembra</option></select></label>
+      <label>Tamano<select id="m-tamano"><option value="">No decir</option><option value="Chico">Chico</option><option value="Mediano">Mediano</option><option value="Grande">Grande</option></select></label>
+      <label>Vacunas<select id="m-vacunas"><option value="">No decir</option><option value="Al dia">Al dia</option><option value="Faltan vacunas">Faltan vacunas</option><option value="No tiene">No tiene</option></select></label>
+      <label>Esta castrado?<select id="m-castrado"><option value="">No decir</option><option value="Si">Si</option><option value="No">No</option></select></label>
+      <label>【entity-IG¦canonical_name=IG】 del dueno (sin @)<input id="m-【entity-ig¦canonical_name=IG】" placeholder="Ej: kev07_ok"></label>
+      <label>Tu numero de contacto<input id="m-telefono" required placeholder="Ej: 11 1234-5678"></label>
+      <label>Direccion<input id="m-direccion" placeholder="Ej: Burzaco, Buenos Aires"></label>
+      <label>Foto de tu mascota (link)<input id="m-foto" placeholder="Pega el link de la foto"></label>
+      <label>Algo mas que quieras que se vea?<input id="m-nota" placeholder="Ej: Es miedoso"></label>
       <h3 style="margin-top:10px">Comprobante de compra</h3>
-      <label>Email con el que pagaste en Mercado Pago
-        <input id="m-email-pago" required placeholder="El email que usaste para pagar">
-      </label>
-      <label>Número de operación de Mercado Pago
-        <input id="m-operacion" required placeholder="Ej: #123456789 - está en tu comprobante">
-      </label>
-      <label>Link o descripción del comprobante
-        <input id="m-comprobante" placeholder="Pegá el link de la captura o contanos">
-      </label>
-
-      <button class="btn-carrito" type="submit">Crear página de mi mascota</button>
-      <p class="chico">Queda en "En revisión" hasta que verifiquemos tu pago en Mercado Pago.</p>
+      <label>Email con el que pagaste<input id="m-email-pago" required placeholder="El email que usaste para pagar"></label>
+      <label>Numero de operacion<input id="m-operacion" required placeholder="Ej: #123456789"></label>
+      <label>Link o descripcion del comprobante<input id="m-comprobante" placeholder="Pega el link de la captura"></label>
+      <button class="btn-carrito" type="submit">Crear pagina de mi mascota</button>
+      <p class="chico">Queda en En revision hasta que verifiquemos tu pago.</p>
     </form>
   </div>
-
-  <!-- MIS MASCOTAS -->
-  <div class="prod-desc" id="mis-mascotas" style="display:none">
-    <h2>Mis mascotas</h2>
-    <div id="lista-mis-mascotas"></div>
-  </div>
+  <div class="prod-desc" id="mis-mascotas" style="display:none"><h2>Mis mascotas</h2><div id="lista-mis-mascotas"></div></div>
 </main>
-
 <script type="module" src="/firebase.js"></script>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
 <script src="/mascotas/mascotas.js"></script>
-
 </body>
 </html>
