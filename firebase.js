@@ -1,7 +1,7 @@
 // --- FIREBASE ---
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, setDoc, getDocs, getDoc, doc, updateDoc, deleteDoc, query, where, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // --- TU CONFIG ---
 const firebaseConfig = {
@@ -26,13 +26,17 @@ window.firebaseAuth = {
 window.firebaseDB = {
   db,
   collection,
-  addDoc,
-  getDocs,
-  getDoc,
   doc,
+  addDoc,
+  setDoc,
+  getDoc,
+  getDocs,
   updateDoc,
+  deleteDoc,
   query,
-  where
+  where,
+  orderBy,
+  runTransaction
 };
 
 window.firebaseListo = true;
