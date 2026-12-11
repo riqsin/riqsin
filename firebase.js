@@ -1,12 +1,9 @@
 // --- FIREBASE ---
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// --- ACA VA TU CONFIG QUE COPIASTE ---
-// --- Copia solo desde const firebaseConfig hasta el } ---
-
+// --- TU CONFIG ---
 const firebaseConfig = {
   apiKey: "AIzaSyC-SUzayJbM5I3ix1hL7II3OBjFt971B-o",
   authDomain: "riqsin-3631f.firebaseapp.com",
@@ -19,3 +16,20 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+
+// --- ESTO ES LO QUE FALTABA ---
+// Lo dejamos en window para que lo puedan usar carrito.js, mascotas.js, sidebar.js, etc.
+window.firebaseAuth = auth;
+window.firebaseAuth.onAuthStateChanged = (callback) => onAuthStateChanged(auth, callback);
+
+window.firebaseDB = {
+  db,
+  collection,
+  addDoc,
+  getDocs,
+  getDoc,
+  doc,
+  updateDoc,
+  query,
+  where
+};
