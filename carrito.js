@@ -13,6 +13,19 @@ const LINKS_MP = {
 
 const MI_WHATSAPP = "5491125310268";
 
+// --- Busca el link aunque el nombre venga con otro formato ---
+function buscarLinkMP(nombre){
+  if(!nombre) return null;
+  if(LINKS_MP[nombre]) return LINKS_MP[nombre];
+  const limpio = nombre.trim().toLowerCase();
+  for(const clave in LINKS_MP){
+    if(clave.trim().toLowerCase() === limpio){
+      return LINKS_MP[clave];
+    }
+  }
+  return null;
+}
+
 function traerCarrito(){
   return JSON.parse(localStorage.getItem("riqsin_carrito") || "[]");
 }
@@ -22,7 +35,7 @@ function guardarCarrito(carrito){
 }
 function agregarAlCarrito(nombre, precio, link){
   const carrito = traerCarrito();
-  carrito.push({ nombre, precio: Number(precio), link });
+  carrito.push({ nombre: nombre.trim(), precio: Number(precio), link });
   guardarCarrito(carrito);
   alert(nombre + " agregado al carrito");
   window.location.href = "/carrito/";
@@ -74,43 +87,47 @@ function mostrarCarrito(){
   if(!zonaPago) return;
   zonaPago.innerHTML = "<p class='chico-carrito'>Cargando...</p>";
 
-  // --- BLOQUEO: si no esta logueado, no muestra pagar ---
-  if(!window.firebaseAuth || !window.firebaseAuth.onAuthStateChanged){
-    zonaPago.innerHTML = `
-      <p class="chico-carrito">Para comprar tenés que crear tu cuenta o iniciar sesión. Así sabemos a quién le vendemos.</p>
-      <a class="btn-mp" href="/cuenta/">Iniciar Sesión / Crear cuenta</a>
-    `;
-    return;
-  }
+  // --- Espera a que cargue firebase.js, si no queda en "Cargando..." ---
+  function esperarFirebase(){
+    if(window.firebaseAuth && window.firebaseAuth.onAuthStateChanged){
+      window.firebaseAuth.onAuthStateChanged((user) => {
+        if(!user){
+          zonaPago.innerHTML = `
+            <p class="chico-carrito">Para comprar tenés que crear tu cuenta o iniciar sesión. Así sabemos a quién le vendemos.</p>
+            <a class="btn-mp" href="/cuenta/">Iniciar Sesión / Crear cuenta</a>
+          `;
+          return;
+        }
 
-  window.firebaseAuth.onAuthStateChanged((user) => {
-    if(!user){
-      zonaPago.innerHTML = `
-        <p class="chico-carrito">Para comprar tenés que crear tu cuenta o iniciar sesión. Así sabemos a quién le vendemos.</p>
-        <a class="btn-mp" href="/cuenta/">Iniciar Sesión / Crear cuenta</a>
-      `;
-      return;
-    }
-
-    // --- Logueado: muestra botones ---
-    if(carrito.length === 1){
-      const item = carrito[0];
-      const linkMP = LINKS_MP[item.nombre];
-      zonaPago.innerHTML = `
-        <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
-        <a class="btn-mp" href="${linkMP}" target="_blank">Pagar $${Number(item.precio).toLocaleString("es-AR")} con Mercado Pago</a>
-        <p class="chico-carrito">Precio fijo, no se puede cambiar.</p>
-        <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent("Hola Riqsin! Soy " + user.email + ", quiero comprar " + item.nombre)}" target="_blank">Pedir por WhatsApp</a>
-      `;
+        // --- Logueado: muestra botones ---
+        if(carrito.length === 1){
+          const item = carrito[0];
+          const linkMP = buscarLinkMP(item.nombre);
+          let botonMP = "";
+          if(linkMP){
+            botonMP = `<a class="btn-mp" href="${linkMP}" target="_blank">Pagar $${Number(item.precio).toLocaleString("es-AR")} con Mercado Pago</a><p class="chico-carrito">Precio fijo, no se puede cambiar.</p>`;
+          } else {
+            botonMP = `<p class="chico-carrito">No encontramos el link de Mercado Pago para este producto. Pedilo por WhatsApp y te lo pasamos.</p>`;
+          }
+          zonaPago.innerHTML = `
+            <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
+            ${botonMP}
+            <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent("Hola Riqsin! Soy " + user.email + ", quiero comprar " + item.nombre)}" target="_blank">Pedir por WhatsApp</a>
+          `;
+        } else {
+          const texto = "Hola Riqsin! Soy " + user.email + ". Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Quiero el link de pago con este total.";
+          zonaPago.innerHTML = `
+            <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
+            <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(texto)}" target="_blank">Pedir link de pago por 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
+            <p class="chico-carrito">Como son ${carrito.length} productos, te armamos el link con el total exacto para que no se pueda cambiar.</p>
+          `;
+        }
+      });
     } else {
-      const texto = "Hola Riqsin! Soy " + user.email + ". Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Quiero el link de pago con este total.";
-      zonaPago.innerHTML = `
-        <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
-        <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(texto)}" target="_blank">Pedir link de pago por WhatsApp</a>
-        <p class="chico-carrito">Como son ${carrito.length} productos, te armamos el link con el total exacto para que no se pueda cambiar.</p>
-      `;
+      setTimeout(esperarFirebase, 300);
     }
-  });
+  }
+  esperarFirebase();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
