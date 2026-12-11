@@ -114,14 +114,14 @@ function mostrarCarrito(){
           const linkMP = buscarLinkMP(item);
           let botonMP = "";
           if(linkMP){
-            botonMP = `<a class="btn-mp" href="${linkMP}" target="_blank">Pagar $${Number(item.precio).toLocaleString("es-AR")} con 【entity-Mercado Pago¦canonical_name=Mercado Pago】</a><p class="chico-carrito">Precio fijo, no se puede cambiar.</p>`;
+            botonMP = `<a class="btn-mp" href="${linkMP}" target="_blank">Pagar $${Number(item.precio).toLocaleString("es-AR")} con Mercado Pago</a><p class="chico-carrito">Precio fijo, no se puede cambiar.</p>`;
           } else {
-            botonMP = `<p class="chico-carrito">No encontramos el link de 【entity-Mercado Pago¦canonical_name=Mercado Pago】 para este producto. Pedilo por 【entity-WhatsApp¦canonical_name=WhatsApp】 y te lo pasamos.</p>`;
+            botonMP = `<p class="chico-carrito">No encontramos el link de Mercado Pago para este producto. Pedilo por WhatsApp y te lo pasamos.</p>`;
           }
           zonaPago.innerHTML = `
             <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
             ${botonMP}
-            <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent("Hola Riqsin! Soy " + user.email + ", quiero comprar " + item.nombre)}" target="_blank">Pedir por 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
+            <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent("Hola Riqsin! Soy " + user.email + ", quiero comprar " + item.nombre)}" target="_blank">Pedir por WhatsApp</a>
           `;
         } else {
           const texto = "Hola Riqsin! Soy " + user.email + ". Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Quiero el link de pago con este total.";
