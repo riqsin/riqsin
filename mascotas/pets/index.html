@@ -26,6 +26,13 @@
         <p id="raza-mascota"></p>
         <p id="nota-mascota" style="color:#bbb"></p>
         <p class="prod-stock" id="perdida-mascota"></p>
+        <p><strong>Edad:</strong> <span id="edad-mascota"></span></p>
+        <p><strong>Color:</strong> <span id="color-mascota"></span></p>
+        <p><strong>Sexo:</strong> <span id="sexo-mascota"></span></p>
+        <p><strong>Tamaño:</strong> <span id="tamano-mascota"></span></p>
+        <p><strong>Vacunas:</strong> <span id="vacunas-mascota"></span></p>
+        <p><strong>Castrado:</strong> <span id="castrado-mascota"></span></p>
+        <p><strong>Instagram:</strong> <a id="instagram-mascota" href="#" target="_blank"></a></p>
         <p><strong>Contacto:</strong> <span id="telefono-mascota"></span></p>
         <p><strong>Zona:</strong> <span id="direccion-mascota"></span></p>
         <a class="btn-wa" id="btn-llamar" href="#" target="_blank">Contactar al dueño por WhatsApp</a>
@@ -42,6 +49,45 @@
         </label>
         <label>Raza
           <input id="e-raza">
+        </label>
+        <label>Edad
+          <input id="e-edad" placeholder="Ej: 2 años">
+        </label>
+        <label>Color
+          <input id="e-color" placeholder="Ej: Negro con blanco">
+        </label>
+        <label>Sexo
+          <select id="e-sexo">
+            <option value="">No decir</option>
+            <option value="Macho">Macho</option>
+            <option value="Hembra">Hembra</option>
+          </select>
+        </label>
+        <label>Tamaño
+          <select id="e-tamano">
+            <option value="">No decir</option>
+            <option value="Chico">Chico</option>
+            <option value="Mediano">Mediano</option>
+            <option value="Grande">Grande</option>
+          </select>
+        </label>
+        <label>Vacunas
+          <select id="e-vacunas">
+            <option value="">No decir</option>
+            <option value="Al dia">Al dia</option>
+            <option value="Faltan vacunas">Faltan vacunas</option>
+            <option value="No tiene">No tiene</option>
+          </select>
+        </label>
+        <label>¿Está castrado?
+          <select id="e-castrado">
+            <option value="">No decir</option>
+            <option value="Si">Si</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+        <label>Instagram (sin @)
+          <input id="e-instagram" placeholder="kev07_ok">
         </label>
         <label>Numero de contacto
           <input id="e-telefono" required>

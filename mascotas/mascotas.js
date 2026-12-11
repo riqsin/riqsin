@@ -44,7 +44,7 @@ async function cargarMisMascotas(uid){
         <div class="item-carrito">
           <div>
             <strong>${m.nombre}</strong> - ${m.estado === "activa" ? "✅ Activa" : "⏳ En revisión"}<br>
-            <span>${m.raza || ""}</span>
+            <span>${m.raza || ""} ${m.edad ? " - " + m.edad : ""}</span>
           </div>
           <a class="btn-login" href="/mascotas/pets/?id=${doc.id}">Ver / Editar</a>
         </div>
@@ -101,6 +101,13 @@ form.addEventListener("submit", async (e) => {
   const datos = {
     nombre: document.getElementById("m-nombre").value,
     raza: document.getElementById("m-raza").value,
+    edad: document.getElementById("m-edad").value,
+    color: document.getElementById("m-color").value,
+    sexo: document.getElementById("m-sexo").value,
+    tamano: document.getElementById("m-tamano").value,
+    vacunas: document.getElementById("m-vacunas").value,
+    castrado: document.getElementById("m-castrado").value,
+    instagram: document.getElementById("m-instagram").value,
     telefono: document.getElementById("m-telefono").value,
     direccion: document.getElementById("m-direccion").value,
     foto: document.getElementById("m-foto").value,

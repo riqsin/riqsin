@@ -52,6 +52,22 @@ function mostrarMascota(){
   document.getElementById("nota-mascota").textContent = datosMascota.nota || "";
   document.getElementById("telefono-mascota").textContent = datosMascota.telefono || "";
   document.getElementById("direccion-mascota").textContent = datosMascota.direccion || "";
+  document.getElementById("edad-mascota").textContent = datosMascota.edad || "No dice";
+  document.getElementById("color-mascota").textContent = datosMascota.color || "No dice";
+  document.getElementById("sexo-mascota").textContent = datosMascota.sexo || "No dice";
+  document.getElementById("tamano-mascota").textContent = datosMascota.tamano || "No dice";
+  document.getElementById("vacunas-mascota").textContent = datosMascota.vacunas || "No dice";
+  document.getElementById("castrado-mascota").textContent = datosMascota.castrado || "No dice";
+
+  const igEl = document.getElementById("instagram-mascota");
+  if(datosMascota.instagram){
+    const igLimpio = String(datosMascota.instagram).replace("@", "").trim();
+    igEl.textContent = "@" + igLimpio;
+    igEl.href = "https://instagram.com/" + igLimpio;
+  } else {
+    igEl.textContent = "No dice";
+    igEl.removeAttribute("href");
+  }
 
   const estadoEl = document.getElementById("estado-mascota");
   if(datosMascota.estado === "activa"){
@@ -62,7 +78,7 @@ function mostrarMascota(){
 
   const perdidaEl = document.getElementById("perdida-mascota");
   if(datosMascota.perdida === "si"){
-    perdidaEl.textContent = "⚠️ ESTA PERDIDA - Si la ves, contacta al dueño";
+    perdidaEl.textContent = "⚠ ESTA PERDIDA - Si la ves, contacta al dueño";
     perdidaEl.style.color = "#ff4444";
   } else {
     perdidaEl.textContent = "";
@@ -86,6 +102,13 @@ function mostrarMascota(){
     zonaEditar.style.display = "block";
     document.getElementById("e-nombre").value = datosMascota.nombre || "";
     document.getElementById("e-raza").value = datosMascota.raza || "";
+    document.getElementById("e-edad").value = datosMascota.edad || "";
+    document.getElementById("e-color").value = datosMascota.color || "";
+    document.getElementById("e-sexo").value = datosMascota.sexo || "";
+    document.getElementById("e-tamano").value = datosMascota.tamano || "";
+    document.getElementById("e-vacunas").value = datosMascota.vacunas || "";
+    document.getElementById("e-castrado").value = datosMascota.castrado || "";
+    document.getElementById("e-instagram").value = datosMascota.instagram || "";
     document.getElementById("e-telefono").value = datosMascota.telefono || "";
     document.getElementById("e-direccion").value = datosMascota.direccion || "";
     document.getElementById("e-foto").value = datosMascota.foto || "";
@@ -105,6 +128,13 @@ formEditar.addEventListener("submit", async (e) => {
     await updateDoc(doc(window.firebaseDB.db, "mascotas", idMascota), {
       nombre: document.getElementById("e-nombre").value,
       raza: document.getElementById("e-raza").value,
+      edad: document.getElementById("e-edad").value,
+      color: document.getElementById("e-color").value,
+      sexo: document.getElementById("e-sexo").value,
+      tamano: document.getElementById("e-tamano").value,
+      vacunas: document.getElementById("e-vacunas").value,
+      castrado: document.getElementById("e-castrado").value,
+      instagram: document.getElementById("e-instagram").value,
       telefono: document.getElementById("e-telefono").value,
       direccion: document.getElementById("e-direccion").value,
       foto: document.getElementById("e-foto").value,
