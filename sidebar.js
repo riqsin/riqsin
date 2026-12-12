@@ -5,7 +5,8 @@ topbar.innerHTML = `
   <button class="btn-menu-top" onclick="toggleMenu()">☰</button>
   <img class="topbar-logo" src="/logo-blanco.png" alt="Riqsin">
   <span class="topbar-spacer"></span>
-  <a class="topbar-link" href="/productos/">🛍️ Productos</a>
+  <a class="topbar-link" href="/productos/">🛍 Productos</a>
+  <a class="topbar-link" href="/beneficios/">⭐ Beneficios</a>
   <a class="topbar-link" href="/carrito/">🛒 Carrito <span id="num-carrito">0</span></a>
   <span id="zona-login"></span>
 `;
@@ -25,14 +26,19 @@ sidebar.innerHTML = `
   <p class="sidebar-sub">Tecnologia para conectar</p>
   <nav class="sidebar-nav">
     <a class="nav-link" href="/">🏠 Inicio</a>
-    <a class="nav-link" href="/productos/">🛍️ Productos</a>
+    <a class="nav-link" href="/productos/">🛍 Productos</a>
     <a class="nav-link" href="/mascotas/">🐾 Mascotas</a>
+    <a class="nav-link" href="/beneficios/">⭐ Beneficios</a>
+    <a class="nav-link" href="/carrito/">🛒 Carrito</a>
     <a class="nav-link" href="/contacto/">📞 Contacto</a>
   </nav>
   <div class="sidebar-bottom">
+    <a class="link-simple" href="/cuenta/">👤 Mi Cuenta</a>
+    <a class="link-simple" href="/perfil/">👤 Mi Perfil</a>
     <a class="link-simple" href="/terminos/">📄 Terminos</a>
     <a class="link-simple" href="/privacidad/">🔒 Privacidad</a>
-    <a class="link-simple" href="/legal/">⚖️ Legal</a>
+    <a class="link-simple" href="/legal/">⚖ Legal</a>
+    <a class="link-simple" href="/admin/">🔧 Panel Admin</a>
     <p>Riqsin - 2026</p>
   </div>
 `;
