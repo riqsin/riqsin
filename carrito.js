@@ -17,10 +17,8 @@ const MI_WHATSAPP = "5491125310268";
 // --- Busca por código prod-01 ---
 function buscarLinkMP(item){
   if(!item) return null;
-  // 1. Por código, que es lo que usamos ahora
   if(item.id && LINKS_MP[item.id]) return LINKS_MP[item.id];
   if(item.link && LINKS_MP[item.link]) return LINKS_MP[item.link];
-  // 2. Si es un carrito viejo que solo tiene nombre, lo deduce por palabra clave
   if(item.nombre){
     const n = item.nombre.toLowerCase();
     if(n.includes("collar")) return LINKS_MP["prod-01"];
@@ -96,7 +94,6 @@ function mostrarCarrito(){
   if(!zonaPago) return;
   zonaPago.innerHTML = "<p class='chico-carrito'>Cargando...</p>";
 
-  // --- Espera a que cargue firebase.js ---
   function esperarFirebase(){
     if(window.firebaseAuth && window.firebaseAuth.onAuthStateChanged){
       window.firebaseAuth.onAuthStateChanged((user) => {
@@ -108,7 +105,7 @@ function mostrarCarrito(){
           return;
         }
 
-        // --- Logueado ---
+        // --- Logueado, 1 producto ---
         if(carrito.length === 1){
           const item = carrito[0];
           const linkMP = buscarLinkMP(item);
@@ -123,14 +120,29 @@ function mostrarCarrito(){
             ${botonMP}
             <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent("Hola Riqsin! Soy " + user.email + ", quiero comprar " + item.nombre)}" target="_blank">Pedir por WhatsApp</a>
           `;
-        } else {
-          const texto = "Hola Riqsin! Soy " + user.email + ". Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Quiero el link de pago con este total.";
-          zonaPago.innerHTML = `
-            <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
-            <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(texto)}" target="_blank">Pedir link de pago por WhatsApp</a>
-            <p class="chico-carrito">Como son ${carrito.length} productos, te armamos el link con el total exacto para que no se pueda cambiar.</p>
-          `;
+          return;
         }
+
+        // --- Logueado, 2 o mas productos ---
+        // Cada producto se paga con su link fijo, asi cada pago dispara el webhook solo
+        let botonesMP = "";
+        carrito.forEach((item) => {
+          const linkMP = buscarLinkMP(item);
+          if(linkMP){
+            botonesMP += `<a class="btn-mp" href="${linkMP}" target="_blank" style="margin-bottom:8px; display:block; text-align:center; text-decoration:none">Pagar ${item.nombre} - $${Number(item.precio).toLocaleString("es-AR")}</a>`;
+          } else {
+            botonesMP += `<p class="chico-carrito">Sin link para ${item.nombre}, pedilo por WhatsApp.</p>`;
+          }
+        });
+        const textoWA = "Hola Riqsin! Soy " + user.email + ". Mi pedido: " + carrito.map(c => c.nombre + " $" + c.precio).join(", ") + " Total: $" + total + ". Ya pague por los links.";
+        zonaPago.innerHTML = `
+          <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
+          <p class="chico-carrito">Son ${carrito.length} productos. Pagá cada uno con su botón, cada pago se activa solo y suma 100 puntos. Cuando termines, avisanos por 【entity-WhatsApp¦canonical_name=WhatsApp】.</p>
+          ${botonesMP}
+          <p class="chico-carrito">Total a pagar en ${carrito.length} pagos: <strong>$${total.toLocaleString("es-AR")}</strong></p>
+          <a class="btn-wa" href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(textoWA)}" target="_blank">Ya pagué, avisar por WhatsApp</a>
+          <p class="chico-carrito">Usá el mismo email de tu cuenta para pagar, así te activamos todo solo.</p>
+        `;
       });
     } else {
       setTimeout(esperarFirebase, 300);

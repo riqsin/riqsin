@@ -71,7 +71,9 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if(!usuarioActual){ alert("Tenes que iniciar sesion primero"); return; }
   if(!window.firebaseDB){ alert("Falta firebase.js"); return; }
-  const { doc, setDoc } = window.firebaseDB;
+  const { doc, setDoc, collection, query, where, getDocs } = window.firebaseDB;
+  const emailPagoLimpio = document.getElementById("m-email-pago").value.trim().toLowerCase();
+  const operacionLimpia = document.getElementById("m-operacion").value.trim();
   const datos = {
     nombre: document.getElementById("m-nombre").value,
     raza: document.getElementById("m-raza").value,
@@ -86,8 +88,8 @@ form.addEventListener("submit", async (e) => {
     direccion: document.getElementById("m-direccion").value,
     foto: document.getElementById("m-foto").value,
     nota: document.getElementById("m-nota").value,
-    emailPago: document.getElementById("m-email-pago").value,
-    operacion: document.getElementById("m-operacion").value,
+    emailPago: emailPagoLimpio,
+    operacion: operacionLimpia,
     comprobante: document.getElementById("m-comprobante").value,
     duenoUid: usuarioActual.uid,
     duenoEmail: usuarioActual.email,
@@ -99,8 +101,58 @@ form.addEventListener("submit", async (e) => {
   };
   try{
     const idBonito = await generarIdMascota();
+
+    // --- REVISAR SI YA PAGO ANTES DE CREAR LA MASCOTA ---
+    let yaPago = false;
+    let fechaPago = "";
+    try{
+      // 1. Buscar por numero de operacion en reclamos (lo que crea el Worker)
+      if(operacionLimpia){
+        const qOp = query(collection(window.firebaseDB.db, "reclamos"), where("operacion", "==", operacionLimpia));
+        const snapOp = await getDocs(qOp);
+        if(!snapOp.empty){
+          yaPago = true;
+          snapOp.forEach((d) => {
+            fechaPago = d.data().fecha || "";
+          });
+        }
+      }
+      // 2. Si no encontro por operacion, buscar por emailPago
+      if(!yaPago && emailPagoLimpio){
+        const qEmail = query(collection(window.firebaseDB.db, "reclamos"), where("email", "==", emailPagoLimpio));
+        const snapEmail = await getDocs(qEmail);
+        if(!snapEmail.empty){
+          yaPago = true;
+          snapEmail.forEach((d) => {
+            fechaPago = d.data().fecha || "";
+          });
+        }
+      }
+    } catch(e){
+      console.log("No se pudo revisar pago:", e);
+    }
+
+    if(yaPago){
+      datos.estado = "activa";
+      datos.suscripcion = "al dia";
+      datos.ultimoPago = fechaPago;
+      const prox = new Date(Date.now() + 30*24*60*60*1000);
+      datos.proximoPago = prox.toISOString().slice(0,10);
+    }
+
     await setDoc(doc(window.firebaseDB.db, "mascotas", idBonito), datos);
-    alert("Listo! Tu mascota quedo creada y en revision.");
+
+    // Si ya habia pagado, sumar 100 puntos solo, porque el Worker no se los dio
+    // porque cuando pago todavia no existia la mascota
+    if(yaPago && window.sumarPuntos){
+      await window.sumarPuntos(usuarioActual.uid, 100, "Compra " + datos.nombre);
+    }
+
+    if(yaPago){
+      alert("Listo! Como ya habias pagado, tu mascota quedo activada al toque.");
+    } else {
+      alert("Listo! Tu mascota quedo creada y en revision.");
+    }
     window.location.href = "/mascotas/pets/?id=" + idBonito;
   } catch(err){
     alert("Error: " + err.message);

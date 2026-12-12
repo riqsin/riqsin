@@ -4,18 +4,14 @@
 <body>
 <main class="main-cuenta">
 
-  <!-- --- TITULO --- -->
   <h1>Mi Cuenta</h1>
   <p class="sub-cuenta">Iniciá sesión o creá tu cuenta</p>
 
-  <!-- --- BOTONES PARA CAMBIAR ENTRE INICIAR Y REGISTRAR --- -->
   <div class="tabs-cuenta">
     <button id="tab-login" class="tab active" onclick="mostrar('login')">Iniciar sesión</button>
     <button id="tab-reg" class="tab" onclick="mostrar('reg')">Registrarse</button>
   </div>
 
-  <!-- --- FORM INICIAR SESION --- -->
-  <!-- --- EDITA ACA: no toques nada, esto lo hace funcionar el JS de abajo --- -->
   <div id="form-login" class="form-cuenta">
     <label>Tu mail<input id="login-mail" type="email" placeholder="tu@mail.com"></label>
     <label>Contraseña<input id="login-pass" type="password" placeholder="Tu contraseña"></label>
@@ -24,8 +20,8 @@
     <p class="chico">¿Olvidaste tu contraseña? Por ahora escribinos por WhatsApp y te ayudamos.</p>
   </div>
 
-  <!-- --- FORM REGISTRARSE --- -->
   <div id="form-reg" class="form-cuenta oculto">
+    <p id="msg-referido" class="chico" style="display:none; color:#00ff88"></p>
     <label>Tu nombre<input id="reg-nombre" type="text" placeholder="Ej: Kevin"></label>
     <label>Tu mail<input id="reg-mail" type="email" placeholder="tu@mail.com"></label>
     <label>Tu WhatsApp<input id="reg-wa" type="text" placeholder="Ej: 1123456789"></label>
@@ -39,6 +35,7 @@
 </main>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
+<script src="/puntos.js"></script>
 <script type="module">
 import { auth, db } from "/firebase.js";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
@@ -51,6 +48,17 @@ function mostrar(tipo){
   document.getElementById("tab-reg").classList.toggle("active", tipo === "reg");
 }
 window.mostrar = mostrar;
+
+// --- REFERIDO: si viene ?ref=UID, mostrar mensaje ---
+const refUid = new URLSearchParams(window.location.search).get("ref");
+if(refUid){
+  const msgRef = document.getElementById("msg-referido");
+  if(msgRef){
+    msgRef.style.display = "block";
+    msgRef.textContent = "Venís por recomendación, tu amigo va a ganar 100 puntos cuando crees tu cuenta.";
+  }
+  mostrar("reg");
+}
 
 window.registrar = async () => {
   const nombre = document.getElementById("reg-nombre").value.trim();
@@ -65,8 +73,18 @@ window.registrar = async () => {
   try{
     const cred = await createUserWithEmailAndPassword(auth, mail, pass);
     await setDoc(doc(db, "usuarios", cred.user.uid), {
-      nombre, mail, wa, puntos: 0, creado: new Date().toISOString()
+      nombre, mail, wa, creado: new Date().toISOString()
     });
+    // Crear documento de puntos en 0 en la coleccion correcta
+    await setDoc(doc(db, "puntos", cred.user.uid), {
+      total: 0,
+      email: mail,
+      historial: []
+    });
+    // --- REFERIDO AUTOMATICO ---
+    if(refUid && refUid !== cred.user.uid && window.sumarPuntos){
+      await window.sumarPuntos(refUid, 100, "Referido nuevo usuario " + mail);
+    }
     window.location.href = "/perfil/";
   }catch(e){ msg.textContent = "Error: " + e.message; }
 };

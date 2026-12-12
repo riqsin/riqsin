@@ -4,12 +4,13 @@
 <body>
 <main class="main-cuenta">
 
-  <!-- --- TITULO --- -->
   <h1>Mi Perfil</h1>
   <p class="sub-cuenta" id="saludo">Cargando...</p>
 
+  <!-- --- AVISO AUTOMATICO: se activa sola, se vence sola --- -->
+  <div id="aviso-activacion" style="display:none; background:#00ff88; color:#000; padding:12px; border-radius:12px; margin-bottom:12px; font-weight:bold"></div>
+
   <!-- --- DATOS DEL PERFIL --- -->
-  <!-- --- EDITA ACA: no toques, se llena solo con lo que puso al registrarse --- -->
   <div class="card-perfil">
     <h2>Tus datos</h2>
     <p><b>Nombre:</b> <span id="p-nombre">-</span></p>
@@ -18,23 +19,34 @@
     <button class="btn2" onclick="editarNombre()">Editar nombre</button>
   </div>
 
-  <!-- --- MIS MASCOTAS - POR AHORA VACIO, LO HACEMOS EN EL PASO DE MASCOTAS --- -->
+  <!-- --- MIS MASCOTAS --- -->
   <div class="card-perfil">
     <h2>Mis mascotas</h2>
-    <p id="lista-mascotas">Todavía no tenés mascotas registradas. Cuando hagamos el paso de mascotas, acá van a aparecer.</p>
-    <a class="btn1" href="/productos/">Ver collares para mascotas</a>
+    <div id="lista-mascotas">Cargando...</div>
+    <a class="btn1" href="/mascotas/">Agregar mascota</a>
   </div>
 
-  <!-- --- MIS COMPRAS - POR AHORA VACIO, LO HACEMOS CON EL CARRITO --- -->
+  <!-- --- MIS COMPRAS --- -->
   <div class="card-perfil">
     <h2>Mis compras</h2>
-    <p>Todavía no tenés compras. Cuando hagamos el carrito, acá van a aparecer.</p>
+    <div id="lista-compras">Cargando...</div>
   </div>
 
-  <!-- --- MIS PUNTOS - POR AHORA EN 0, LO HACEMOS DESPUES --- -->
+  <!-- --- MIS PUNTOS --- -->
   <div class="card-perfil">
     <h2>Mis puntos</h2>
-    <p><b>0 puntos</b> - Pronto vas a poder canjearlos por descuentos.</p>
+    <p><b><span id="p-puntos">0</span> puntos</b></p>
+    <p id="p-historial" class="chico">Todavía no tenés movimientos.</p>
+    <p class="chico">500 puntos = $1.000 de descuento en tu próxima compra. Avisanos por WhatsApp cuando quieras usarlos.</p>
+  </div>
+
+  <!-- --- REFERIDOS --- -->
+  <div class="card-perfil">
+    <h2>Invitá y ganá 100 puntos</h2>
+    <p class="chico">Pasale tu link a un amigo. Cuando se cree su cuenta, vos ganás 100 puntos solos.</p>
+    <input id="link-referido" type="text" readonly style="width:100%; padding:10px; border-radius:10px; margin:8px 0">
+    <button class="btn2" onclick="copiarReferido()">Copiar mi link</button>
+    <p id="msg-copiado" class="chico" style="display:none; color:#00ff88">Copiado!</p>
   </div>
 
   <button class="btn-salir" onclick="salir()">Cerrar sesión</button>
@@ -45,10 +57,16 @@
 <script type="module">
 import { auth, db } from "/firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { doc, getDoc, updateDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 onAuthStateChanged(auth, async (user) => {
   if(!user){ window.location.href = "/cuenta/"; return; }
+
+  // --- Link de referido ---
+  const linkInput = document.getElementById("link-referido");
+  if(linkInput) linkInput.value = "https://riqsin.com.ar/cuenta/?ref=" + user.uid;
+
+  // --- Datos ---
   const snap = await getDoc(doc(db, "usuarios", user.uid));
   const data = snap.data();
   if(data){
@@ -57,6 +75,64 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("p-mail").textContent = data.mail;
     document.getElementById("p-wa").textContent = data.wa || "-";
   }
+
+  // --- Aviso ---
+  try{
+    const qAviso = query(collection(db, "notificaciones"), where("uid", "==", user.uid), where("leido", "==", false));
+    const snapAviso = await getDocs(qAviso);
+    if(!snapAviso.empty){
+      const d = snapAviso.docs[0].data();
+      const el = document.getElementById("aviso-activacion");
+      el.style.display = "block";
+      el.textContent = d.mensaje;
+    }
+  } catch(e){}
+
+  // --- Mis mascotas ---
+  try{
+    const qM = query(collection(db, "mascotas"), where("duenoUid", "==", user.uid));
+    const snapM = await getDocs(qM);
+    const listaM = document.getElementById("lista-mascotas");
+    if(snapM.empty){
+      listaM.innerHTML = "Todavía no tenés mascotas registradas.";
+    } else {
+      listaM.innerHTML = snapM.docs.map(docM => {
+        const m = docM.data();
+        return "<p><b>" + (m.nombre || "Sin nombre") + "</b> - " + (m.estado || "pendiente") + " - " + (m.suscripcion || "") + "<br><small>Proximo pago: " + (m.proximoPago || "-") + "</small><br><a href='/mascotas/pets/?id=" + docM.id + "'>Ver perfil</a></p>";
+      }).join("");
+    }
+  } catch(e){
+    document.getElementById("lista-mascotas").textContent = "No se pudieron cargar las mascotas.";
+  }
+
+  // --- Mis compras ---
+  try{
+    const qC = query(collection(db, "reclamos"), where("uid", "==", user.uid));
+    const snapC = await getDocs(qC);
+    const listaC = document.getElementById("lista-compras");
+    if(snapC.empty){
+      listaC.innerHTML = "Todavía no tenés compras.";
+    } else {
+      listaC.innerHTML = snapC.docs.map(docC => {
+        const c = docC.data();
+        return "<p>" + (c.producto || "Compra") + " - $" + (c.monto || 0) + " - " + (c.fecha || "") + "</p>";
+      }).join("");
+    }
+  } catch(e){
+    document.getElementById("lista-compras").textContent = "No se pudieron cargar las compras.";
+  }
+
+  // --- Mis puntos ---
+  try{
+    const snapP = await getDoc(doc(db, "puntos", user.uid));
+    if(snapP.exists()){
+      const p = snapP.data();
+      document.getElementById("p-puntos").textContent = p.total || 0;
+      if(p.historial && p.historial.length > 0){
+        document.getElementById("p-historial").innerHTML = p.historial.slice(-5).reverse().map(h => "<br>+" + h.puntos + " - " + h.motivo).join("");
+      }
+    }
+  } catch(e){}
 });
 
 window.editarNombre = async () => {
@@ -64,6 +140,17 @@ window.editarNombre = async () => {
   if(!nuevo) return;
   await updateDoc(doc(db, "usuarios", auth.currentUser.uid), { nombre: nuevo });
   location.reload();
+};
+
+window.copiarReferido = async () => {
+  const input = document.getElementById("link-referido");
+  try{
+    await navigator.clipboard.writeText(input.value);
+  } catch(e){
+    input.select();
+    document.execCommand("copy");
+  }
+  document.getElementById("msg-copiado").style.display = "block";
 };
 
 window.salir = async () => {

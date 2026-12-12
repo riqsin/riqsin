@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN | Admin</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main class="main-cuenta">
+  <h1>Panel Admin</h1>
+  <p class="sub-cuenta" id="saludo-admin">Cargando...</p>
+
+  <div class="card-perfil">
+    <h2>Ventas de hoy</h2>
+    <p><b>Total hoy: $<span id="total-hoy">0</span></b> - <span id="cant-hoy">0</span> ventas</p>
+    <div id="lista-ventas-hoy">Cargando...</div>
+  </div>
+
+  <div class="card-perfil">
+    <h2>Mascotas en pendiente</h2>
+    <div id="lista-pendientes">Cargando...</div>
+    <p class="chico">Estas son las que todavía no pagaron o no se activaron solas. Si ya pagaron, fijate en Reclamos y aprobala a mano desde Firebase.</p>
+  </div>
+
+  <div class="card-perfil">
+    <h2>Ultimas ventas</h2>
+    <div id="lista-ultimas">Cargando...</div>
+  </div>
+
+  <button class="btn-salir" onclick="salir()">Cerrar sesión</button>
+</main>
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
+<script type="module">
+import { auth, db } from "/firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// --- CAMBIA ESTO POR TU MAIL ---
+const MI_MAIL = "kevinarozamena10@gmail.com";
+
+onAuthStateChanged(auth, async (user) => {
+  if(!user){ window.location.href = "/cuenta/"; return; }
+  if(user.email !== MI_MAIL){
+    document.getElementById("saludo-admin").textContent = "No tenés permiso para ver esto.";
+    document.querySelector("main").innerHTML = "<h1>Sin permiso</h1><p>Esta página es solo para el admin.</p>";
+    return;
+  }
+  document.getElementById("saludo-admin").textContent = "Hola " + user.email;
+
+  const hoy = new Date().toISOString().slice(0,10);
+
+  // --- Ventas de hoy ---
+  try{
+    const qHoy = query(collection(db, "reclamos"), where("fecha", "==", hoy));
+    const snapHoy = await getDocs(qHoy);
+    let total = 0;
+    let html = "";
+    snapHoy.forEach(docS => {
+      const c = docS.data();
+      total += Number(c.monto || 0);
+      html += "<p>" + (c.email || "") + " - " + (c.producto || "") + " - $" + (c.monto || 0) + " - Op: " + (c.operacion || "") + "</p>";
+    });
+    document.getElementById("total-hoy").textContent = total.toLocaleString("es-AR");
+    document.getElementById("cant-hoy").textContent = snapHoy.size;
+    document.getElementById("lista-ventas-hoy").innerHTML = html || "Hoy todavía no hay ventas.";
+  } catch(e){
+    document.getElementById("lista-ventas-hoy").textContent = "Error cargando ventas.";
+  }
+
+  // --- Pendientes ---
+  try{
+    const qP = query(collection(db, "mascotas"), where("estado", "==", "pendiente"));
+    const snapP = await getDocs(qP);
+    let htmlP = "";
+    snapP.forEach(docM => {
+      const m = docM.data();
+      htmlP += "<p><b>" + (m.nombre || "Sin nombre") + "</b> - " + (m.emailPago || m.email || "") + " - ID: " + docM.id + "</p>";
+    });
+    document.getElementById("lista-pendientes").innerHTML = htmlP || "No hay pendientes, todo activado.";
+  } catch(e){
+    document.getElementById("lista-pendientes").textContent = "Error cargando pendientes.";
+  }
+
+  // --- Ultimas ventas ---
+  try{
+    const qU = query(collection(db, "reclamos"));
+    const snapU = await getDocs(qU);
+    let todas = [];
+    snapU.forEach(docS => todas.push(docS.data()));
+    todas.sort((a,b) => (b.fecha || "").localeCompare(a.fecha || ""));
+    const ultimas = todas.slice(0,10);
+    document.getElementById("lista-ultimas").innerHTML = ultimas.map(c => "<p>" + (c.fecha || "") + " - " + (c.email || "") + " - " + (c.producto || "") + " - $" + (c.monto || 0) + "</p>").join("") || "Sin ventas todavía.";
+  } catch(e){
+    document.getElementById("lista-ultimas").textContent = "Error cargando.";
+  }
+});
+
+window.salir = async () => {
+  await signOut(auth);
+  window.location.href = "/cuenta/";
+};
+</script>
+</body>
+</html>
