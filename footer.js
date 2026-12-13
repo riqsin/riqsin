@@ -59,6 +59,17 @@ document.body.insertAdjacentHTML("beforeend", `
       <p>Hecho en Buenos Aires</p>
     </div>
 
+    // --- BOTON FLOTANTE WHATSAPP ---
+if(!document.getElementById("btn-wa-flotante")){
+  const btnWA = document.createElement("a");
+  btnWA.id = "btn-wa-flotante";
+  btnWA.href = "https://wa.me/5491125310268?text=Hola Riqsin! Quiero preguntar por un producto";
+  btnWA.target = "_blank";
+  btnWA.textContent = "💬";
+  btnWA.style.cssText = "position:fixed; bottom:20px; right:20px; z-index:9999; background:#25D366; color:#fff; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.3);";
+  document.body.appendChild(btnWA);
+}
+
   </footer>
 `);
 
