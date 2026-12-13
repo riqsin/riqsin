@@ -15,7 +15,13 @@
   <div class="card-perfil">
     <h2>Mascotas en pendiente</h2>
     <div id="lista-pendientes">Cargando...</div>
-    <p class="chico">Estas son las que todavía no pagaron o no se activaron solas. Si ya pagaron, fijate en Reclamos y aprobala a mano desde Firebase.</p>
+    <p class="chico">Estas son las que todavía no pagaron o no se activaron solas.</p>
+  </div>
+
+  <div class="card-perfil">
+    <h2>Canjes pendientes</h2>
+    <div id="lista-canjes">Cargando...</div>
+    <p class="chico">Cuando alguien canjea, acá te aparece. Tocá Aprobar para restarle los puntos y dejarlo como aprobado. Primero activale el beneficio vos (descuento, mes gratis, etc) y después tocá Aprobar.</p>
   </div>
 
   <div class="card-perfil">
@@ -30,7 +36,7 @@
 <script type="module">
 import { auth, db } from "/firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { collection, query, where, getDocs, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // --- CAMBIA ESTO POR TU MAIL ---
 const MI_MAIL = "kevinarozamena10@gmail.com";
@@ -38,12 +44,10 @@ const MI_MAIL = "kevinarozamena10@gmail.com";
 onAuthStateChanged(auth, async (user) => {
   if(!user){ window.location.href = "/cuenta/"; return; }
   if(user.email !== MI_MAIL){
-    document.getElementById("saludo-admin").textContent = "No tenés permiso para ver esto.";
     document.querySelector("main").innerHTML = "<h1>Sin permiso</h1><p>Esta página es solo para el admin.</p>";
     return;
   }
   document.getElementById("saludo-admin").textContent = "Hola " + user.email;
-
   const hoy = new Date().toISOString().slice(0,10);
 
   // --- Ventas de hoy ---
@@ -78,6 +82,20 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-pendientes").textContent = "Error cargando pendientes.";
   }
 
+  // --- Canjes pendientes ---
+  try{
+    const qC = query(collection(db, "canjes"), where("estado", "==", "pendiente"));
+    const snapC = await getDocs(qC);
+    let htmlC = "";
+    snapC.forEach(docCanje => {
+      const c = docCanje.data();
+      htmlC += "<div style='border:1px solid #333; padding:10px; border-radius:10px; margin-bottom:8px'><p><b>" + (c.beneficio || "") + "</b><br>" + (c.email || "") + " - " + (c.puntos || 0) + " puntos - " + (c.fecha || "") + "</p><button class='btn1' onclick=\"aprobarCanje('" + docCanje.id + "', '" + c.uid + "', " + (c.puntos || 0) + ")\">Aprobar y restar puntos</button></div>";
+    });
+    document.getElementById("lista-canjes").innerHTML = htmlC || "No hay canjes pendientes.";
+  } catch(e){
+    document.getElementById("lista-canjes").textContent = "Error cargando canjes.";
+  }
+
   // --- Ultimas ventas ---
   try{
     const qU = query(collection(db, "reclamos"));
@@ -91,6 +109,24 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-ultimas").textContent = "Error cargando.";
   }
 });
+
+window.aprobarCanje = async (canjeId, uid, puntos) => {
+  if(!confirm("¿Ya le activaste el beneficio? Esto le va a restar " + puntos + " puntos.")) return;
+  try{
+    const refPuntos = doc(db, "puntos", uid);
+    const snapP = await getDoc(refPuntos);
+    if(!snapP.exists()){ alert("No tiene puntos."); return; }
+    const totalActual = snapP.data().total || 0;
+    const histViejo = snapP.data().historial || [];
+    histViejo.push({ puntos: -puntos, motivo: "Canje beneficio", fecha: new Date().toISOString().slice(0,10) });
+    await updateDoc(refPuntos, { total: totalActual - puntos, historial: histViejo });
+    await updateDoc(doc(db, "canjes", canjeId), { estado: "aprobado" });
+    alert("Canje aprobado y puntos restados.");
+    location.reload();
+  } catch(e){
+    alert("Error: " + e.message);
+  }
+};
 
 window.salir = async () => {
   await signOut(auth);

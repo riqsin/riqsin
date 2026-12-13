@@ -3,50 +3,50 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN | Contacto</title><link rel="stylesheet" href="/style.css"></head>
 <body>
 <main class="main">
-  <!-- --- TITULO --- -->
   <h1>Contacto</h1>
-  <p class="sub">Escribime y hoy mismo empezamos tu diseño. Respondemos en el día.</p>
+  <p class="sub">Escribinos y te respondemos en el día. Si es por una compra, escribinos desde el mail con el que compraste.</p>
 
-  <!-- --- BOTONES GRANDES --- -->
   <div class="contact-box">
-    <!-- --- WHATSAPP --- -->
-    <!-- --- Para cambiar tu numero, cambia solo: 5491100000000 --- -->
-    <a class="contact-item" href="https://wa.me/5491100000000?text=Hola%20Riqsin!%20Quiero%20mi%20cartel%20NFC" target="_blank">💬 WhatsApp → Pedir cartel</a>
+    <a class="contact-item" href="https://wa.me/5491125310268?text=Hola%20Riqsin!%20Quiero%20preguntar%20por%20un%20producto" target="_blank">💬 WhatsApp 11 2531-0268 → Preguntar / Comprar</a>
 
-    <!-- --- IG --- -->
-    <!-- --- Para cambiar tu usuario, cambia solo: riqsin --- -->
-    <a class="contact-item" href="https://instagram.com/riqsin" target="_blank">📸 IG @riqsin → Ver trabajos</a>
+    <a class="contact-item" href="https://instagram.com/riqsin.ar" target="_blank">📸 IG @riqsin.ar → Ver trabajos</a>
 
-    <!-- --- MAIL --- -->
-    <a class="contact-item" href="mailto:hola@riqsin.com.ar">✉️ hola@riqsin.com.ar → Mandar mail</a>
+    <a class="contact-item" href="mailto:metodoriqsin@gmail.com">✉ metodoriqsin@gmail.com → Mandar mail</a>
 
-    <!-- --- INFO --- -->
     <div class="contact-item">📍 Envíos a todo Argentina • Retiro en zona sur coordinando por WhatsApp</div>
-    <div class="contact-item">⏰ Respondemos en el día • Sin seña para diseñar • Diseño en 24hs</div>
+    <div class="contact-item">⏰ Respondemos en el día • Horario comercial</div>
   </div>
 
-  <!-- --- FORMULARIO RAPIDO --- -->
-  <!-- --- Esto no manda mail solo, abre WhatsApp con lo que escribiste --- -->
   <div class="form-contacto">
     <h2>Dejame tu idea acá y te escribimos</h2>
-    <label>¿Qué cartel querés?<input id="c-producto" type="text" placeholder="Ej: Cartel de pareja"></label>
+    <label>¿Qué producto querés?<input id="c-producto" type="text" placeholder="Ej: Collar NFC Mascotas, Tarjeta NFC Personal..."></label>
     <label>Tu nombre<input id="c-nombre" type="text" placeholder="Ej: Kevin"></label>
-    <label>Tu idea / canción<textarea id="c-mensaje" rows="3" placeholder="Ej: Quiero el de pareja con nuestra canción..."></textarea></label>
+    <label>Tu mail<input id="c-mail" type="email" placeholder="tu@mail.com - para ubicar tu compra si es reclamo"></label>
+    <label>Tu mensaje<textarea id="c-mensaje" rows="3" placeholder="Ej: Quiero el collar para mi perro, ¿cuánto tarda?..."></textarea></label>
     <a id="c-btn" class="btn-primary" href="#" target="_blank">Mandarlo por WhatsApp →</a>
+    <p class="chico">Esto no manda mail solo, abre WhatsApp con lo que escribiste para que nos llegue al toque.</p>
+  </div>
+
+  <div class="card-perfil">
+    <h2>Preguntas rápidas</h2>
+    <p><b>¿Ya pagué y no se activó?</b><br>Esperá 5 minutos, entrá a tu perfil. Si sigue en pendiente, escribinos por WhatsApp con tu mail y el número de operación de Mercado Pago.</p>
+    <p><b>¿Me olvidé la contraseña?</b><br>Entrá a Mi Cuenta, poné tu mail y tocá "¿Olvidaste tu contraseña?". Te llega un mail para cambiarla.</p>
+    <p><b>¿Quiero cancelar mi suscripción?</b><br>Escribinos por WhatsApp desde tu mail y la cancelamos. No te cobramos nada más.</p>
+    <p><b>¿Quiero cambiar o devolver un producto?</b><br>Tenés 10 días, sin uso. Escribinos con foto y número de operación.</p>
   </div>
 
 </main>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
 <script>
-  // --- Esto arma el mensaje de WhatsApp con lo que escribiste arriba ---
   const btn = document.getElementById("c-btn");
   btn.onclick = () => {
-    const prod = document.getElementById("c-producto").value || "Cartel NFC";
+    const prod = document.getElementById("c-producto").value || "Producto Riqsin";
     const nom = document.getElementById("c-nombre").value || "Hola";
+    const mail = document.getElementById("c-mail").value || "";
     const msg = document.getElementById("c-mensaje").value || "";
-    const texto = `Hola Riqsin! Soy ${nom}. Quiero: ${prod}. Idea: ${msg}`;
-    btn.href = `https://wa.me/5491100000000?text=${encodeURIComponent(texto)}`;
+    const texto = `Hola Riqsin! Soy ${nom} (${mail}). Quiero: ${prod}. Mensaje: ${msg}`;
+    btn.href = `https://wa.me/5491125310268?text=${encodeURIComponent(texto)}`;
   };
 </script>
 </body>

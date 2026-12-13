@@ -100,13 +100,45 @@ form.addEventListener("submit", async (e) => {
     creado: new Date().toISOString()
   };
   try{
+    // --- LIMITE 1 COLLAR = 1 MASCOTA ---
+    // 1. Cuantas mascotas ya tengo
+    const qMis = query(collection(window.firebaseDB.db, "mascotas"), where("duenoUid", "==", usuarioActual.uid));
+    const snapMis = await getDocs(qMis);
+    const cantMascotas = snapMis.size;
+    // 2. Cuantos collares compre (pagos de $20.000)
+    let cantCollares = 0;
+    try{
+      const qPagos = query(collection(window.firebaseDB.db, "reclamos"), where("uid", "==", usuarioActual.uid));
+      const snapPagos = await getDocs(qPagos);
+      snapPagos.forEach((d) => {
+        if(Number(d.data().monto) === 20000) cantCollares++;
+      });
+      // Tambien buscar por email de pago, por si pago con otro mail
+      if(emailPagoLimpio){
+        const qEmailPago = query(collection(window.firebaseDB.db, "reclamos"), where("email", "==", emailPagoLimpio));
+        const snapEmailPago = await getDocs(qEmailPago);
+        snapEmailPago.forEach((d) => {
+          if(Number(d.data().monto) === 20000 && d.data().uid !== usuarioActual.uid) cantCollares++;
+        });
+      }
+    } catch(e){
+      console.log("No se pudo contar collares:", e);
+    }
+    // 3. Permitidas: si no compro todavia, 1 en pendiente. Si compro 1, 1. Si compro 2, 2.
+    let permitidas = cantCollares;
+    if(permitidas < 1) permitidas = 1;
+    if(cantMascotas >= permitidas){
+      alert("Ya tenés " + cantMascotas + " mascota(s) y " + cantCollares + " collar(es) comprado(s). Para agregar otra mascota tenés que comprar otro collar.");
+      window.location.href = "/productos/prod-01/";
+      return;
+    }
+
     const idBonito = await generarIdMascota();
 
     // --- REVISAR SI YA PAGO ANTES DE CREAR LA MASCOTA ---
     let yaPago = false;
     let fechaPago = "";
     try{
-      // 1. Buscar por numero de operacion en reclamos (lo que crea el Worker)
       if(operacionLimpia){
         const qOp = query(collection(window.firebaseDB.db, "reclamos"), where("operacion", "==", operacionLimpia));
         const snapOp = await getDocs(qOp);
@@ -117,7 +149,6 @@ form.addEventListener("submit", async (e) => {
           });
         }
       }
-      // 2. Si no encontro por operacion, buscar por emailPago
       if(!yaPago && emailPagoLimpio){
         const qEmail = query(collection(window.firebaseDB.db, "reclamos"), where("email", "==", emailPagoLimpio));
         const snapEmail = await getDocs(qEmail);
@@ -142,8 +173,6 @@ form.addEventListener("submit", async (e) => {
 
     await setDoc(doc(window.firebaseDB.db, "mascotas", idBonito), datos);
 
-    // Si ya habia pagado, sumar 100 puntos solo, porque el Worker no se los dio
-    // porque cuando pago todavia no existia la mascota
     if(yaPago && window.sumarPuntos){
       await window.sumarPuntos(usuarioActual.uid, 100, "Compra " + datos.nombre);
     }

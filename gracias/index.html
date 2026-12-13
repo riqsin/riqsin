@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN | Gracias por tu compra</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main class="main-cuenta">
+  <h1>¡Gracias por tu compra! 🎉</h1>
+  <p class="sub-cuenta">Tu pago ya llegó a Mercado Pago.</p>
+
+  <div class="card-perfil">
+    <h2>¿Qué pasa ahora?</h2>
+    <p>1. Tu pago se está procesando. Tarda 1 o 2 minutos.</p>
+    <p>2. Cuando se aprueba, se activa sola tu mascota, se te suman 100 puntos y te dejamos un aviso en tu perfil.</p>
+    <p>3. Si compraste un collar, andá a <b>Mascotas</b> y creá tu mascota si todavía no la creaste.</p>
+    <p>4. Si ya tenías tu mascota creada, no tenés que hacer nada, se activa sola.</p>
+  </div>
+
+  <div class="card-perfil">
+    <h2>¿Y si no se activa?</h2>
+    <p class="chico">Esperá 5 minutos y entrá a tu perfil. Si sigue en pendiente, escribinos por WhatsApp con tu mail y el comprobante de Mercado Pago y lo activamos a mano.</p>
+    <a class="btn-wa" href="https://wa.me/5491125310268?text=Hola Riqsin! Pague y no se me activo todavia" target="_blank">Escribir por WhatsApp</a>
+  </div>
+
+  <a class="btn1" href="/perfil/">Ver mi perfil</a>
+  <a class="btn2" href="/mascotas/">Ir a Mascotas</a>
+  <a class="btn2" href="/productos/">Seguir comprando</a>
+
+  <p class="chico" id="msg-gracias">Vaciando carrito...</p>
+</main>
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
+<script>
+  // --- Vaciar carrito solo cuando ya pago ---
+  localStorage.removeItem("riqsin_carrito");
+  const num = document.getElementById("num-carrito");
+  if(num) num.textContent = "0";
+  document.getElementById("msg-gracias").textContent = "Carrito vaciado. Ya podés seguir comprando.";
+</script>
+</body>
+</html>

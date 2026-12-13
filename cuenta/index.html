@@ -17,7 +17,7 @@
     <label>Contraseña<input id="login-pass" type="password" placeholder="Tu contraseña"></label>
     <button class="btn1 full" onclick="login()">Entrar</button>
     <p id="msg-login" class="msg"></p>
-    <p class="chico">¿Olvidaste tu contraseña? Por ahora escribinos por WhatsApp y te ayudamos.</p>
+    <p class="chico"><a href="#" onclick="olvidarPass(); return false;">¿Olvidaste tu contraseña? Tocá acá y te mandamos un mail para cambiarla.</a></p>
   </div>
 
   <div id="form-reg" class="form-cuenta oculto">
@@ -38,7 +38,7 @@
 <script src="/puntos.js"></script>
 <script type="module">
 import { auth, db } from "/firebase.js";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 function mostrar(tipo){
@@ -49,7 +49,6 @@ function mostrar(tipo){
 }
 window.mostrar = mostrar;
 
-// --- REFERIDO: si viene ?ref=UID, mostrar mensaje ---
 const refUid = new URLSearchParams(window.location.search).get("ref");
 if(refUid){
   const msgRef = document.getElementById("msg-referido");
@@ -75,13 +74,11 @@ window.registrar = async () => {
     await setDoc(doc(db, "usuarios", cred.user.uid), {
       nombre, mail, wa, creado: new Date().toISOString()
     });
-    // Crear documento de puntos en 0 en la coleccion correcta
     await setDoc(doc(db, "puntos", cred.user.uid), {
       total: 0,
       email: mail,
       historial: []
     });
-    // --- REFERIDO AUTOMATICO ---
     if(refUid && refUid !== cred.user.uid && window.sumarPuntos){
       await window.sumarPuntos(refUid, 100, "Referido nuevo usuario " + mail);
     }
@@ -97,6 +94,22 @@ window.login = async () => {
     await signInWithEmailAndPassword(auth, mail, pass);
     window.location.href = "/perfil/";
   }catch(e){ msg.textContent = "Mail o contraseña incorrectos"; }
+};
+
+// --- OLVIDE MI CONTRASEÑA ---
+window.olvidarPass = async () => {
+  const mail = document.getElementById("login-mail").value.trim();
+  const msg = document.getElementById("msg-login");
+  if(!mail){
+    msg.textContent = "Primero escribí tu mail arriba, después tocá acá.";
+    return;
+  }
+  try{
+    await sendPasswordResetEmail(auth, mail);
+    msg.textContent = "Listo! Te mandamos un mail a " + mail + " para cambiar tu contraseña. Revisá spam si no te llega.";
+  } catch(e){
+    msg.textContent = "No pudimos mandar el mail. Fijate si el mail está bien escrito.";
+  }
 };
 
 onAuthStateChanged(auth, (user) => {
