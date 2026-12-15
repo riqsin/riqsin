@@ -9,6 +9,13 @@
 
   <div id="aviso-activacion" style="display:none; background:#00ff88; color:#000; padding:12px; border-radius:12px; margin-bottom:12px; font-weight:bold"></div>
 
+  <!-- --- TU ID PARA EL SOCIO --- -->
+  <div class="card-perfil" style="background:#000; border:1px solid #ff6a00;">
+    <p style="margin:0; opacity:0.7;">Tu ID para canjear en locales</p>
+    <p style="font-size:28px; font-weight:bold; margin:4px 0 0 0; color:#00ff88;" id="codigo-perfil">Cargando...</p>
+    <p class="chico" style="margin:6px 0 0 0;">Mostrale este ID al socio en el local, o decile tu mail. Con eso te canjea los puntos.</p>
+  </div>
+
   <div class="card-perfil">
     <h2>Tus datos</h2>
     <p><b>Nombre:</b> <span id="p-nombre">-</span></p>
@@ -74,6 +81,14 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("p-nombre").textContent = data.nombre;
     document.getElementById("p-mail").textContent = data.mail;
     document.getElementById("p-wa").textContent = data.wa || "-";
+    // --- MOSTRAR CODIGO id-01 ---
+    if(data.codigo){
+      document.getElementById("codigo-perfil").textContent = data.codigo;
+    } else {
+      document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
+    }
+  } else {
+    document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
   }
 
   // --- Aviso ---

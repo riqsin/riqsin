@@ -17,7 +17,7 @@
 
 <div class="socios-hero">
   <h1>🤝 Socios Riqsin</h1>
-  <p id="titulo-socios">Canjeá puntos de tus clientes en tu local.</p>
+  <p>Canjeá puntos de tus clientes en tu local.</p>
 </div>
 
 <div class="socios-seccion">
@@ -33,12 +33,12 @@
   <!-- SI ESTA LOGUEADO PERO NO ES SOCIO -->
   <div id="caja-no-socio" class="caja" style="display:none">
     <h2>No sos socio todavía</h2>
-    <p>Tu cuenta es <b id="mail-no-socio"></b>, pero todavía no estás habilitado como socio.</p>
+    <p>Tu cuenta es <b id="mail-no-socio"></b> - <b id="codigo-no-socio"></b>, pero todavía no estás habilitado como socio.</p>
     <p>Para ser socio, escribinos y te habilitamos. Después de eso, entrá acá de nuevo y ya podés canjear.</p>
     <a class="btn-socio" href="https://wa.me/5491125310268?text=Hola Riqsin! Quiero ser socio del Club. Mi mail es:" target="_blank">Quiero sumarme como socio</a>
     <br>
     <a class="btn-socio-blanco" href="/club/">Ir a Riqsin Club</a>
-    <p class="chico" style="margin-top:14px">¿Sos admin? Habilitá este mail en Firebase en la colección <b>socios</b> con el campo <b>activo: true</b>.</p>
+    <p class="chico" style="margin-top:14px">¿Sos admin? Habilitá este usuario en Firebase en la colección <b>usuarios</b>, buscá su documento y poné <b>socio: true</b> y <b>nombreLocal: "Tu local"</b>.</p>
   </div>
 
   <!-- SI ES SOCIO HABILITADO -->
@@ -46,14 +46,14 @@
     <div class="caja">
       <h2 id="nombre-local">Tu local</h2>
       <p class="chico">Estás habilitado como socio. Solo vos podés canjear acá.</p>
-      <p>Tu mail: <b id="mail-socio"></b></p>
+      <p>Tu mail: <b id="mail-socio"></b><br>Tu ID: <b id="codigo-socio"></b></p>
     </div>
 
     <div class="caja">
       <h2>Canjear puntos de un cliente</h2>
-      <p class="chico">El cliente tiene que estar adelante tuyo. Pedile su mail de Riqsin.</p>
-      <label>Mail del cliente</label>
-      <input id="mail-cliente" type="email" placeholder="cliente@gmail.com">
+      <p class="chico">El cliente tiene que estar adelante tuyo. Pedile su ID tipo <b>id-01</b> o su mail de Riqsin.</p>
+      <label>ID o mail del cliente</label>
+      <input id="busqueda-cliente" type="text" placeholder="Ej: id-01 o cliente@gmail.com">
       <label>Beneficio de tu local</label>
       <select id="beneficio-socio">
         <option value="300|10% OFF en consulta">10% OFF en consulta - 300 puntos</option>
@@ -67,7 +67,7 @@
 
     <div class="caja">
       <h2>¿Cómo canjeo?</h2>
-      <p>1. Pedile al cliente su mail de Riqsin<br>2. Elegí el beneficio<br>3. Tocá Canjear<br>4. Al cliente se le restan los puntos solos y a Riqsin le salta en Admin</p>
+      <p>1. Pedile al cliente su ID (id-01) o su mail<br>2. Elegí el beneficio<br>3. Tocá Canjear<br>4. Al cliente se le restan los puntos solos y a Riqsin le salta en Admin</p>
     </div>
   </div>
 
@@ -78,11 +78,12 @@
 <script type="module">
 import { auth, db } from "/firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { doc, getDoc, collection, query, where, getDocs, addDoc, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { doc, getDoc, collection, query, where, getDocs, addDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 let miUid = "";
 let miMail = "";
 let miLocal = "";
+let miCodigo = "";
 
 onAuthStateChanged(auth, async (user) => {
   if(!user){
@@ -91,18 +92,21 @@ onAuthStateChanged(auth, async (user) => {
   }
   miUid = user.uid;
   miMail = user.email || "";
-  // --- REVISAR SI ES SOCIO HABILITADO, IGUAL QUE ADMIN ---
+  // --- REVISAR EN USUARIOS SI socio == true, IGUAL QUE ADMIN ---
   try{
-    const snap = await getDoc(doc(db, "socios", miUid));
-    if(!snap.exists() || snap.data().activo !== true){
+    const snap = await getDoc(doc(db, "usuarios", miUid));
+    if(!snap.exists() || snap.data().socio !== true){
       document.getElementById("caja-no-socio").style.display = "block";
       document.getElementById("mail-no-socio").textContent = miMail;
+      document.getElementById("codigo-no-socio").textContent = snap.exists() ? (snap.data().codigo || "") : "";
       return;
     }
     miLocal = snap.data().nombreLocal || "Tu local";
+    miCodigo = snap.data().codigo || "";
     document.getElementById("caja-socio").style.display = "block";
     document.getElementById("nombre-local").textContent = miLocal;
     document.getElementById("mail-socio").textContent = miMail;
+    document.getElementById("codigo-socio").textContent = miCodigo;
   } catch(e){
     document.getElementById("caja-no-socio").style.display = "block";
     document.getElementById("mail-no-socio").textContent = miMail;
@@ -110,29 +114,35 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 document.getElementById("btn-canjear").addEventListener("click", async () => {
-  const mailCliente = document.getElementById("mail-cliente").value.trim().toLowerCase();
+  const busqueda = document.getElementById("busqueda-cliente").value.trim().toLowerCase();
   const sel = document.getElementById("beneficio-socio").value;
   const puntosNecesarios = parseInt(sel.split("|")[0]);
   const nombreBeneficio = sel.split("|")[1];
   const msg = document.getElementById("msg-canjear");
   const info = document.getElementById("info-cliente");
 
-  if(!mailCliente){ msg.textContent = "Poné el mail del cliente."; return; }
-  if(!confirm("¿Canjear " + nombreBeneficio + " por " + puntosNecesarios + " puntos al cliente " + mailCliente + "?")) return;
+  if(!busqueda){ msg.textContent = "Poné el ID o el mail del cliente."; return; }
+  if(!confirm("¿Canjear " + nombreBeneficio + " por " + puntosNecesarios + " puntos al cliente " + busqueda + "?")) return;
 
   msg.textContent = "Buscando cliente...";
   try{
-    // --- BUSCAR CLIENTE POR MAIL EN COLECCION usuarios ---
-    // Si tu colección de usuarios se llama distinto, cambiá "usuarios" acá abajo
-    const q = query(collection(db, "usuarios"), where("email", "==", mailCliente));
+    // --- BUSCAR POR CODIGO id-01 O POR MAIL ---
+    let q;
+    if(busqueda.startsWith("id-")){
+      q = query(collection(db, "usuarios"), where("codigo", "==", busqueda));
+    } else {
+      q = query(collection(db, "usuarios"), where("mail", "==", busqueda));
+    }
     const res = await getDocs(q);
     if(res.empty){
-      msg.textContent = "No encontramos ningún cliente con ese mail. Pedile que revise el mail de su cuenta Riqsin.";
+      msg.textContent = "No encontramos ningún cliente con ese ID o mail. Pedile que revise su perfil, ahí está su ID.";
       return;
     }
     const clienteDoc = res.docs[0];
     const uidCliente = clienteDoc.id;
-    info.textContent = "Cliente: " + mailCliente;
+    const mailCliente = clienteDoc.data().mail || clienteDoc.data().email || busqueda;
+    const codigoCliente = clienteDoc.data().codigo || "";
+    info.textContent = "Cliente: " + mailCliente + " (" + codigoCliente + ")";
 
     // --- RESTAR PUNTOS Y CREAR CANJE ---
     const puntosRef = doc(db, "puntos", uidCliente);
@@ -148,18 +158,20 @@ document.getElementById("btn-canjear").addEventListener("click", async () => {
     await addDoc(collection(db, "canjes"), {
       uid: uidCliente,
       email: mailCliente,
+      codigoCliente: codigoCliente,
       beneficio: nombreBeneficio + " en " + miLocal,
       puntos: puntosNecesarios,
       estado: "aprobado",
       socio: miLocal,
       socioMail: miMail,
       socioUid: miUid,
+      socioCodigo: miCodigo,
       fecha: new Date().toISOString().slice(0,10),
       origen: "socio"
     });
 
     msg.textContent = "Listo! Canjeado. Al cliente le quedaron restados " + puntosNecesarios + " puntos. A Riqsin ya le saltó en Admin.";
-    document.getElementById("mail-cliente").value = "";
+    document.getElementById("busqueda-cliente").value = "";
   } catch(e){
     msg.textContent = "Error: " + e.message;
   }
