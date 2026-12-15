@@ -7,6 +7,12 @@
   <p class="sub-cuenta" id="saludo-admin">Cargando...</p>
 
   <div class="card-perfil">
+    <h2>Usuarios</h2>
+    <p class="chico">Acá activás socios y admins. No hace falta ir a Firebase.</p>
+    <div id="lista-usuarios">Cargando...</div>
+  </div>
+
+  <div class="card-perfil">
     <h2>Ventas de hoy</h2>
     <p><b>Total hoy: $<span id="total-hoy">0</span></b> - <span id="cant-hoy">0</span> ventas</p>
     <div id="lista-ventas-hoy">Cargando...</div>
@@ -21,7 +27,7 @@
   <div class="card-perfil">
     <h2>Canjes pendientes</h2>
     <div id="lista-canjes">Cargando...</div>
-    <p class="chico">Cuando alguien canjea, acá te aparece. Tocá Aprobar para restarle los puntos y dejarlo como aprobado. Primero activale el beneficio vos (descuento, mes gratis, etc) y después tocá Aprobar.</p>
+    <p class="chico">Cuando alguien canjea, acá te aparece. Tocá Aprobar para restarle los puntos y dejarlo como aprobado.</p>
   </div>
 
   <div class="card-perfil">
@@ -39,9 +45,6 @@ import { auth, db } from "/firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { collection, query, where, getDocs, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// --- CAMBIA ESTO POR TU MAIL ---
-const MI_MAIL = "kevinarozamena10@gmail.com";
-
 function htmlEnvio(idDoc, c){
   const envioActual = c.envio || "En preparación";
   const codigoActual = c.codigoSeguimiento || "";
@@ -56,34 +59,31 @@ function htmlEnvio(idDoc, c){
     + "</div>";
 }
 
-// --- BUSCAR DIRECCION DEL CLIENTE EN USUARIOS ---
 async function cargarDireccion(idDoc, c){
   const elDir = document.getElementById("dir-" + idDoc);
   const elWa = document.getElementById("wa-" + idDoc);
   if(!elDir) return;
   try{
     let dataUsuario = null;
-    // --- PRIMERO POR UID, QUE ES LO MAS SEGURO ---
     if(c.uid){
       const snap = await getDoc(doc(db, "usuarios", c.uid));
       if(snap.exists()) dataUsuario = snap.data();
     }
-    // --- SI NO TIENE UID, BUSCAR POR MAIL ---
     if(!dataUsuario && c.email){
       const q = query(collection(db, "usuarios"), where("mail", "==", c.email));
       const res = await getDocs(q);
       if(!res.empty) dataUsuario = res.docs[0].data();
     }
     if(!dataUsuario){
-      elDir.textContent = "Sin dirección cargada - escribile por 【entity-WhatsApp¦canonical_name=WhatsApp】 para pedirla";
+      elDir.textContent = "Sin dirección cargada - escribile por WhatsApp para pedirla";
       return;
     }
-    if(elWa && dataUsuario.wa) elWa.textContent = "【entity-WhatsApp¦canonical_name=WhatsApp】: " + dataUsuario.wa;
+    if(elWa && dataUsuario.wa) elWa.textContent = " WhatsApp: " + dataUsuario.wa;
     if(dataUsuario.direccion && dataUsuario.direccion.calle){
       const d = dataUsuario.direccion;
       elDir.textContent = d.calle + ", " + d.localidad + ", " + d.cp + ", " + d.provincia;
     } else {
-      elDir.textContent = "Sin dirección cargada - escribile por 【entity-WhatsApp¦canonical_name=WhatsApp】 para pedirla";
+      elDir.textContent = "Sin dirección cargada - escribile por WhatsApp para pedirla";
     }
   } catch(e){
     elDir.textContent = "No se pudo cargar la dirección";
@@ -92,14 +92,48 @@ async function cargarDireccion(idDoc, c){
 
 onAuthStateChanged(auth, async (user) => {
   if(!user){ window.location.href = "/cuenta/"; return; }
-  if(user.email !== MI_MAIL){
-    document.querySelector("main").innerHTML = "<h1>Sin permiso</h1><p>Esta página es solo para el admin.</p>";
+
+  // --- NUEVO CONTROL: NO USA MAIL EN EL CODIGO, USA admin:true EN FIRESTORE ---
+  let esAdmin = false;
+  try{
+    const snapYo = await getDoc(doc(db, "usuarios", user.uid));
+    if(snapYo.exists() && snapYo.data().admin === true){
+      esAdmin = true;
+    }
+  } catch(e){}
+  if(!esAdmin){
+    document.querySelector("main").innerHTML = "<h1>Sin permiso</h1><p>Esta página es solo para el admin. Pedile a Kevin que te active como admin.</p>";
     return;
   }
+
   document.getElementById("saludo-admin").textContent = "Hola " + user.email;
   const hoy = new Date().toISOString().slice(0,10);
 
-  // --- Ventas de hoy ---
+  // --- USUARIOS CON BOTONES SOCIO / ADMIN ---
+  try{
+    const snapU = await getDocs(collection(db, "usuarios"));
+    let htmlU = "";
+    snapU.forEach(docUsu => {
+      const u = docUsu.data();
+      const esSocio = u.socio === true ? "SI" : "NO";
+      const esAdminUsu = u.admin === true ? "SI" : "NO";
+      const btnSocio = u.socio === true
+        ? "<button class='btn2' onclick=\"cambiarSocio('" + docUsu.id + "', false)\">Quitar socio</button>"
+        : "<button class='btn1' onclick=\"cambiarSocio('" + docUsu.id + "', true)\">Activar socio</button>";
+      const btnAdmin = u.admin === true
+        ? "<button class='btn2' onclick=\"cambiarAdmin('" + docUsu.id + "', false)\">Quitar admin</button>"
+        : "<button class='btn1' onclick=\"cambiarAdmin('" + docUsu.id + "', true)\">Activar admin</button>";
+      htmlU += "<div style='border:1px solid #333; padding:10px; border-radius:10px; margin-bottom:8px'>"
+        + "<p><b>" + (u.mail || u.email || "") + "</b> - " + (u.codigo || "") + "</p>"
+        + "<p>Socio: <b>" + esSocio + "</b> " + btnSocio + "</p>"
+        + "<p>Admin: <b>" + esAdminUsu + "</b> " + btnAdmin + "</p>"
+        + "</div>";
+    });
+    document.getElementById("lista-usuarios").innerHTML = htmlU || "No hay usuarios todavía.";
+  } catch(e){
+    document.getElementById("lista-usuarios").textContent = "Error cargando usuarios: " + e.message;
+  }
+
   try{
     const qHoy = query(collection(db, "reclamos"), where("fecha", "==", hoy));
     const snapHoy = await getDocs(qHoy);
@@ -120,7 +154,6 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-ventas-hoy").textContent = "Error cargando ventas.";
   }
 
-  // --- Pendientes ---
   try{
     const qP = query(collection(db, "mascotas"), where("estado", "==", "pendiente"));
     const snapP = await getDocs(qP);
@@ -134,7 +167,6 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-pendientes").textContent = "Error cargando pendientes.";
   }
 
-  // --- Canjes pendientes ---
   try{
     const qC = query(collection(db, "canjes"), where("estado", "==", "pendiente"));
     const snapC = await getDocs(qC);
@@ -148,7 +180,6 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-canjes").textContent = "Error cargando canjes.";
   }
 
-  // --- Ultimas ventas ---
   try{
     const qU = query(collection(db, "reclamos"));
     const snapU = await getDocs(qU);
@@ -162,6 +193,25 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-ultimas").textContent = "Error cargando.";
   }
 });
+
+window.cambiarSocio = async (uid, valor) => {
+  try{
+    await updateDoc(doc(db, "usuarios", uid), { socio: valor });
+    alert(valor ? "Ahora es socio." : "Ya no es socio.");
+    location.reload();
+  } catch(e){ alert("Error: " + e.message); }
+};
+
+window.cambiarAdmin = async (uid, valor) => {
+  if(!confirm(valor ? "¿Activar como admin? Va a poder ver todas las ventas." : "¿Quitar admin?")){
+    return;
+  }
+  try{
+    await updateDoc(doc(db, "usuarios", uid), { admin: valor });
+    alert(valor ? "Ahora es admin." : "Ya no es admin.");
+    location.reload();
+  } catch(e){ alert("Error: " + e.message); }
+};
 
 window.guardarEnvio = async (idCompra) => {
   const envio = document.getElementById("envio-" + idCompra).value;
