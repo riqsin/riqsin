@@ -91,7 +91,8 @@ window.registrar = async () => {
     await setDoc(doc(db, "usuarios", cred.user.uid), {
       nombre, mail, wa, creado: new Date().toISOString(),
       codigo: codigoNuevo,
-      socio: false
+      socio: false,
+      admin: false
     });
     await setDoc(doc(db, "puntos", cred.user.uid), {
       total: 0,
