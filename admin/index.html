@@ -49,10 +49,45 @@ function htmlEnvio(idDoc, c){
   const opts = opciones.map(o => "<option value='" + o + "' " + (o === envioActual ? "selected" : "") + ">" + o + "</option>").join("");
   return "<div style='border:1px solid #333; padding:10px; border-radius:10px; margin-bottom:10px'>"
     + "<p><b>" + (c.email || "") + "</b> - " + (c.producto || "") + " - $" + (c.monto || 0) + " - Op: " + (c.operacion || "") + "</p>"
+    + "<p style='background:#000; padding:10px; border-radius:10px;'><b>Enviar a:</b> <span id='dir-" + idDoc + "'>Cargando dirección...</span><br><span id='wa-" + idDoc + "'></span></p>"
     + "<label>Estado del envío</label><select id='envio-" + idDoc + "' style='width:100%; padding:8px; border-radius:8px; margin:4px 0 8px 0;'>" + opts + "</select>"
     + "<label>Código de seguimiento</label><input id='codigo-" + idDoc + "' placeholder='Ej: AA123456789AR' value='" + codigoActual + "' style='width:100%; padding:8px; border-radius:8px; margin:4px 0 8px 0;'>"
     + "<button class='btn2' onclick=\"guardarEnvio('" + idDoc + "')\">Guardar envío</button>"
     + "</div>";
+}
+
+// --- BUSCAR DIRECCION DEL CLIENTE EN USUARIOS ---
+async function cargarDireccion(idDoc, c){
+  const elDir = document.getElementById("dir-" + idDoc);
+  const elWa = document.getElementById("wa-" + idDoc);
+  if(!elDir) return;
+  try{
+    let dataUsuario = null;
+    // --- PRIMERO POR UID, QUE ES LO MAS SEGURO ---
+    if(c.uid){
+      const snap = await getDoc(doc(db, "usuarios", c.uid));
+      if(snap.exists()) dataUsuario = snap.data();
+    }
+    // --- SI NO TIENE UID, BUSCAR POR MAIL ---
+    if(!dataUsuario && c.email){
+      const q = query(collection(db, "usuarios"), where("mail", "==", c.email));
+      const res = await getDocs(q);
+      if(!res.empty) dataUsuario = res.docs[0].data();
+    }
+    if(!dataUsuario){
+      elDir.textContent = "Sin dirección cargada - escribile por 【entity-WhatsApp¦canonical_name=WhatsApp】 para pedirla";
+      return;
+    }
+    if(elWa && dataUsuario.wa) elWa.textContent = "【entity-WhatsApp¦canonical_name=WhatsApp】: " + dataUsuario.wa;
+    if(dataUsuario.direccion && dataUsuario.direccion.calle){
+      const d = dataUsuario.direccion;
+      elDir.textContent = d.calle + ", " + d.localidad + ", " + d.cp + ", " + d.provincia;
+    } else {
+      elDir.textContent = "Sin dirección cargada - escribile por 【entity-WhatsApp¦canonical_name=WhatsApp】 para pedirla";
+    }
+  } catch(e){
+    elDir.textContent = "No se pudo cargar la dirección";
+  }
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -70,14 +105,17 @@ onAuthStateChanged(auth, async (user) => {
     const snapHoy = await getDocs(qHoy);
     let total = 0;
     let html = "";
+    let listaHoy = [];
     snapHoy.forEach(docS => {
       const c = docS.data();
       total += Number(c.monto || 0);
       html += htmlEnvio(docS.id, c);
+      listaHoy.push({ id: docS.id, data: c });
     });
     document.getElementById("total-hoy").textContent = total.toLocaleString("es-AR");
     document.getElementById("cant-hoy").textContent = snapHoy.size;
     document.getElementById("lista-ventas-hoy").innerHTML = html || "Hoy todavía no hay ventas.";
+    listaHoy.forEach(item => cargarDireccion(item.id, item.data));
   } catch(e){
     document.getElementById("lista-ventas-hoy").textContent = "Error cargando ventas.";
   }
@@ -119,6 +157,7 @@ onAuthStateChanged(auth, async (user) => {
     todas.sort((a,b) => (b.data.fecha || "").localeCompare(a.data.fecha || ""));
     const ultimas = todas.slice(0,10);
     document.getElementById("lista-ultimas").innerHTML = ultimas.map(item => htmlEnvio(item.id, item.data)).join("") || "Sin ventas todavía.";
+    ultimas.forEach(item => cargarDireccion(item.id, item.data));
   } catch(e){
     document.getElementById("lista-ultimas").textContent = "Error cargando.";
   }

@@ -24,6 +24,18 @@
     <button class="btn2" onclick="editarNombre()">Editar nombre</button>
   </div>
 
+  <!-- --- MI DIRECCION PARA ENVIOS --- -->
+  <div class="card-perfil">
+    <h2>Mi dirección para envíos</h2>
+    <p class="chico">Esta es la dirección a donde te mandamos tus compras por Correo Argentino. Si no la ponés, no te podemos mandar nada.</p>
+    <label>Calle y número<input id="dir-calle" type="text" placeholder="Ej: Av. Espora 123" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
+    <label>Localidad<input id="dir-localidad" type="text" placeholder="Ej: Burzaco" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
+    <label>Código Postal<input id="dir-cp" type="text" placeholder="Ej: 1852" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
+    <label>Provincia<input id="dir-provincia" type="text" placeholder="Ej: Buenos Aires" value="Buenos Aires" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
+    <button class="btn1" onclick="guardarDireccion()">Guardar mi dirección</button>
+    <p id="msg-direccion" class="chico" style="display:none; color:#00ff88">Guardada!</p>
+  </div>
+
   <div class="card-perfil">
     <h2>Mis mascotas</h2>
     <div id="lista-mascotas">Cargando...</div>
@@ -86,6 +98,13 @@ onAuthStateChanged(auth, async (user) => {
       document.getElementById("codigo-perfil").textContent = data.codigo;
     } else {
       document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
+    }
+    // --- CARGAR DIRECCION ---
+    if(data.direccion){
+      document.getElementById("dir-calle").value = data.direccion.calle || "";
+      document.getElementById("dir-localidad").value = data.direccion.localidad || "";
+      document.getElementById("dir-cp").value = data.direccion.cp || "";
+      document.getElementById("dir-provincia").value = data.direccion.provincia || "Buenos Aires";
     }
   } else {
     document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
@@ -176,6 +195,25 @@ window.editarNombre = async () => {
   if(!nuevo) return;
   await updateDoc(doc(db, "usuarios", auth.currentUser.uid), { nombre: nuevo });
   location.reload();
+};
+
+window.guardarDireccion = async () => {
+  const direccion = {
+    calle: document.getElementById("dir-calle").value.trim(),
+    localidad: document.getElementById("dir-localidad").value.trim(),
+    cp: document.getElementById("dir-cp").value.trim(),
+    provincia: document.getElementById("dir-provincia").value.trim()
+  };
+  if(!direccion.calle || !direccion.localidad || !direccion.cp){
+    alert("Completá calle, localidad y código postal");
+    return;
+  }
+  try{
+    await updateDoc(doc(db, "usuarios", auth.currentUser.uid), { direccion: direccion });
+    document.getElementById("msg-direccion").style.display = "block";
+  } catch(e){
+    alert("Error: " + e.message);
+  }
 };
 
 window.copiarReferido = async () => {
