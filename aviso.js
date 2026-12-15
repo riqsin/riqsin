@@ -18,7 +18,7 @@ document.body.insertAdjacentHTML("beforeend", `
       </div>
 
       <button id="aviso-btn" class="aviso-btn">Entrar igual</button>
-      <p class="aviso-chico">Te avisamos cuando este lista en nuestro IG @nfc.riqsin</p>
+      <p class="aviso-chico">Te avisamos cuando este lista en nuestro IG @riqsin.ar</p>
     </div>
   </div>
 `);
