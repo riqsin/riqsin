@@ -27,6 +27,7 @@
   <div class="card-perfil">
     <h2>Ultimas ventas</h2>
     <div id="lista-ultimas">Cargando...</div>
+    <p class="chico">Acá cambiás el envío. Cuando lo guardás, al cliente le aparece en su perfil solo.</p>
   </div>
 
   <button class="btn-salir" onclick="salir()">Cerrar sesión</button>
@@ -40,6 +41,19 @@ import { collection, query, where, getDocs, doc, getDoc, updateDoc } from "https
 
 // --- CAMBIA ESTO POR TU MAIL ---
 const MI_MAIL = "kevinarozamena10@gmail.com";
+
+function htmlEnvio(idDoc, c){
+  const envioActual = c.envio || "En preparación";
+  const codigoActual = c.codigoSeguimiento || "";
+  const opciones = ["En preparación","Despachado","En camino","Entregado","Retiro en local"];
+  const opts = opciones.map(o => "<option value='" + o + "' " + (o === envioActual ? "selected" : "") + ">" + o + "</option>").join("");
+  return "<div style='border:1px solid #333; padding:10px; border-radius:10px; margin-bottom:10px'>"
+    + "<p><b>" + (c.email || "") + "</b> - " + (c.producto || "") + " - $" + (c.monto || 0) + " - Op: " + (c.operacion || "") + "</p>"
+    + "<label>Estado del envío</label><select id='envio-" + idDoc + "' style='width:100%; padding:8px; border-radius:8px; margin:4px 0 8px 0;'>" + opts + "</select>"
+    + "<label>Código de seguimiento</label><input id='codigo-" + idDoc + "' placeholder='Ej: AA123456789AR' value='" + codigoActual + "' style='width:100%; padding:8px; border-radius:8px; margin:4px 0 8px 0;'>"
+    + "<button class='btn2' onclick=\"guardarEnvio('" + idDoc + "')\">Guardar envío</button>"
+    + "</div>";
+}
 
 onAuthStateChanged(auth, async (user) => {
   if(!user){ window.location.href = "/cuenta/"; return; }
@@ -59,7 +73,7 @@ onAuthStateChanged(auth, async (user) => {
     snapHoy.forEach(docS => {
       const c = docS.data();
       total += Number(c.monto || 0);
-      html += "<p>" + (c.email || "") + " - " + (c.producto || "") + " - $" + (c.monto || 0) + " - Op: " + (c.operacion || "") + "</p>";
+      html += htmlEnvio(docS.id, c);
     });
     document.getElementById("total-hoy").textContent = total.toLocaleString("es-AR");
     document.getElementById("cant-hoy").textContent = snapHoy.size;
@@ -101,14 +115,28 @@ onAuthStateChanged(auth, async (user) => {
     const qU = query(collection(db, "reclamos"));
     const snapU = await getDocs(qU);
     let todas = [];
-    snapU.forEach(docS => todas.push(docS.data()));
-    todas.sort((a,b) => (b.fecha || "").localeCompare(a.fecha || ""));
+    snapU.forEach(docS => todas.push({ id: docS.id, data: docS.data() }));
+    todas.sort((a,b) => (b.data.fecha || "").localeCompare(a.data.fecha || ""));
     const ultimas = todas.slice(0,10);
-    document.getElementById("lista-ultimas").innerHTML = ultimas.map(c => "<p>" + (c.fecha || "") + " - " + (c.email || "") + " - " + (c.producto || "") + " - $" + (c.monto || 0) + "</p>").join("") || "Sin ventas todavía.";
+    document.getElementById("lista-ultimas").innerHTML = ultimas.map(item => htmlEnvio(item.id, item.data)).join("") || "Sin ventas todavía.";
   } catch(e){
     document.getElementById("lista-ultimas").textContent = "Error cargando.";
   }
 });
+
+window.guardarEnvio = async (idCompra) => {
+  const envio = document.getElementById("envio-" + idCompra).value;
+  const codigo = document.getElementById("codigo-" + idCompra).value.trim();
+  try{
+    await updateDoc(doc(db, "reclamos", idCompra), {
+      envio: envio,
+      codigoSeguimiento: codigo
+    });
+    alert("Listo! Al cliente ya le aparece " + envio + " en su perfil.");
+  } catch(e){
+    alert("Error: " + e.message);
+  }
+};
 
 window.aprobarCanje = async (canjeId, uid, puntos) => {
   if(!confirm("¿Ya le activaste el beneficio? Esto le va a restar " + puntos + " puntos.")) return;
