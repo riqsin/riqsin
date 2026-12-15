@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN CLUB</title><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body{ margin:0; background:#0d0d0d; color:#fff; }
+  .club-hero{ width:100%; padding:80px 20px 60px 20px; background:linear-gradient(135deg, #ff6a00, #ff9a3d); color:#fff; text-align:center; }
+  .club-hero h1{ font-size:48px; margin:0 0 10px 0; }
+  .club-hero p{ font-size:18px; max-width:700px; margin:0 auto; opacity:0.95; }
+  .club-puntos{ display:inline-block; background:#000; color:#00ff88; padding:10px 20px; border-radius:999px; font-weight:bold; margin-top:20px; font-size:18px; }
+  .club-seccion{ width:100%; max-width:1100px; margin:0 auto; padding:50px 20px; }
+  .club-seccion h2{ font-size:32px; margin-bottom:20px; }
+  .club-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .club-card{ background:#1a1a1a; border-radius:20px; padding:24px; }
+  .club-card h3{ margin:0 0 8px 0; font-size:20px; }
+  .club-card p{ opacity:0.8; margin:0 0 12px 0; }
+  .club-card b{ color:#ff9a3d; font-size:18px; }
+  #mapa-club{ width:100%; height:480px; border-radius:20px; margin:16px 0; }
+  .socio-fila{ display:flex; gap:20px; align-items:center; background:#1a1a1a; border-radius:20px; padding:20px; margin-bottom:14px; flex-wrap:wrap; }
+  .socio-fila h3{ margin:0 0 4px 0; }
+  .socio-fila p{ margin:0; opacity:0.8; }
+  .btn-club{ display:inline-block; background:#ff6a00; color:#fff; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; }
+  .btn-club-negro{ display:inline-block; background:#fff; color:#000; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; margin-left:10px; }
+  @media(max-width:600px){ .club-hero h1{ font-size:34px; } }
+</style>
+</head>
+<body>
+
+  <div class="club-hero">
+    <h1>⭐ RIQSIN CLUB</h1>
+    <p>Tu suscripción de $5.000 por mes. Tu perfil activo, tus puntos y beneficios reales cerca tuyo.</p>
+    <div class="club-puntos">Tenés <span id="puntos-club">-</span> puntos</div>
+    <p id="estado-club" style="margin-top:12px; font-size:15px; opacity:0.9">Cargando...</p>
+    <div style="margin-top:20px">
+      <a class="btn-club-negro" href="/beneficios/">Ver beneficios</a>
+      <a class="btn-club" href="/perfil/">Mi perfil</a>
+    </div>
+  </div>
+
+  <div class="club-seccion">
+    <h2>Beneficios de Riqsin</h2>
+    <p style="opacity:0.8">Estos son de Riqsin, los canjeás desde tu cuenta, sin ir a ningún local.</p>
+    <div class="club-grid">
+      <div class="club-card"><h3>$1.000 de descuento</h3><p>En tu próxima compra en Riqsin.</p><b>500 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
+      <div class="club-card"><h3>50% OFF en suscripción</h3><p>Pagás $2.500 en vez de $5.000 ese mes.</p><b>1000 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
+      <div class="club-card"><h3>1 mes gratis</h3><p>No pagás nada ese mes. Tu perfil sigue activo.</p><b>2000 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
+      <div class="club-card"><h3>Collar NFC gratis</h3><p>Te llevás un Collar NFC Mascotas gratis.</p><b>5000 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
+    </div>
+  </div>
+
+  <div class="club-seccion" style="padding-top:0">
+    <h2>Locales cerca tuyo</h2>
+    <p style="opacity:0.8">Tocá un punto en el mapa para ver qué te da cada local.</p>
+    <div id="mapa-club"></div>
+    <div id="lista-socios">Cargando locales...</div>
+    <p style="opacity:0.8; margin-top:20px">¿Tenés un local y querés ser socio del Club?</p>
+    <a class="btn-club" href="https://wa.me/5491125310268?text=Hola Riqsin! Quiero ser socio del Club" target="_blank">Quiero ser socio</a>
+  </div>
+
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import { auth, db } from "/firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// --- SOCIOS DE PRUEBA, borrar cuando tengas reales ---
+const SOCIOS = [
+  { nombre: "Veterinaria Ejemplo Burzaco - PRUEBA", direccion: "Av. Espora 123, Burzaco", lat: -34.8180, lng: -58.3700, beneficio: "10% OFF en consulta", puntos: 300 },
+  { nombre: "Pet Shop Ejemplo Calzada - PRUEBA", direccion: "Av. San Martín 456, Rafael Calzada", lat: -34.7800, lng: -58.3600, beneficio: "15% OFF en alimento", puntos: 500 },
+  { nombre: "Pet Shop Ejemplo Adrogué - PRUEBA", direccion: "Av. Hipólito Yrigoyen 789, Adrogué", lat: -34.8000, lng: -58.3900, beneficio: "20% OFF en baño y corte", puntos: 800 }
+];
+
+const mapa = L.map("mapa-club").setView([-34.80, -58.37], 12);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(mapa);
+SOCIOS.forEach(s => {
+  L.marker([s.lat, s.lng]).addTo(mapa).bindPopup("<b>" + s.nombre + "</b><br>" + s.direccion + "<br>" + s.beneficio + "<br>" + s.puntos + " puntos");
+});
+document.getElementById("lista-socios").innerHTML = SOCIOS.map(s => `
+  <div class="socio-fila">
+    <div style="flex:1; min-width:240px">
+      <h3>${s.nombre}</h3>
+      <p>${s.direccion}</p>
+      <p>${s.beneficio} - <b>${s.puntos} puntos</b></p>
+    </div>
+    <a class="btn-club" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank">Cómo llegar →</a>
+  </div>
+`).join("");
+
+onAuthStateChanged(auth, async (user) => {
+  if(!user){
+    document.getElementById("puntos-club").textContent = "0";
+    document.getElementById("estado-club").textContent = "Iniciá sesión para ver tus puntos.";
+    return;
+  }
+  try{
+    const snap = await getDoc(doc(db, "puntos", user.uid));
+    const total = snap.exists() ? (snap.data().total || 0) : 0;
+    document.getElementById("puntos-club").textContent = total;
+    document.getElementById("estado-club").textContent = "Tenés " + total + " puntos para usar.";
+  } catch(e){
+    document.getElementById("estado-club").textContent = "No pudimos cargar tus puntos.";
+  }
+});
+</script>
+</body>
+</html>
