@@ -23,7 +23,7 @@ document.body.insertAdjacentHTML("beforeend", `
         <h4>Tienda</h4>
         <a href="/productos/">Productos</a>
         <a href="/mascotas/">Mascotas</a>
-        <a href="/beneficios/">Beneficios</a>
+        <a href="/club/">Riqsin Club</a>
         <a href="/contacto/">Contacto</a>
       </div>
 

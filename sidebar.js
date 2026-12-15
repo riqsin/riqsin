@@ -3,10 +3,9 @@ const topbar = document.createElement("header");
 topbar.className = "topbar";
 topbar.innerHTML = `
   <button class="btn-menu-top" onclick="toggleMenu()">☰</button>
-  <img class="topbar-logo" src="/logo-blanco.png" alt="Riqsin">
   <span class="topbar-spacer"></span>
   <a class="topbar-link" href="/productos/">🛍 Productos</a>
-  <a class="topbar-link" href="/beneficios/">⭐ Beneficios</a>
+  <a class="topbar-link" href="/club/">⭐ Riqsin Club</a>
   <a class="topbar-link" href="/carrito/">🛒 Carrito <span id="num-carrito">0</span></a>
   <span id="zona-login"></span>
 `;
@@ -28,7 +27,7 @@ sidebar.innerHTML = `
     <a class="nav-link" href="/">🏠 Inicio</a>
     <a class="nav-link" href="/productos/">🛍 Productos</a>
     <a class="nav-link" href="/mascotas/">🐾 Mascotas</a>
-    <a class="nav-link" href="/beneficios/">⭐ Beneficios</a>
+    <a class="nav-link" href="/club/">⭐ Riqsin Club</a>
     <a class="nav-link" href="/carrito/">🛒 Carrito</a>
     <a class="nav-link" href="/contacto/">📞 Contacto</a>
   </nav>

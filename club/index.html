@@ -19,7 +19,7 @@
   .socio-fila{ display:flex; gap:20px; align-items:center; background:#1a1a1a; border-radius:20px; padding:20px; margin-bottom:14px; flex-wrap:wrap; }
   .socio-fila h3{ margin:0 0 4px 0; }
   .socio-fila p{ margin:0; opacity:0.8; }
-  .btn-club{ display:inline-block; background:#ff6a00; color:#fff; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; }
+  .btn-club{ display:inline-block; background:#ff6a00; color:#fff; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; border:none; cursor:pointer; }
   .btn-club-negro{ display:inline-block; background:#fff; color:#000; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; margin-left:10px; }
   @media(max-width:600px){ .club-hero h1{ font-size:34px; } }
 </style>
@@ -32,25 +32,25 @@
     <div class="club-puntos">Tenés <span id="puntos-club">-</span> puntos</div>
     <p id="estado-club" style="margin-top:12px; font-size:15px; opacity:0.9">Cargando...</p>
     <div style="margin-top:20px">
-      <a class="btn-club-negro" href="/beneficios/">Ver beneficios</a>
-      <a class="btn-club" href="/perfil/">Mi perfil</a>
+      <a class="btn-club-negro" href="/perfil/">Mi perfil</a>
     </div>
   </div>
 
   <div class="club-seccion">
     <h2>Beneficios de Riqsin</h2>
-    <p style="opacity:0.8">Estos son de Riqsin, los canjeás desde tu cuenta, sin ir a ningún local.</p>
+    <p style="opacity:0.8">Canjealos acá mismo. Cuando canjeás, queda en pendiente hasta que lo aprobemos y te restemos los puntos.</p>
     <div class="club-grid">
-      <div class="club-card"><h3>$1.000 de descuento</h3><p>En tu próxima compra en Riqsin.</p><b>500 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
-      <div class="club-card"><h3>50% OFF en suscripción</h3><p>Pagás $2.500 en vez de $5.000 ese mes.</p><b>1000 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
-      <div class="club-card"><h3>1 mes gratis</h3><p>No pagás nada ese mes. Tu perfil sigue activo.</p><b>2000 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
-      <div class="club-card"><h3>Collar NFC gratis</h3><p>Te llevás un Collar NFC Mascotas gratis.</p><b>5000 puntos</b><br><a class="btn-club" href="/beneficios/">Canjear</a></div>
+      <div class="club-card"><h3>$1.000 de descuento</h3><p>En tu próxima compra en Riqsin. No se puede usar con otro descuento.</p><b>500 puntos</b><br><button class="btn-club" onclick="canjear('desc-1000')">Canjear</button></div>
+      <div class="club-card"><h3>50% OFF en suscripción</h3><p>Pagás $2.500 en vez de $5.000 ese mes.</p><b>1000 puntos</b><br><button class="btn-club" onclick="canjear('suscripcion-50')">Canjear</button></div>
+      <div class="club-card"><h3>1 mes gratis</h3><p>No pagás nada ese mes. Tu perfil sigue activo.</p><b>2000 puntos</b><br><button class="btn-club" onclick="canjear('suscripcion-gratis')">Canjear</button></div>
+      <div class="club-card"><h3>Collar NFC gratis</h3><p>Te llevás un Collar NFC Mascotas gratis.</p><b>5000 puntos</b><br><button class="btn-club" onclick="canjear('collar-gratis')">Canjear</button></div>
     </div>
+    <p style="opacity:0.8; margin-top:16px">¿Cómo junto puntos? 100 por cada pago, 100 por cada amigo que se cree cuenta con tu link.</p>
   </div>
 
   <div class="club-seccion" style="padding-top:0">
     <h2>Locales cerca tuyo</h2>
-    <p style="opacity:0.8">Tocá un punto en el mapa para ver qué te da cada local.</p>
+    <p style="opacity:0.8">Tocá un punto en el mapa para ver qué te da cada local. Los beneficios de locales se canjean en el local, mostrando tu perfil.</p>
     <div id="mapa-club"></div>
     <div id="lista-socios">Cargando locales...</div>
     <p style="opacity:0.8; margin-top:20px">¿Tenés un local y querés ser socio del Club?</p>
@@ -63,9 +63,19 @@
 <script type="module">
 import { auth, db } from "/firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { doc, getDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// --- SOCIOS DE PRUEBA, borrar cuando tengas reales ---
+const BENEFICIOS = [
+  { id: "desc-1000", nombre: "$1.000 de descuento en tu próxima compra", puntos: 500 },
+  { id: "suscripcion-50", nombre: "50% OFF en 1 mes de suscripción de mascota", puntos: 1000 },
+  { id: "suscripcion-gratis", nombre: "1 mes gratis de suscripción de mascota", puntos: 2000 },
+  { id: "collar-gratis", nombre: "Collar NFC gratis", puntos: 5000 }
+];
+
+let miUid = "";
+let misPuntos = 0;
+let miMail = "";
+
 const SOCIOS = [
   { nombre: "Veterinaria Ejemplo Burzaco - PRUEBA", direccion: "Av. Espora 123, Burzaco", lat: -34.8180, lng: -58.3700, beneficio: "10% OFF en consulta", puntos: 300 },
   { nombre: "Pet Shop Ejemplo Calzada - PRUEBA", direccion: "Av. San Martín 456, Rafael Calzada", lat: -34.7800, lng: -58.3600, beneficio: "15% OFF en alimento", puntos: 500 },
@@ -91,18 +101,40 @@ document.getElementById("lista-socios").innerHTML = SOCIOS.map(s => `
 onAuthStateChanged(auth, async (user) => {
   if(!user){
     document.getElementById("puntos-club").textContent = "0";
-    document.getElementById("estado-club").textContent = "Iniciá sesión para ver tus puntos.";
+    document.getElementById("estado-club").textContent = "Iniciá sesión para canjear.";
     return;
   }
+  miUid = user.uid;
+  miMail = user.email || "";
   try{
     const snap = await getDoc(doc(db, "puntos", user.uid));
-    const total = snap.exists() ? (snap.data().total || 0) : 0;
-    document.getElementById("puntos-club").textContent = total;
-    document.getElementById("estado-club").textContent = "Tenés " + total + " puntos para usar.";
-  } catch(e){
-    document.getElementById("estado-club").textContent = "No pudimos cargar tus puntos.";
-  }
+    misPuntos = snap.exists() ? (snap.data().total || 0) : 0;
+    document.getElementById("puntos-club").textContent = misPuntos;
+    document.getElementById("estado-club").textContent = "Tenés " + misPuntos + " puntos para usar.";
+  } catch(e){}
 });
+
+window.canjear = async (idBeneficio) => {
+  const b = BENEFICIOS.find(x => x.id === idBeneficio);
+  if(!b) return;
+  if(!miUid){ window.location.href = "/cuenta/"; return; }
+  if(misPuntos < b.puntos){ alert("Te faltan puntos. Tenés " + misPuntos + " y necesitás " + b.puntos); return; }
+  if(!confirm("¿Querés canjear " + b.nombre + " por " + b.puntos + " puntos?")) return;
+  try{
+    await addDoc(collection(db, "canjes"), {
+      uid: miUid,
+      email: miMail,
+      beneficio: b.nombre,
+      puntos: b.puntos,
+      estado: "pendiente",
+      fecha: new Date().toISOString().slice(0,10)
+    });
+    alert("Listo! Pedido enviado. Te activamos el beneficio y te restamos los puntos.");
+    window.location.href = "/perfil/";
+  } catch(e){
+    alert("Error: " + e.message);
+  }
+};
 </script>
 </body>
 </html>
