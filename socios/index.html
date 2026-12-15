@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Socios Riqsin</title><link rel="stylesheet" href="/style.css">
+<style>
+  body{ margin:0; background:#0d0d0d; color:#fff; }
+  .socios-hero{ width:100%; padding:70px 20px 50px 20px; background:linear-gradient(135deg, #0d0d0d, #222); text-align:center; }
+  .socios-hero h1{ font-size:42px; margin:0 0 10px 0; }
+  .socios-seccion{ width:100%; max-width:700px; margin:0 auto; padding:30px 20px 60px 20px; }
+  .caja{ background:#1a1a1a; border-radius:20px; padding:24px; margin-bottom:16px; }
+  .caja input, .caja select{ width:100%; padding:12px; border-radius:12px; border:1px solid #333; background:#000; color:#fff; margin:8px 0 14px 0; font-size:16px; }
+  .btn-socio{ display:inline-block; background:#ff6a00; color:#fff; padding:13px 24px; border-radius:999px; text-decoration:none; font-weight:bold; border:none; cursor:pointer; width:100%; font-size:17px; }
+  .btn-socio-blanco{ display:inline-block; background:#fff; color:#000; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; }
+  .chico{ opacity:0.7; font-size:14px; }
+</style>
+</head>
+<body>
+
+<div class="socios-hero">
+  <h1>🤝 Socios Riqsin</h1>
+  <p id="titulo-socios">Canjeá puntos de tus clientes en tu local.</p>
+</div>
+
+<div class="socios-seccion">
+
+  <!-- SI NO ESTA LOGUEADO -->
+  <div id="caja-login" class="caja" style="display:none">
+    <h2>Iniciá sesión</h2>
+    <p>Tenés que tener cuenta de Riqsin para ser socio.</p>
+    <a class="btn-socio" href="/cuenta/">Ir a iniciar sesión</a>
+    <p class="chico" style="margin-top:12px">Si no tenés cuenta, creala ahí mismo, es gratis.</p>
+  </div>
+
+  <!-- SI ESTA LOGUEADO PERO NO ES SOCIO -->
+  <div id="caja-no-socio" class="caja" style="display:none">
+    <h2>No sos socio todavía</h2>
+    <p>Tu cuenta es <b id="mail-no-socio"></b>, pero todavía no estás habilitado como socio.</p>
+    <p>Para ser socio, escribinos y te habilitamos. Después de eso, entrá acá de nuevo y ya podés canjear.</p>
+    <a class="btn-socio" href="https://wa.me/5491125310268?text=Hola Riqsin! Quiero ser socio del Club. Mi mail es:" target="_blank">Quiero sumarme como socio</a>
+    <br>
+    <a class="btn-socio-blanco" href="/club/">Ir a Riqsin Club</a>
+    <p class="chico" style="margin-top:14px">¿Sos admin? Habilitá este mail en Firebase en la colección <b>socios</b> con el campo <b>activo: true</b>.</p>
+  </div>
+
+  <!-- SI ES SOCIO HABILITADO -->
+  <div id="caja-socio" style="display:none">
+    <div class="caja">
+      <h2 id="nombre-local">Tu local</h2>
+      <p class="chico">Estás habilitado como socio. Solo vos podés canjear acá.</p>
+      <p>Tu mail: <b id="mail-socio"></b></p>
+    </div>
+
+    <div class="caja">
+      <h2>Canjear puntos de un cliente</h2>
+      <p class="chico">El cliente tiene que estar adelante tuyo. Pedile su mail de Riqsin.</p>
+      <label>Mail del cliente</label>
+      <input id="mail-cliente" type="email" placeholder="cliente@gmail.com">
+      <label>Beneficio de tu local</label>
+      <select id="beneficio-socio">
+        <option value="300|10% OFF en consulta">10% OFF en consulta - 300 puntos</option>
+        <option value="500|15% OFF en alimento">15% OFF en alimento - 500 puntos</option>
+        <option value="800|20% OFF en baño y corte">20% OFF en baño y corte - 800 puntos</option>
+      </select>
+      <p id="info-cliente" class="chico"></p>
+      <button class="btn-socio" id="btn-canjear">Canjear puntos</button>
+      <p id="msg-canjear" class="chico"></p>
+    </div>
+
+    <div class="caja">
+      <h2>¿Cómo canjeo?</h2>
+      <p>1. Pedile al cliente su mail de Riqsin<br>2. Elegí el beneficio<br>3. Tocá Canjear<br>4. Al cliente se le restan los puntos solos y a Riqsin le salta en Admin</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="/sidebar.js"></script>
+<script src="/footer.js"></script>
+<script type="module">
+import { auth, db } from "/firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, getDoc, collection, query, where, getDocs, addDoc, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+let miUid = "";
+let miMail = "";
+let miLocal = "";
+
+onAuthStateChanged(auth, async (user) => {
+  if(!user){
+    document.getElementById("caja-login").style.display = "block";
+    return;
+  }
+  miUid = user.uid;
+  miMail = user.email || "";
+  // --- REVISAR SI ES SOCIO HABILITADO, IGUAL QUE ADMIN ---
+  try{
+    const snap = await getDoc(doc(db, "socios", miUid));
+    if(!snap.exists() || snap.data().activo !== true){
+      document.getElementById("caja-no-socio").style.display = "block";
+      document.getElementById("mail-no-socio").textContent = miMail;
+      return;
+    }
+    miLocal = snap.data().nombreLocal || "Tu local";
+    document.getElementById("caja-socio").style.display = "block";
+    document.getElementById("nombre-local").textContent = miLocal;
+    document.getElementById("mail-socio").textContent = miMail;
+  } catch(e){
+    document.getElementById("caja-no-socio").style.display = "block";
+    document.getElementById("mail-no-socio").textContent = miMail;
+  }
+});
+
+document.getElementById("btn-canjear").addEventListener("click", async () => {
+  const mailCliente = document.getElementById("mail-cliente").value.trim().toLowerCase();
+  const sel = document.getElementById("beneficio-socio").value;
+  const puntosNecesarios = parseInt(sel.split("|")[0]);
+  const nombreBeneficio = sel.split("|")[1];
+  const msg = document.getElementById("msg-canjear");
+  const info = document.getElementById("info-cliente");
+
+  if(!mailCliente){ msg.textContent = "Poné el mail del cliente."; return; }
+  if(!confirm("¿Canjear " + nombreBeneficio + " por " + puntosNecesarios + " puntos al cliente " + mailCliente + "?")) return;
+
+  msg.textContent = "Buscando cliente...";
+  try{
+    // --- BUSCAR CLIENTE POR MAIL EN COLECCION usuarios ---
+    // Si tu colección de usuarios se llama distinto, cambiá "usuarios" acá abajo
+    const q = query(collection(db, "usuarios"), where("email", "==", mailCliente));
+    const res = await getDocs(q);
+    if(res.empty){
+      msg.textContent = "No encontramos ningún cliente con ese mail. Pedile que revise el mail de su cuenta Riqsin.";
+      return;
+    }
+    const clienteDoc = res.docs[0];
+    const uidCliente = clienteDoc.id;
+    info.textContent = "Cliente: " + mailCliente;
+
+    // --- RESTAR PUNTOS Y CREAR CANJE ---
+    const puntosRef = doc(db, "puntos", uidCliente);
+    await runTransaction(db, async (t) => {
+      const snap = await t.get(puntosRef);
+      const total = snap.exists() ? (snap.data().total || 0) : 0;
+      if(total < puntosNecesarios){
+        throw new Error("El cliente tiene " + total + " puntos y necesita " + puntosNecesarios);
+      }
+      t.set(puntosRef, { total: total - puntosNecesarios, email: mailCliente }, { merge: true });
+    });
+
+    await addDoc(collection(db, "canjes"), {
+      uid: uidCliente,
+      email: mailCliente,
+      beneficio: nombreBeneficio + " en " + miLocal,
+      puntos: puntosNecesarios,
+      estado: "aprobado",
+      socio: miLocal,
+      socioMail: miMail,
+      socioUid: miUid,
+      fecha: new Date().toISOString().slice(0,10),
+      origen: "socio"
+    });
+
+    msg.textContent = "Listo! Canjeado. Al cliente le quedaron restados " + puntosNecesarios + " puntos. A Riqsin ya le saltó en Admin.";
+    document.getElementById("mail-cliente").value = "";
+  } catch(e){
+    msg.textContent = "Error: " + e.message;
+  }
+});
+</script>
+</body>
+</html>
