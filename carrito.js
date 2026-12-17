@@ -43,12 +43,23 @@ const plata = n => "$" + Number(n).toLocaleString("es-AR");
 
 // --- Aplica el codigo y muestra el descuento en el carrito ---
 let codigoAplicado = "";
+function resetTotal(){
+  codigoAplicado = "";
+  document.getElementById("total-carrito").innerHTML =
+    "<b>Total: " + plata(subtotalCarrito()) + "</b>";
+  document.getElementById("btn-pagar-mp").textContent =
+    "Pagar " + plata(subtotalCarrito()) + " con 【entity-Mercado Pago¦canonical_name=Mercado Pago】";
+}
 async function aplicarCodigo(){
   const input = document.getElementById("codigo-descuento");
   const msg = document.getElementById("msg-codigo");
   const btn = document.getElementById("btn-pagar-mp");
   const codigo = input.value.trim().toUpperCase();
-  if(!codigo){ msg.textContent = "Escribí un código primero."; return; }
+  if(!codigo){
+    resetTotal();
+    msg.textContent = "Escribí un código primero.";
+    return false;
+  }
   msg.textContent = "Revisando código...";
   try{
     const res = await fetch(WORKER_CODIGO, {
@@ -66,9 +77,11 @@ async function aplicarCodigo(){
       "<b>Total: " + plata(data.total) + "</b>";
     btn.textContent = "Pagar " + plata(data.total) + " con 【entity-Mercado Pago¦canonical_name=Mercado Pago】";
     msg.textContent = "✔ Código aplicado";
+    return true;
   }catch(e){
-    codigoAplicado = "";
+    resetTotal();
     msg.textContent = "✕ " + e.message;
+    return false;
   }
 }
 
@@ -76,8 +89,15 @@ let usuarioActual = null;
 async function pagarConMP(){
   const btn = document.getElementById("btn-pagar-mp");
   const msg = document.getElementById("msg-pago");
-  const codigo = document.getElementById("codigo-descuento").value.trim();
   if(!usuarioActual) return;
+  // --- Si escribio un codigo y no toco Aplicar, se aplica solo ---
+  const escrito = document.getElementById("codigo-descuento")
+    .value.trim().toUpperCase();
+  if(escrito && escrito !== codigoAplicado){
+    const ok = await aplicarCodigo();
+    if(!ok) return;
+  }
+  const codigo = codigoAplicado;
   btn.disabled = true;
   btn.textContent = "Creando tu pago...";
   msg.textContent = "";
@@ -159,7 +179,7 @@ function mostrarCarrito(){
           <p id="msg-codigo" class="chico-carrito"></p>
           <button id="btn-pagar-mp" class="btn-mp" onclick="pagarConMP()"
             style="width:100%;border:0;cursor:pointer">
-            Pagar ${plata(total)} con Mercado Pago
+            Pagar ${plata(total)} con 【entity-Mercado Pago¦canonical_name=Mercado Pago】
           </button>
           <p id="msg-pago" class="chico-carrito"></p>
           <p class="chico-carrito">Usá el mismo email de tu cuenta al pagar.</p>
