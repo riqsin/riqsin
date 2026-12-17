@@ -213,6 +213,14 @@ function agregarCollar(){
     extras:r.extrasElegidos
   });
 }
+
+// --- Cambia la foto grande al tocar una chica ---
+function cambiarFoto(mini){
+  document.getElementById("foto-grande").src = mini.src;
+  document.querySelectorAll(".foto-chica").forEach(f =>
+    f.classList.remove("activa"));
+  mini.classList.add("activa");
+}
 </script>
 </body>
 </html>
