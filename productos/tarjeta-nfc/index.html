@@ -6,7 +6,6 @@
 <title>RIQSIN | Tarjeta NFC</title>
 <link rel="stylesheet" href="/style.css">
 </head>
-<script src="/carrito.js"></script>
 <body>
 
 <main class="main-prod">
@@ -23,68 +22,69 @@
   <!-- ================================================== -->
   <section class="prod-detalle">
 
-    <!-- --- LADO IZQUIERDO: FOTOS --- -->
-    <!-- --- EDITA ACA: --- -->
-    <!-- --- Para poner tu foto, subi la foto a tu repo y pone el link en src --- -->
-    <!-- --- Ej: src="/fotos/cartel-1.jpg" --- -->
-    <!-- --- Si no tenes foto todavia, deja el cuadrito que dice EDITA --- -->
+    <!-- --- LADO IZQUIERDO: FOTO --- -->
+    <!-- --- La foto va en /imagenes/foto-tarjeta.jpg --- -->
     <div class="prod-fotos">
       <div class="prod-foto-principal">
-        <img src="" alt="Tarjeta NFC personal">
-        <p>EDITA: Foto principal</p>
-      </div>
-      <div class="prod-fotos-chicas">
-        <div class="foto-chica">EDITA: Foto 2</div>
-        <div class="foto-chica">EDITA: Foto 3</div>
-        <div class="foto-chica">EDITA: Foto 4</div>
+        <img src="/imagenes/foto-tarjeta.jpg" alt="Tarjeta NFC personal">
       </div>
     </div>
 
     <!-- --- LADO DERECHO: INFO Y COMPRA --- -->
     <div class="prod-info">
-      <!-- --- EDITA ACA: nombre, precio, etc --- -->
-      <p class="prod-categoria">Inteligencia NFC</p>
+      <p class="prod-categoria">PERSONAL - Tarjeta NFC</p>
       <h1>Tarjeta NFC Personal</h1>
-      <p class="prod-estrellas">★★★★★ 5 - 1 opinion</p>
-      <p class="prod-precio-grande">$15.000 ARS</p>
-
+      <p class="prod-precio-grande">$15.000</p>
       <p class="prod-stock">✔ Stock disponible</p>
 
-      <!-- --- BOTONES DE COMPRA --- -->
-     <!-- EDITA ACA: nombre y precio de ESTE producto -->
-      <button class="btn-carrito" onclick="agregarAlCarrito('Tarjeta NFC Personal', 15000, 'prod-02')">Agregar al carrito</button>
-      <p class="prod-garantia">✔ Garantia si el chip no anda, te lo cambiamos</p>
+      <div class="resumen-compra">
+        <p>Tu ID Riqsin y el de tu mascota, en una sola tarjeta</p>
+      </div>
+
+      <!-- --- BOTON DE COMPRA --- -->
+      <button class="btn-carrito" onclick="agregarAlCarrito('Tarjeta NFC Personal', 15000, 'tarjeta')">Agregar al carrito</button>
+      <p class="prod-garantia">✔ Garantía: si el chip no anda, te la cambiamos</p>
     </div>
 
   </section>
 
   <!-- ================================================== -->
   <!-- --- 3. DESCRIPCION --- -->
-  <!-- --- EDITA ACA: toda la descripcion del producto --- -->
   <!-- ================================================== -->
   <section class="prod-desc">
-    <h2>Descripcion</h2>
-    <h3>Que es?</h3>
-    <p>Una tarjeta personal que abre tu Instagram, WhatsApp y contacto con solo apoyar el celu. Para presentarte sin dictar nada.</p>
+    <h2>¿Qué es?</h2>
+    <p>Es tu tarjeta personal Riqsin, con <b>NFC y código QR</b>. La apoyás en un celular o escanean el QR y se abre tu perfil, con <b>tu ID de usuario y el ID de tu mascota</b> en el mismo lugar.</p>
+    <p>Sirve para identificarte rápido y mostrar los datos de tu mascota sin tener que buscar nada en el celular. Y como cualquier tarjeta de contacto, también podés compartir tu Instagram y tu WhatsApp con solo apoyarla, sin dictar nada.</p>
 
-    <h3>Que incluye?</h3>
+    <h3>¿Qué incluye?</h3>
     <ul>
-      <li>1 tarjeta NFC personalizada con tu nombre y diseño</li>
-      <li>Link con tu Instagram, WhatsApp y contacto</li>
+      <li>1 tarjeta NFC + QR vinculada a tu cuenta</li>
+      <li>Tu ID personal Riqsin</li>
+      <li>El ID de tu mascota, vinculado a su perfil</li>
+      <li>Tu Instagram, WhatsApp y contacto, si los cargás en tu perfil</li>
+      <li>Puntos Riqsin con tu compra, para canjear por beneficios</li>
+      <li>Garantía de 30 días: si el chip no anda, te la cambiamos</li>
     </ul>
 
-    <h3>Como funciona?</h3>
+    <h3>¿Cómo funciona?</h3>
     <ol>
-      <li>Nos pasás tu Instagram, WhatsApp y nombre</li>
-      <li>Te armamos la tarjeta</li>
-      <li>La otra persona apoya su celu en tu tarjeta</li>
-      <li>Le abre todo al toque, sin buscarte</li>
+      <li><b>Creás tu cuenta</b> en la página, ahí se genera tu ID personal</li>
+      <li><b>Comprás la tarjeta</b> y te llega ya vinculada a tu cuenta</li>
+      <li><b>Cargás tus datos</b> en tu perfil: contacto, Instagram, tu mascota</li>
+      <li><b>La apoyás en un celular</b> o escanean tu QR, y se abre tu perfil al toque</li>
     </ol>
+
+    <h3>¿Se le pueden agregar más cosas?</h3>
+    <p>Sí. La tarjeta no es un papel impreso: apunta a tu perfil online, así que todo lo que cargues o cambies en tu cuenta aparece ahí. Podés sumar más mascotas, cambiar tu número o tu Instagram, y la tarjeta sigue siendo la misma.</p>
+
+    <h3>¿Qué pasa si el celular no tiene NFC?</h3>
+    <p>No hay problema: la tarjeta también tiene código QR, que se escanea con la cámara de cualquier celular.</p>
   </section>
 
 </main>
 
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
+<script src="/carrito.js"></script>
 </body>
 </html>
