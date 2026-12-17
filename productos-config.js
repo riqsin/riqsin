@@ -6,7 +6,6 @@
 // --- Para agregar algo, copia un bloque entero { ... } ---
 // --- OJO: el ultimo bloque de cada lista NO lleva coma ---
 // ==================================================
-
 window.CONFIG_RIQSIN = /*CONFIG_START*/ {
   "modelosCollar": [
     {
@@ -15,14 +14,18 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
       "precio": 20000,
       "talles": [
         {
-          "id": "s", "nombre": "S - Chico", "suma": 0,
+          "id": "s",
+          "nombre": "S - Chico",
+          "suma": 0,
           "colores": [
             { "id": "negro", "nombre": "Negro", "suma": 0 },
             { "id": "rojo", "nombre": "Rojo", "suma": 0 }
           ]
         },
         {
-          "id": "m", "nombre": "M - Mediano", "suma": 2000,
+          "id": "m",
+          "nombre": "M - Mediano",
+          "suma": 2000,
           "colores": [
             { "id": "negro", "nombre": "Negro", "suma": 0 },
             { "id": "rojo", "nombre": "Rojo", "suma": 0 },
@@ -30,7 +33,9 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
           ]
         },
         {
-          "id": "l", "nombre": "L - Grande", "suma": 4000,
+          "id": "l",
+          "nombre": "L - Grande",
+          "suma": 4000,
           "colores": [
             { "id": "negro", "nombre": "Negro", "suma": 0 },
             { "id": "azul", "nombre": "Azul", "suma": 1000 }
@@ -44,14 +49,18 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
       "precio": 27000,
       "talles": [
         {
-          "id": "m", "nombre": "M - Mediano", "suma": 0,
+          "id": "m",
+          "nombre": "M - Mediano",
+          "suma": 0,
           "colores": [
             { "id": "negro", "nombre": "Negro", "suma": 0 },
             { "id": "camuflado", "nombre": "Camuflado", "suma": 1500 }
           ]
         },
         {
-          "id": "l", "nombre": "L - Grande", "suma": 3000,
+          "id": "l",
+          "nombre": "L - Grande",
+          "suma": 3000,
           "colores": [
             { "id": "negro", "nombre": "Negro", "suma": 0 }
           ]
@@ -71,7 +80,9 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
           "precio": 9000,
           "talles": [
             {
-              "id": "corta", "nombre": "2cm x 1,2 m", "suma": 0,
+              "id": "corta",
+              "nombre": "2cm x 1,2 m",
+              "suma": 0,
               "colores": [
                 { "id": "rojo", "nombre": "Rojo", "suma": 1000 },
                 { "id": "negro", "nombre": "Negro", "suma": 0 },
@@ -79,7 +90,9 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
               ]
             },
             {
-              "id": "larga", "nombre": "3cm x 1,20 m", "suma": 2000,
+              "id": "larga",
+              "nombre": "3cm x 1,20 m",
+              "suma": 2000,
               "colores": [
                 { "id": "rojo", "nombre": "Rojo", "suma": 1000 },
                 { "id": "negro", "nombre": "Negro", "suma": 0 },
