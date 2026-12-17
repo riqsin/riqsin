@@ -46,9 +46,9 @@ let codigoAplicado = "";
 function resetTotal(){
   codigoAplicado = "";
   document.getElementById("total-carrito").innerHTML =
-    "<b>Total: " + plataCarritoCarrito(subtotalCarrito()) + "</b>";
+    "<b>Total: " + plataCarrito(subtotalCarrito()) + "</b>";
   document.getElementById("btn-pagar-mp").textContent =
-    "Pagar " + plataCarritoCarrito(subtotalCarrito()) + " con Mercado Pago";
+    "Pagar " + plataCarrito(subtotalCarrito()) + " con Mercado Pago";
 }
 async function aplicarCodigo(){
   const input = document.getElementById("codigo-descuento");
@@ -72,10 +72,10 @@ async function aplicarCodigo(){
     if(!res.ok) throw new Error(data.error || "Código inválido");
     codigoAplicado = data.codigo;
     document.getElementById("total-carrito").innerHTML =
-      "Subtotal: " + plataCarritoCarrito(subtotalCarrito()) + "<br>" +
-      "Descuento " + data.codigo + ": -" + plataCarritoCarrito(data.descuento) + "<br>" +
-      "<b>Total: " + plataCarritoCarrito(data.total) + "</b>";
-    btn.textContent = "Pagar " + plataCarritoCarrito(data.total) + " con =Mercado Pago";
+      "Subtotal: " + plataCarrito(subtotalCarrito()) + "<br>" +
+      "Descuento " + data.codigo + ": -" + plataCarrito(data.descuento) + "<br>" +
+      "<b>Total: " + plataCarrito(data.total) + "</b>";
+    btn.textContent = "Pagar " + plataCarrito(data.total) + " con Mercado Pago";
     msg.textContent = "✔ Código aplicado";
     return true;
   }catch(e){
@@ -141,14 +141,14 @@ function mostrarCarrito(){
     <div class="item-carrito">
       <div>
         <b>${item.nombre}</b><br>
-        <span>${plataCarritoCarrito(item.precio)}</span>
+        <span>${plataCarrito(item.precio)}</span>
         ${item.detalle ? `<p class="detalle-carrito">${item.detalle.split(" | ").join("<br>")}</p>` : ""}
         ${item.nombre.includes("Collar") ? "<br><small>+ $5.000/mes por perfil activo</small>" : ""}
       </div>
       <button onclick="quitarDelCarrito(${i})">✕</button>
     </div>`).join("");
   const total = subtotalCarrito();
-  if(totalEl) totalEl.innerHTML = "<b>Total: " + plataCarritoCarrito(total) + "</b>";
+  if(totalEl) totalEl.innerHTML = "<b>Total: " + plataCarrito(total) + "</b>";
   if(!zonaPago) return;
   zonaPago.innerHTML = "<p class='chico-carrito'>Cargando...</p>";
   function esperarFirebase(){
@@ -179,7 +179,7 @@ function mostrarCarrito(){
           <p id="msg-codigo" class="chico-carrito"></p>
           <button id="btn-pagar-mp" class="btn-mp" onclick="pagarConMP()"
             style="width:100%;border:0;cursor:pointer">
-            Pagar ${plataCarritoCarrito(total)} con 【entity-Mercado Pago¦canonical_name=Mercado Pago】
+            Pagar ${plataCarrito(total)} con Mercado Pago
           </button>
           <p id="msg-pago" class="chico-carrito"></p>
           <p class="chico-carrito">Usá el mismo email de tu cuenta al pagar.</p>
