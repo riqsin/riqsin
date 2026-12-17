@@ -48,7 +48,7 @@ function resetTotal(){
   document.getElementById("total-carrito").innerHTML =
     "<b>Total: " + plata(subtotalCarrito()) + "</b>";
   document.getElementById("btn-pagar-mp").textContent =
-    "Pagar " + plata(subtotalCarrito()) + " con 【entity-Mercado Pago¦canonical_name=Mercado Pago】";
+    "Pagar " + plata(subtotalCarrito()) + " con Mercado Pago";
 }
 async function aplicarCodigo(){
   const input = document.getElementById("codigo-descuento");
@@ -75,7 +75,7 @@ async function aplicarCodigo(){
       "Subtotal: " + plata(subtotalCarrito()) + "<br>" +
       "Descuento " + data.codigo + ": -" + plata(data.descuento) + "<br>" +
       "<b>Total: " + plata(data.total) + "</b>";
-    btn.textContent = "Pagar " + plata(data.total) + " con 【entity-Mercado Pago¦canonical_name=Mercado Pago】";
+    btn.textContent = "Pagar " + plata(data.total) + " con =Mercado Pago";
     msg.textContent = "✔ Código aplicado";
     return true;
   }catch(e){
