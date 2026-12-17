@@ -27,7 +27,7 @@
   <!-- --- MI DIRECCION PARA ENVIOS --- -->
   <div class="card-perfil">
     <h2>Mi dirección para envíos</h2>
-    <p class="chico">Esta es la dirección a donde te mandamos tus compras por Correo Argentino. Si no la ponés, no te podemos mandar nada.</p>
+    <p class="chico">Esta es la dirección a donde te mandamos tus compras por 【entity-Correo Argentino¦canonical_name=Correo Argentino】. Si no la ponés, no te podemos mandar nada.</p>
     <label>Calle y número<input id="dir-calle" type="text" placeholder="Ej: Av. Espora 123" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
     <label>Localidad<input id="dir-localidad" type="text" placeholder="Ej: Burzaco" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
     <label>Código Postal<input id="dir-cp" type="text" placeholder="Ej: 1852" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
@@ -75,6 +75,7 @@
 </main>
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
+<script src="/carrito.js"></script>
 <script type="module">
 import { auth, db } from "/firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
@@ -93,13 +94,11 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("p-nombre").textContent = data.nombre;
     document.getElementById("p-mail").textContent = data.mail;
     document.getElementById("p-wa").textContent = data.wa || "-";
-    // --- MOSTRAR CODIGO id-01 ---
     if(data.codigo){
       document.getElementById("codigo-perfil").textContent = data.codigo;
     } else {
       document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
     }
-    // --- CARGAR DIRECCION ---
     if(data.direccion){
       document.getElementById("dir-calle").value = data.direccion.calle || "";
       document.getElementById("dir-localidad").value = data.direccion.localidad || "";
@@ -110,7 +109,6 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
   }
 
-  // --- Aviso ---
   try{
     const qAviso = query(collection(db, "notificaciones"), where("uid", "==", user.uid), where("leido", "==", false));
     const snapAviso = await getDocs(qAviso);
@@ -122,7 +120,7 @@ onAuthStateChanged(auth, async (user) => {
     }
   } catch(e){}
 
-  // --- Mis mascotas, completa ---
+  // --- Mis mascotas, con boton de renovar suscripcion ---
   try{
     const qM = query(collection(db, "mascotas"), where("duenoUid", "==", user.uid));
     const snapM = await getDocs(qM);
@@ -130,18 +128,31 @@ onAuthStateChanged(auth, async (user) => {
     if(snapM.empty){
       listaM.innerHTML = "Todavía no tenés mascotas registradas.";
     } else {
+      const hoy = new Date().toISOString().slice(0,10);
       listaM.innerHTML = snapM.docs.map(docM => {
         const m = docM.data();
         let fotoHtml = "";
         if(m.foto) fotoHtml = "<img src='" + m.foto + "' style='width:80px; height:80px; object-fit:cover; border-radius:12px; margin-bottom:8px'>";
-        return "<div style='border:1px solid #333; padding:12px; border-radius:12px; margin-bottom:10px'>" + fotoHtml + "<p><b>" + (m.nombre || "Sin nombre") + "</b> - ID: " + docM.id + "<br>Raza: " + (m.raza || "-") + " - Edad: " + (m.edad || "-") + " - Color: " + (m.color || "-") + "<br>Estado: " + (m.estado || "pendiente") + " - Suscripción: " + (m.suscripcion || "") + "<br><small>Próximo pago: " + (m.proximoPago || "-") + "</small><br><a href='/mascotas/pets/?id=" + docM.id + "'>Ver / Editar perfil</a></p></div>";
+        // --- Boton renovar: vencida o faltan 7 dias o menos ---
+        let renovarHtml = "";
+        let dias = null;
+        if(m.proximoPago){
+          dias = Math.round((new Date(m.proximoPago) - new Date(hoy)) / 86400000);
+        }
+        if(m.estado === "vencida" || (dias !== null && dias <= 7)){
+          const aviso = m.estado === "vencida" || dias < 0
+            ? "⚠ Suscripción vencida, el perfil no se muestra"
+            : "⏰ Tu suscripción vence en " + dias + " día" + (dias === 1 ? "" : "s");
+          renovarHtml = "<p style='color:#ff6a00; font-weight:bold'>" + aviso + "</p>"
+            + "<button class='btn1' onclick=\"renovarSuscripcion('" + (m.nombre || "Mascota") + "')\">Renovar suscripción $5.000</button>";
+        }
+        return "<div style='border:1px solid #333; padding:12px; border-radius:12px; margin-bottom:10px'>" + fotoHtml + "<p><b>" + (m.nombre || "Sin nombre") + "</b> - ID: " + docM.id + "<br>Raza: " + (m.raza || "-") + " - Edad: " + (m.edad || "-") + " - Color: " + (m.color || "-") + "<br>Estado: " + (m.estado || "pendiente") + " - Suscripción: " + (m.suscripcion || "") + "<br><small>Próximo pago: " + (m.proximoPago || "-") + "</small><br><a href='/mascotas/pets/?id=" + docM.id + "'>Ver / Editar perfil</a></p>" + renovarHtml + "</div>";
       }).join("");
     }
   } catch(e){
     document.getElementById("lista-mascotas").textContent = "No se pudieron cargar las mascotas.";
   }
 
-  // --- Mis compras con seguimiento ---
   try{
     const qC = query(collection(db, "reclamos"), where("uid", "==", user.uid));
     const snapC = await getDocs(qC);
@@ -160,7 +171,6 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-compras").textContent = "No se pudieron cargar las compras.";
   }
 
-  // --- Mis puntos ---
   try{
     const snapP = await getDoc(doc(db, "puntos", user.uid));
     if(snapP.exists()){
@@ -172,7 +182,6 @@ onAuthStateChanged(auth, async (user) => {
     }
   } catch(e){}
 
-  // --- Mis canjes ---
   try{
     const qCanje = query(collection(db, "canjes"), where("uid", "==", user.uid));
     const snapCanje = await getDocs(qCanje);
@@ -189,6 +198,11 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("lista-canjes").textContent = "No se pudieron cargar los canjes.";
   }
 });
+
+// --- Renovar: manda la suscripcion al carrito y paga como compra ---
+window.renovarSuscripcion = (nombreMascota) => {
+  agregarAlCarrito("Suscripcion Riqsin - " + nombreMascota, 5000, "suscripcion");
+};
 
 window.editarNombre = async () => {
   const nuevo = prompt("Nuevo nombre:");
