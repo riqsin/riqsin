@@ -21,18 +21,21 @@
   }
   .hero-collar-foto{
     width:48%;
-    min-height:220px;
-    background:#111;
+    aspect-ratio:1/1;
+    background:#fff;
     border-radius:14px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-weight:bold;
-    color:#888;
+    overflow:hidden;
+    flex-shrink:0;
   }
-  .hero-collar-texto{ width:52%; }
-  .hero-collar-texto h2{ font-size:32px; margin:6px 0 8px 0; }
-  .hero-collar-texto p{ color:#ccc; margin:4px 0; }
+  .hero-collar-foto img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+  }
+  .hero-collar-texto{width:52%}
+  .hero-collar-texto h2{font-size:32px;margin:6px 0 8px 0}
+  .hero-collar-texto p{color:#ccc;margin:4px 0;line-height:1.6}
   .badge-principal{
     display:inline-block;
     background:#ff6a00;
@@ -42,7 +45,7 @@
     padding:5px 10px;
     border-radius:20px;
   }
-  .precio-hero{ font-size:22px; font-weight:bold; margin-top:10px; display:block; }
+  .precio-hero{font-size:22px;font-weight:bold;margin-top:10px;display:block}
   .btn-hero{
     display:inline-block;
     margin-top:12px;
@@ -52,18 +55,52 @@
     border-radius:10px;
     font-weight:bold;
   }
+
   /* --- SECCIONES --- */
-  .titulo-seccion{ margin:28px 0 6px 0; font-size:22px; }
-  .sub-seccion{ color:#aaa; margin:0 0 14px 0; }
-  .lista-productos{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
-    gap:14px;
+  .titulo-seccion{margin:28px 0 6px 0;font-size:22px}
+  .sub-seccion{color:#ffe8cc;margin:0 0 14px 0}
+
+  /* --- ACCESORIO: TARJETA, MAS CHICA QUE EL COLLAR --- */
+  .card-accesorio{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    background:#fff;
+    color:#000;
+    border-radius:18px;
+    padding:20px;
+    text-decoration:none;
   }
-  @media (max-width: 700px){
-    .hero-collar{ flex-direction:column; }
-    .hero-collar-foto, .hero-collar-texto{ width:100%; }
-    .hero-collar-texto h2{ font-size:26px; }
+  .card-accesorio-foto{
+    width:220px;
+    aspect-ratio:1/1;
+    background:#111;
+    color:#888;
+    border-radius:14px;
+    overflow:hidden;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .card-accesorio-foto img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#fff;
+    display:block;
+  }
+  .card-accesorio-texto h3{font-size:24px;margin:0 0 8px 0}
+  .card-accesorio-texto p{color:#555;line-height:1.6}
+
+  @media(max-width:700px){
+    .hero-collar{flex-direction:column}
+    .hero-collar-foto,.hero-collar-texto{width:100%}
+    .hero-collar-texto h2{font-size:26px}
+    .card-accesorio{gap:14px;padding:14px}
+    .card-accesorio-foto{width:130px}
+    .card-accesorio-texto h3{font-size:19px}
   }
 </style>
 </head>
@@ -77,14 +114,11 @@
 
   <!-- ================================================== -->
   <!-- --- 1. PRODUCTO PRINCIPAL: COLLAR EN GRANDE --- -->
-  <!-- --- EDITA ACA: si cambias precio o foto, cambiala acá --- -->
+  <!-- --- EDITA ACA: si cambias precio o foto, cambiala aca --- -->
   <!-- ================================================== -->
   <a class="hero-collar" href="/productos/collar-nfc/">
     <div class="hero-collar-foto">
-      <div style="text-align:center;">
-        <p style="font-size:14px; color:#777;">Foto 1</p>
-        <p style="font-size:28px; margin:0;">Collar NFC</p>
-      </div>
+      <img src="/imagenes/collar/foto-1.jpg" alt="Collar NFC">
     </div>
     <div class="hero-collar-texto">
       <span class="badge-principal">PRODUCTO PRINCIPAL</span>
@@ -97,98 +131,24 @@
   </a>
 
   <!-- ================================================== -->
-  <!-- --- 2. COMPLEMENTOS PARA EL COLLAR --- -->
-  <!-- --- Estos son para acompañar al collar, no para competirle --- -->
+  <!-- --- 2. ACCESORIO: TARJETA NFC PERSONAL --- -->
+  <!-- --- Acompaña al collar, no le compite --- -->
   <!-- ================================================== -->
-  <h2 class="titulo-seccion">Complementos para tu collar</h2>
-  <p class="sub-seccion">Para vos y para tu perro, todo conectado al mismo perfil.</p>
+  <h2 class="titulo-seccion">Accesorio para tu collar</h2>
+  <p class="sub-seccion">Para vos, conectado al mismo perfil.</p>
 
-  <div class="lista-productos">
-
-    <!-- --- COMPLEMENTO 1: LLAVERO --- -->
-    <a class="card-producto" href="/productos/llavero-nfc/">
-      <img class="foto-producto" src="" alt="Llavero NFC">
-      <p class="foto-vacia">Foto 8</p>
-      <h3>Llavero NFC</h3>
-      <p>Llavero con NFC para llevar la ID de tu perro siempre con vos. Si te olvidás el collar, tenés el llavero.</p>
-      <span class="precio-producto">$12.000 ARS</span>
-      <span class="ver-producto">Ver producto</span>
-    </a>
-
-    <!-- --- COMPLEMENTO 2: TARJETA METAL ID --- -->
-    <!-- --- ESTE ES EL QUE ME DIJISTE: ID TUYA + ID DEL PERRO --- -->
-    <!-- --- Usa prod-02, cuando quieras le cambiamos nombre y foto a Tarjeta Metal --- -->
-    <a class="card-producto" href="/productos/tarjeta-nfc/">
-      <img class="foto-producto" src="" alt="Tarjeta Metal NFC ID">
-      <p class="foto-vacia">Foto 2</p>
-      <h3>Tarjeta Metal NFC - Tu ID + La de tu perro</h3>
-      <p>Tarjeta de metal con NFC. De un lado tu ID, del otro la de tu perro. Apoyás el celu y aparece tu perfil y el de tu mascota.</p>
+  <a class="card-accesorio" href="/productos/tarjeta-nfc/">
+    <div class="card-accesorio-foto">
+      <img src="/imagenes/tarjeta-nfc/foto-1.jpg" alt="Tarjeta NFC Personal"
+        onerror="this.parentElement.textContent='Foto tarjeta'">
+    </div>
+    <div class="card-accesorio-texto">
+      <h3>Tarjeta NFC Personal</h3>
+      <p>Tu ID y la de tu perro en una tarjeta. Apoyás el celu y aparece tu perfil y el de tu mascota.</p>
       <span class="precio-producto">$15.000 ARS</span>
       <span class="ver-producto">Ver producto</span>
-    </a>
-
-    <!-- --- COMPLEMENTO 3: TARJETA INVITACION / DUEÑO --- -->
-    <a class="card-producto" href="/productos/tarjeta-nfc-invitacion/">
-      <img class="foto-producto" src="" alt="Tarjeta NFC Invitación">
-      <p class="foto-vacia">Foto 4</p>
-      <h3>Tarjeta NFC para el dueño</h3>
-      <p>Tarjeta para vos, con tu contacto y tu Instagram. Ideal para pasear a tu perro y que te contacten rápido.</p>
-      <span class="precio-producto">$20.000 ARS</span>
-      <span class="ver-producto">Ver producto</span>
-    </a>
-
-  </div>
-
-  <!-- ================================================== -->
-  <!-- --- 3. PRODUCTOS NORMALES --- -->
-  <!-- --- Estos son para casas, negocios, etc. No son para el collar --- -->
-  <!-- ================================================== -->
-  <h2 class="titulo-seccion">Otros productos con NFC</h2>
-  <p class="sub-seccion">Para tu casa, tu negocio o tu emprendimiento.</p>
-
-  <div class="lista-productos">
-
-    <!-- --- PRODUCTO 3 --- -->
-    <a class="card-producto" href="/productos/placa-nfc-wifi/">
-      <img class="foto-producto" src="" alt="Placa NFC wifi">
-      <p class="foto-vacia">Foto 3</p>
-      <h3>Placa NFC WiFi</h3>
-      <p>Placa con tecnología NFC y conectividad WiFi. Tus visitas apoyan el celu y se conectan solas.</p>
-      <span class="precio-producto">$20.000 ARS</span>
-      <span class="ver-producto">Ver producto</span>
-    </a>
-
-    <!-- --- PRODUCTO 5 --- -->
-    <a class="card-producto" href="/productos/cartel-nfc-menu/">
-      <img class="foto-producto" src="" alt="Cartel NFC Menú">
-      <p class="foto-vacia">Foto 5</p>
-      <h3>Cartel NFC Menú</h3>
-      <p>Cartel con tecnología NFC para menús. El cliente apoya el celu y ve tu menú al instante.</p>
-      <span class="precio-producto">$20.000 ARS</span>
-      <span class="ver-producto">Ver producto</span>
-    </a>
-
-    <!-- --- PRODUCTO 6 --- -->
-    <a class="card-producto" href="/productos/tarjeta-nfc-negocios/">
-      <img class="foto-producto" src="" alt="Tarjeta NFC Negocios">
-      <p class="foto-vacia">Foto 6</p>
-      <h3>Tarjeta NFC Negocios</h3>
-      <p>Tarjeta con tecnología NFC para tu negocio. Compartí tu contacto, Instagram y WhatsApp en un toque.</p>
-      <span class="precio-producto">$18.000 ARS</span>
-      <span class="ver-producto">Ver producto</span>
-    </a>
-
-    <!-- --- PRODUCTO 7 --- -->
-    <a class="card-producto" href="/productos/cartel-nfc-reseñas/">
-      <img class="foto-producto" src="" alt="Cartel NFC Reseñas">
-      <p class="foto-vacia">Foto 7</p>
-      <h3>Cartel NFC Reseñas</h3>
-      <p>Cartel con tecnología NFC para las reseñas de Google. El cliente apoya el celu y te deja su reseña.</p>
-      <span class="precio-producto">$22.000 ARS</span>
-      <span class="ver-producto">Ver producto</span>
-    </a>
-
-  </div>
+    </div>
+  </a>
 
   <!-- --- FINAL --- -->
   <div class="final-productos">
