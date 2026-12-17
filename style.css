@@ -304,3 +304,20 @@ h1 em{color:#ff8c00;font-style:normal}
   .footer-grid{grid-template-columns:1fr 1fr}
   .seccion h2{font-size:30px}
 }
+
+/* --- SELECTORES MODELO / TALLE / COLOR --- */
+.selector-grupo{margin:14px 0}
+.selector-grupo label{display:block;font-weight:800;margin-bottom:6px}
+.selector{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff;font-size:15px}
+.extras-caja{margin:20px 0;background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:16px}
+.extras-titulo{font-weight:900;margin-bottom:10px}
+.extra-item{border-top:1px solid #2a2a2a;padding:12px 0}
+.extra-item:first-of-type{border-top:none}
+.extra-tilde{display:flex;align-items:center;gap:10px;cursor:pointer}
+.extra-tilde input{width:20px;height:20px;flex-shrink:0}
+.extra-tilde span{flex:1}
+.extra-tilde b{color:#ff8c00;white-space:nowrap}
+.extra-opciones{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.resumen-compra{background:rgba(0,0,0,.45);border-radius:12px;padding:12px 14px;margin:16px 0}
+.resumen-compra p{color:#ffe8cc;font-size:14px;margin:4px 0}
+.detalle-carrito{color:#bbb;font-size:13px;margin-top:4px;line-height:1.5}

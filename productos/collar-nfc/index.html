@@ -6,31 +6,14 @@
 <title>RIQSIN | Collar NFC</title>
 <link rel="stylesheet" href="/style.css">
 </head>
-<script src="/carrito.js"></script>
 <body>
-
 <main class="main-prod">
-
-  <!-- ================================================== -->
-  <!-- --- 1. VOLVER --- -->
-  <!-- --- Boton para volver a la lista --- -->
-  <!-- ================================================== -->
   <a class="volver" href="/productos/">← Volver a Productos</a>
 
-  <!-- ================================================== -->
-  <!-- --- 2. PRODUCTO TIPO MERCADO LIBRE --- -->
-  <!-- --- IZQUIERDA: foto - DERECHA: info y compra --- -->
-  <!-- ================================================== -->
   <section class="prod-detalle">
-
-    <!-- --- LADO IZQUIERDO: FOTOS --- -->
-    <!-- --- EDITA ACA: --- -->
-    <!-- --- Para poner tu foto, subi la foto a tu repo y pone el link en src --- -->
-    <!-- --- Ej: src="/fotos/cartel-1.jpg" --- -->
-    <!-- --- Si no tenes foto todavia, deja el cuadrito que dice EDITA --- -->
     <div class="prod-fotos">
       <div class="prod-foto-principal">
-        <img src="" alt="EDITA: Nombre producto">
+        <img src="" alt="Collar NFC">
         <p>EDITA: Foto principal</p>
       </div>
       <div class="prod-fotos-chicas">
@@ -40,33 +23,44 @@
       </div>
     </div>
 
-    <!-- --- LADO DERECHO: INFO Y COMPRA --- -->
     <div class="prod-info">
-      <!-- --- EDITA ACA: nombre, precio, etc --- -->
       <p class="prod-categoria">MASCOTAS - Collar NFC</p>
       <h1>Collar NFC</h1>
       <p class="prod-estrellas">★★★★★ 5 - 1 opinion</p>
-      <p class="prod-precio-grande">$20.000</p>
-
+      <p class="prod-precio-grande" id="precio-final">$20.000</p>
       <p class="prod-stock">✔ Stock disponible</p>
 
-      <!-- --- BOTONES DE COMPRA --- -->
-      <!-- EDITA ACA: nombre y precio de ESTE producto -->
-      <button class="btn-carrito" onclick="agregarAlCarrito('Collar NFC Mascotas', 20000, 'prod-01')">Agregar al carrito</button>
-      <p class="prod-garantia">✔ Garantia si el chip no anda, te lo cambiamos</p>
-            <p class="prod-categoria">Incluye primera suscripcion mensual</p>
-    </div>
+      <!-- --- SELECTORES: se arman solos desde productos-config.js --- -->
+      <!-- --- No edites aca, edita el config --- -->
+      <div class="selector-grupo">
+        <label>1. Elegí el modelo</label>
+        <select id="sel-modelo" class="selector"></select>
+      </div>
+      <div class="selector-grupo">
+        <label>2. Elegí el talle</label>
+        <select id="sel-talle" class="selector"></select>
+      </div>
+      <div class="selector-grupo">
+        <label>3. Elegí el color</label>
+        <select id="sel-color" class="selector"></select>
+      </div>
 
+      <div class="extras-caja">
+        <p class="extras-titulo">Sumale extras</p>
+        <div id="lista-extras"></div>
+      </div>
+
+      <div class="resumen-compra" id="resumen-compra"></div>
+
+      <button class="btn-carrito" onclick="agregarCollar()">Agregar al carrito</button>
+      <p class="prod-garantia">✔ Garantia si el chip no anda, te lo cambiamos</p>
+      <p class="prod-categoria">Incluye primera suscripcion mensual</p>
+    </div>
   </section>
 
-  <!-- ================================================== -->
-  <!-- --- 3. DESCRIPCION --- -->
-  <!-- --- EDITA ACA: toda la descripcion del producto --- -->
-  <!-- ================================================== -->
   <section class="prod-desc">
     <h2>Descripcion</h2>
     <p>Collar con medalla NFC y QR para tu mascota. Si se pierde, la persona que la encuentra apoya el celu o escanea el QR y le aparece el perfil de tu mascota con tu contacto.</p>
-
     <h3>Que incluye?</h3>
     <ul>
       <li>1 collar con medalla NFC + QR</li>
@@ -74,7 +68,6 @@
       <li>1 mes de perfil activo incluido</li>
       <li>Garantía de 30 días</li>
     </ul>
-
     <h3>Como funciona?</h3>
     <ol>
       <li>Nos pasás foto, nombre y tu contacto por WhatsApp</li>
@@ -84,10 +77,138 @@
       <li>Pagás $5.000 por mes para que el perfil siga activo</li>
     </ol>
   </section>
-
 </main>
 
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
+<script src="/productos-config.js"></script>
+<script src="/carrito.js"></script>
+<script>
+// --- Arma los selectores desde el config ---
+const C = window.CONFIG_RIQSIN;
+const $ = id => document.getElementById(id);
+const plata = n => "$" + Number(n).toLocaleString("es-AR");
+
+function llenar(select, lista, textoSuma){
+  select.innerHTML = lista.map(x =>
+    `<option value="${x.id}">${x.nombre}` +
+    (textoSuma && x.suma ? ` (+${plata(x.suma)})` : "") +
+    `</option>`).join("");
+}
+function modeloActual(){
+  return C.modelosCollar.find(m => m.id === $("sel-modelo").value);
+}
+function talleActual(){
+  return modeloActual().talles.find(t => t.id === $("sel-talle").value);
+}
+function colorActual(){
+  return talleActual().colores.find(c => c.id === $("sel-color").value);
+}
+
+// --- Extras con tilde ---
+function armarExtras(){
+  $("lista-extras").innerHTML = C.extras.map(extra => `
+    <div class="extra-item">
+      <label class="extra-tilde">
+        <input type="checkbox" id="extra-${extra.id}"
+          onchange="actualizar()">
+        <span>${extra.nombre}</span>
+        <b>${extra.modelos.length ? "desde " + plata(Math.min(...extra.modelos.map(m => m.precio))) : plata(extra.precio)}</b>
+      </label>
+      ${extra.modelos.length ? `
+      <div id="extra-opciones-${extra.id}" class="extra-opciones oculto">
+        <select id="extra-modelo-${extra.id}" class="selector"
+          onchange="cambioExtraModelo('${extra.id}')"></select>
+        <select id="extra-talle-${extra.id}" class="selector"
+          onchange="cambioExtraTalle('${extra.id}')"></select>
+        <select id="extra-color-${extra.id}" class="selector"
+          onchange="actualizar()"></select>
+      </div>` : ""}
+    </div>`).join("");
+
+  C.extras.filter(e => e.modelos.length).forEach(extra => {
+    llenar($("extra-modelo-" + extra.id), extra.modelos, false);
+    cambioExtraModelo(extra.id);
+  });
+}
+function extraPorId(id){ return C.extras.find(e => e.id === id); }
+function extraModelo(id){
+  return extraPorId(id).modelos.find(
+    m => m.id === $("extra-modelo-" + id).value);
+}
+function extraTalle(id){
+  return extraModelo(id).talles.find(
+    t => t.id === $("extra-talle-" + id).value);
+}
+function cambioExtraModelo(id){
+  llenar($("extra-talle-" + id), extraModelo(id).talles, true);
+  cambioExtraTalle(id);
+}
+function cambioExtraTalle(id){
+  llenar($("extra-color-" + id), extraTalle(id).colores, true);
+  actualizar();
+}
+
+// --- Calcula precio y resumen ---
+function calcular(){
+  const modelo = modeloActual(), talle = talleActual(), color = colorActual();
+  let total = modelo.precio + talle.suma + color.suma;
+  let lineas = [`${modelo.nombre} - ${talle.nombre} - ${color.nombre}: ${plata(total)}`];
+  let extrasElegidos = [];
+
+  C.extras.forEach(extra => {
+    if(!$("extra-" + extra.id).checked) return;
+    if(extra.modelos.length){
+      const m = extraModelo(extra.id);
+      const t = extraTalle(extra.id);
+      const c = t.colores.find(x => x.id === $("extra-color-" + extra.id).value);
+      const precio = m.precio + t.suma + c.suma;
+      total += precio;
+      lineas.push(`+ ${m.nombre} - ${t.nombre} - ${c.nombre}: ${plata(precio)}`);
+      extrasElegidos.push({ id:extra.id, modelo:m.id, talle:t.id, color:c.id });
+    }else{
+      total += extra.precio;
+      lineas.push(`+ ${extra.nombre}: ${plata(extra.precio)}`);
+      extrasElegidos.push({ id:extra.id });
+    }
+  });
+  return { total, lineas, extrasElegidos, modelo, talle, color };
+}
+function actualizar(){
+  C.extras.filter(e => e.modelos.length).forEach(extra => {
+    $("extra-opciones-" + extra.id).classList.toggle(
+      "oculto", !$("extra-" + extra.id).checked);
+  });
+  const r = calcular();
+  $("precio-final").textContent = plata(r.total);
+  $("resumen-compra").innerHTML =
+    r.lineas.map(l => `<p>${l}</p>`).join("");
+}
+function cambioModelo(){
+  llenar($("sel-talle"), modeloActual().talles, true);
+  cambioTalle();
+}
+function cambioTalle(){
+  llenar($("sel-color"), talleActual().colores, true);
+  actualizar();
+}
+$("sel-modelo").innerHTML = C.modelosCollar.map(m =>
+  `<option value="${m.id}">${m.nombre} - ${plata(m.precio)}</option>`).join("");
+$("sel-modelo").onchange = cambioModelo;
+$("sel-talle").onchange = cambioTalle;
+$("sel-color").onchange = actualizar;
+armarExtras();
+cambioModelo();
+
+function agregarCollar(){
+  const r = calcular();
+  const detalle = r.lineas.join(" | ");
+  agregarAlCarrito("Collar NFC Mascotas", r.total, "collar", detalle, {
+    tipo:"collar",
+    modelo:r.modelo.id, talle:r.talle.id, color:r.color.id,
+    extras:r.extrasElegidos
+  });
+}
+</script>
 </body>
 </html>
