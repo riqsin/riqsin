@@ -4,7 +4,7 @@
 // --- Aca estan los modelos, talles, colores y extras ---
 // --- Cambias un precio aca y cambia en la pagina y en el cobro ---
 // --- Para agregar algo, copia un bloque entero { ... } ---
-// --- y pegalo abajo, con la coma al final ---
+// --- OJO: el ultimo bloque de cada lista NO lleva coma ---
 // ==================================================
 
 window.CONFIG_RIQSIN = /*CONFIG_START*/ {
@@ -62,7 +62,7 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
   "extras": [
     {
       "id": "correa",
-      "nombre": "correa",
+      "nombre": "Agregar correa",
       "precio": 0,
       "modelos": [
         {
@@ -87,7 +87,7 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
               ]
             }
           ]
-        },
+        }
       ]
     },
     {

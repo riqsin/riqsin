@@ -64,7 +64,7 @@ async function pagarConMP(){
     window.location.href = data.url;
   }catch(e){
     btn.disabled = false;
-    btn.textContent = "Pagar con 【entity-Mercado Pago¦canonical_name=Mercado Pago】";
+    btn.textContent = "Pagar con Mercado Pago";
     msg.textContent = e.message;
   }
 }
