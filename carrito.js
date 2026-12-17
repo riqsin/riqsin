@@ -1,6 +1,8 @@
 // --- CARRITO: el Worker crea el pago y pone el precio posta ---
-const WORKER_PAGO =
-  "https://riqsin-mp-webhook.metodoriqsin.workers.dev/crear-pago";
+const WORKER_BASE =
+  "https://riqsin-mp-webhook.metodoriqsin.workers.dev";
+const WORKER_PAGO = WORKER_BASE + "/crear-pago";
+const WORKER_CODIGO = WORKER_BASE + "/validar-codigo";
 const MI_WHATSAPP = "5491125310268";
 
 function traerCarrito(){
@@ -10,7 +12,6 @@ function guardarCarrito(carrito){
   localStorage.setItem("riqsin_carrito", JSON.stringify(carrito));
   actualizarNumerito();
 }
-// --- detalle y seleccion son para productos con variantes, como el collar ---
 function agregarAlCarrito(nombre, precio, id, detalle, seleccion){
   const carrito = traerCarrito();
   carrito.push({
@@ -35,6 +36,42 @@ function quitarDelCarrito(index){
   guardarCarrito(carrito);
   mostrarCarrito();
 }
+function subtotalCarrito(){
+  return traerCarrito().reduce((s,i) => s + Number(i.precio), 0);
+}
+const plata = n => "$" + Number(n).toLocaleString("es-AR");
+
+// --- Aplica el codigo y muestra el descuento en el carrito ---
+let codigoAplicado = "";
+async function aplicarCodigo(){
+  const input = document.getElementById("codigo-descuento");
+  const msg = document.getElementById("msg-codigo");
+  const btn = document.getElementById("btn-pagar-mp");
+  const codigo = input.value.trim().toUpperCase();
+  if(!codigo){ msg.textContent = "Escribí un código primero."; return; }
+  msg.textContent = "Revisando código...";
+  try{
+    const res = await fetch(WORKER_CODIGO, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({
+        codigo:codigo, subtotal:subtotalCarrito() })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || "Código inválido");
+    codigoAplicado = data.codigo;
+    document.getElementById("total-carrito").innerHTML =
+      "Subtotal: " + plata(subtotalCarrito()) + "<br>" +
+      "Descuento " + data.codigo + ": -" + plata(data.descuento) + "<br>" +
+      "<b>Total: " + plata(data.total) + "</b>";
+    btn.textContent = "Pagar " + plata(data.total) + " con 【entity-Mercado Pago¦canonical_name=Mercado Pago】";
+    msg.textContent = "✔ Código aplicado";
+  }catch(e){
+    codigoAplicado = "";
+    msg.textContent = "✕ " + e.message;
+  }
+}
+
 let usuarioActual = null;
 async function pagarConMP(){
   const btn = document.getElementById("btn-pagar-mp");
@@ -84,14 +121,14 @@ function mostrarCarrito(){
     <div class="item-carrito">
       <div>
         <b>${item.nombre}</b><br>
-        <span>$${Number(item.precio).toLocaleString("es-AR")}</span>
+        <span>${plata(item.precio)}</span>
         ${item.detalle ? `<p class="detalle-carrito">${item.detalle.split(" | ").join("<br>")}</p>` : ""}
         ${item.nombre.includes("Collar") ? "<br><small>+ $5.000/mes por perfil activo</small>" : ""}
       </div>
       <button onclick="quitarDelCarrito(${i})">✕</button>
     </div>`).join("");
-  const total = carrito.reduce((sum, item) => sum + Number(item.precio), 0);
-  if(totalEl) totalEl.innerHTML = "<b>Total: $" + total.toLocaleString("es-AR") + "</b>";
+  const total = subtotalCarrito();
+  if(totalEl) totalEl.innerHTML = "<b>Total: " + plata(total) + "</b>";
   if(!zonaPago) return;
   zonaPago.innerHTML = "<p class='chico-carrito'>Cargando...</p>";
   function esperarFirebase(){
@@ -110,15 +147,22 @@ function mostrarCarrito(){
         zonaPago.innerHTML = `
           <p class="chico-carrito">Comprando como: <strong>${user.email}</strong></p>
           <label>Código de descuento
-            <input id="codigo-descuento" type="text" placeholder="Ej: RIQSIN10"
-              style="width:100%;padding:10px;border-radius:8px;margin:4px 0 10px 0;text-transform:uppercase">
+            <span style="display:flex;gap:8px;margin:4px 0 6px 0">
+              <input id="codigo-descuento" type="text" placeholder="Ej: RIQSIN10"
+                style="flex:1;padding:10px;border-radius:8px;text-transform:uppercase">
+              <button type="button" onclick="aplicarCodigo()"
+                style="padding:10px 18px;border-radius:8px;border:none;background:#ff8c00;color:#000;font-weight:900;cursor:pointer">
+                Aplicar
+              </button>
+            </span>
           </label>
+          <p id="msg-codigo" class="chico-carrito"></p>
           <button id="btn-pagar-mp" class="btn-mp" onclick="pagarConMP()"
             style="width:100%;border:0;cursor:pointer">
-            Pagar $${total.toLocaleString("es-AR")} con Mercado Pago
+            Pagar ${plata(total)} con Mercado Pago
           </button>
           <p id="msg-pago" class="chico-carrito"></p>
-          <p class="chico-carrito">Si tenés código, el descuento se aplica antes de pagar. Usá el mismo email de tu cuenta.</p>
+          <p class="chico-carrito">Usá el mismo email de tu cuenta al pagar.</p>
           <a class="btn-wa" target="_blank"
             href="https://wa.me/${MI_WHATSAPP}?text=${encodeURIComponent(textoWA)}">Pedir por WhatsApp</a>`;
       });
