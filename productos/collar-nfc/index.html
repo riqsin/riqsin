@@ -12,16 +12,20 @@
 
   <section class="prod-detalle">
     <div class="prod-fotos">
-      <div class="prod-foto-principal">
-        <img src="" alt="Collar NFC">
-        <p>EDITA: Foto principal</p>
-      </div>
-      <div class="prod-fotos-chicas">
-        <div class="foto-chica">EDITA: Foto 2</div>
-        <div class="foto-chica">EDITA: Foto 3</div>
-        <div class="foto-chica">EDITA: Foto 4</div>
-      </div>
-    </div>
+  <div class="prod-foto-principal">
+    <img id="foto-grande" src="/imagenes/collar/foto-1.jpg" alt="Collar NFC">
+  </div>
+  <div class="prod-fotos-chicas">
+    <img class="foto-chica activa" src="/imagenes/collar/foto-1.jpg" alt="Foto 1"
+      onclick="cambiarFoto(this)">
+    <img class="foto-chica" src="/imagenes/collar/foto-2.jpg" alt="Foto 2"
+      onclick="cambiarFoto(this)" onerror="this.remove()">
+    <img class="foto-chica" src="/imagenes/collar/foto-3.jpg" alt="Foto 3"
+      onclick="cambiarFoto(this)" onerror="this.remove()">
+    <img class="foto-chica" src="/imagenes/collar/foto-4.jpg" alt="Foto 4"
+      onclick="cambiarFoto(this)" onerror="this.remove()">
+  </div>
+</div>
 
     <div class="prod-info">
       <p class="prod-categoria">MASCOTAS - Collar NFC</p>
