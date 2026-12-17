@@ -32,12 +32,11 @@ sidebar.innerHTML = `
     <a class="nav-link" href="/contacto/">📞 Contacto</a>
   </nav>
   <div class="sidebar-bottom">
-    <a class="link-simple" href="/cuenta/">👤 Mi Cuenta</a>
     <a class="link-simple" href="/perfil/">👤 Mi Perfil</a>
     <a class="link-simple" href="/terminos/">📄 Terminos</a>
     <a class="link-simple" href="/privacidad/">🔒 Privacidad</a>
     <a class="link-simple" href="/legal/">⚖ Legal</a>
-    <a class="link-simple" href="/admin/">🔧 Panel Admin</a>
+    <a class="link-simple" href="/admin/">🔧 Panel del Admin</a>
     <p>Riqsin - 2026</p>
   </div>
 `;
