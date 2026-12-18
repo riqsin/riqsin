@@ -84,3 +84,21 @@ function actualizarLogin(){
   }, 500);
 }
 actualizarLogin();
+
+// --- CARTEL PREVENTA: aparece en todas las paginas ---
+if(!sessionStorage.getItem("preventa-cerrada")){
+  const cartel = document.createElement("div");
+  cartel.id = "cartel-preventa";
+  cartel.innerHTML = `
+    <a href="/productos/collar-nfc/" style="color:#000; text-decoration:none; flex:1">
+      🔥 <b>PREVENTA primera tanda</b> - Comprás en enero, envíos desde el 15 de febrero
+    </a>
+    <button id="cerrar-preventa" style="background:none; border:none; font-size:18px; font-weight:bold; cursor:pointer; color:#000">✕</button>
+  `;
+  cartel.style.cssText = "position:fixed; bottom:0; left:0; right:0; z-index:9998; background:#ff6a00; color:#000; padding:12px 16px; display:flex; align-items:center; gap:10px; font-size:15px; box-shadow:0 -4px 12px rgba(0,0,0,0.3)";
+  document.body.appendChild(cartel);
+  document.getElementById("cerrar-preventa").onclick = () => {
+    cartel.remove();
+    sessionStorage.setItem("preventa-cerrada", "1");
+  };
+}
