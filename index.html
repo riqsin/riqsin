@@ -12,18 +12,18 @@
 <link rel="icon" href="/logo-blanco.png">
 <link rel="stylesheet" href="/style.css">
 <style>
-  /* --- PORTADA DOBLE --- */
-  .portada-doble{display:flex;gap:20px;max-width:1100px;margin:0 auto;padding:40px 20px}
-  .mitad{flex:1;border-radius:24px;overflow:hidden;position:relative;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end}
-  .mitad img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
-  .mitad-contenido{position:relative;z-index:2;padding:30px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
-  .mitad-contenido h1{font-size:52px;line-height:.9;margin:0}
-  .mitad-contenido h1 span{color:#ff8a00}
-  .mitad-contenido p{margin:10px 0}
-  .btn-naranja{display:inline-block;background:#ff8a00;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none;margin-top:10px;margin-right:8px}
-  .btn-blanco{display:inline-block;background:#fff;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none;margin-top:10px}
-  .anim-celu{animation:flotar 3s ease-in-out infinite}
-  @keyframes flotar{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.02)}}
+  /* --- PORTADA UNICA --- */
+  .portada{max-width:1100px;margin:0 auto;padding:40px 20px}
+  .portada-caja{position:relative;border-radius:24px;overflow:hidden;min-height:560px;display:flex;align-items:center}
+  .portada-caja img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  .portada-sombra{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.05) 100%)}
+  .portada-contenido{position:relative;z-index:2;padding:40px;max-width:600px;color:#fff}
+  .portada-contenido h1{font-size:72px;line-height:.9;margin:6px 0}
+  .portada-contenido h1 span{color:#ff8a00}
+  .portada-contenido p{margin:10px 0}
+  .portada-botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .btn-naranja{display:inline-block;background:#ff8a00;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none}
+  .btn-blanco{display:inline-block;background:#fff;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none}
 
   /* --- HISTORIA --- */
   .historia{max-width:820px;margin:0 auto}
@@ -41,7 +41,6 @@
     border-radius:24px;padding:28px;
     max-width:820px;margin:0 auto;
   }
-  /* --- Foto redonda, sin relleno y sin la parte negra --- */
   .creador-foto{
     width:180px;aspect-ratio:1/1;flex-shrink:0;
     border-radius:50%;overflow:hidden;
@@ -62,8 +61,11 @@
   .creador-rol{color:#ff8c00;font-weight:900;font-size:13px;letter-spacing:1px}
 
   @media(max-width:750px){
-    .portada-doble{flex-direction:column}
-    .mitad{min-height:460px}
+    .portada{padding:20px 14px}
+    .portada-caja{min-height:540px;align-items:flex-end}
+    .portada-sombra{background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
+    .portada-contenido{padding:26px}
+    .portada-contenido h1{font-size:52px}
     .creador{flex-direction:column;text-align:center}
     .historia p{font-size:16px}
     .historia .frase{font-size:21px}
@@ -81,62 +83,28 @@
 
 <main class="inicio">
 
-  <!-- PORTADA DOBLE -->
-  <section class="portada-doble">
-
-    <!-- IZQUIERDA: NFC RIQSIN -->
-    <div class="mitad anim-celu">
-      <img src="celu.jpg" alt="Celular RIQSIN NFC">
-      <div class="mitad-contenido">
+  <!-- PORTADA UNICA: todos los botones juntos -->
+  <section class="portada">
+    <div class="portada-caja">
+      <img src="mascotas.jpg" alt="Perro y gato">
+      <div class="portada-sombra"></div>
+      <div class="portada-contenido">
         <p class="chiquito">Una idea de Kevin Arozamena</p>
         <h1>NFC<br><span>RIQSIN</span></h1>
         <p><b>Tecnologia para conectar.</b></p>
-        <p>Collar NFC para tu mascota y tarjeta NFC para vos.</p>
-        <a class="btn-naranja" href="/productos/">Ver Productos</a>
-        <a class="btn-blanco" href="/contacto/">Contacto</a>
-      </div>
-    </div>
-
-    <!-- DERECHA: MASCOTAS -->
-    <div class="mitad">
-      <img src="mascotas.jpg" alt="Perros y gatos">
-      <div class="mitad-contenido">
-        <h1>Mascotas</h1>
-        <p><b>Collar NFC + QR para tu mascota.</b></p>
-        <p>Si se pierde, la encuentran y te llaman al toque.</p>
-        <a class="btn-naranja" href="/mascotas/">Mascotas</a>
-        <a class="btn-blanco" href="/productos/collar-nfc/">Ver Collar</a>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- TRES BLOQUES -->
-  <section class="seccion">
-    <div class="seccion-in">
-      <h2>¿Qué es el NFC?</h2>
-      <p class="sub2">La tecnología que hace magia con solo acercar el celu.</p>
-      <div class="tres">
-        <div class="tres-card">
-          <p class="tres-emoji">📱</p>
-          <h3>¿Qué es?</h3>
-          <p>El NFC es una tecnología que pasa datos entre dos dispositivos cuando están cerca. Es la misma que usás para pagar con el celu. El collar y la tarjeta la tienen adentro, invisible y sin batería.</p>
-        </div>
-        <div class="tres-card">
-          <p class="tres-emoji">🕒</p>
-          <h3>¿Cómo funciona?</h3>
-          <p>Acercás el teléfono al collar o a la tarjeta, sin apps ni códigos raros. Al instante se abre el perfil con el contacto.</p>
-        </div>
-        <div class="tres-card">
-          <p class="tres-emoji">🔒</p>
-          <h3>¿Es seguro?</h3>
-          <p>Solo se ve lo que vos elegís mostrar: tu WhatsApp, tu dirección, las vacunas de tu mascota. Nada más.</p>
+        <p>Collar NFC + QR para tu mascota: si se pierde, la encuentran y te llaman al toque. Y tarjeta NFC para vos.</p>
+        <div class="portada-botones">
+          <a class="btn-naranja" href="/productos/collar-nfc/">🔥 Collar en preventa</a>
+          <a class="btn-blanco" href="/productos/">Ver productos</a>
+          <a class="btn-blanco" href="/mascotas/">Mascotas</a>
+          <a class="btn-blanco" href="/club/">⭐ Riqsin Club</a>
         </div>
       </div>
     </div>
   </section>
 
-    <section class="prod-desc">
+  <!-- PREVENTA -->
+  <section class="prod-desc">
     <h2>🔥 Preventa primera tanda: ¿cómo es el proceso?</h2>
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin:14px 0">
       <div style="flex:1; min-width:130px; background:#000; border:1px solid #ff6a00; border-radius:12px; padding:12px; text-align:center">
@@ -164,9 +132,32 @@
     <a class="btn1" href="/productos/collar-nfc/">Quiero mi collar en preventa</a>
   </section>
 
-  <!-- ================================================== -->
-  <!-- --- HISTORIA --- -->
-  <!-- ================================================== -->
+  <!-- TRES BLOQUES -->
+  <section class="seccion">
+    <div class="seccion-in">
+      <h2>¿Qué es el NFC?</h2>
+      <p class="sub2">La tecnología que hace magia con solo acercar el celu.</p>
+      <div class="tres">
+        <div class="tres-card">
+          <p class="tres-emoji">📱</p>
+          <h3>¿Qué es?</h3>
+          <p>El NFC es una tecnología que pasa datos entre dos dispositivos cuando están cerca. Es la misma que usás para pagar con el celu. El collar y la tarjeta la tienen adentro, invisible y sin batería.</p>
+        </div>
+        <div class="tres-card">
+          <p class="tres-emoji">🕒</p>
+          <h3>¿Cómo funciona?</h3>
+          <p>Acercás el teléfono al collar o a la tarjeta, sin apps ni códigos raros. Al instante se abre el perfil con el contacto.</p>
+        </div>
+        <div class="tres-card">
+          <p class="tres-emoji">🔒</p>
+          <h3>¿Es seguro?</h3>
+          <p>Solo se ve lo que vos elegís mostrar: tu WhatsApp, tu dirección, las vacunas de tu mascota. Nada más.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIA -->
   <section class="seccion gris">
     <div class="seccion-in">
       <div class="historia">
@@ -186,10 +177,7 @@
     </div>
   </section>
 
-  <!-- ================================================== -->
-  <!-- --- CREADOR --- -->
-  <!-- --- Tu foto va en imagenes/creador.png --- -->
-  <!-- ================================================== -->
+  <!-- CREADOR -->
   <section class="seccion">
     <div class="seccion-in">
       <h2 style="text-align:center">Quién está detrás</h2>
