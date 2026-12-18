@@ -19,9 +19,6 @@
   .club-card p{ opacity:0.8; margin:0 0 12px 0; }
   .club-card b{ color:#ff9a3d; font-size:18px; }
   #mapa-club{ width:100%; height:480px; border-radius:20px; margin:16px 0; }
-  .socio-fila{ display:flex; gap:20px; align-items:center; background:#1a1a1a; border-radius:20px; padding:20px; margin-bottom:14px; flex-wrap:wrap; }
-  .socio-fila h3{ margin:0 0 4px 0; }
-  .socio-fila p{ margin:0; opacity:0.8; }
   .btn-club{ display:inline-block; background:#ff6a00; color:#fff; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; border:none; cursor:pointer; }
   .btn-club-negro{ display:inline-block; background:#fff; color:#000; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:10px; margin-left:10px; }
   @media(max-width:600px){ .club-hero h1{ font-size:34px; } }
@@ -56,9 +53,9 @@
 
   <div class="club-seccion" style="padding-top:0">
     <h2>Locales cerca tuyo</h2>
-    <p style="opacity:0.8">Tocá un punto en el mapa para ver qué te da cada local. Los beneficios de locales se canjean en el local, mostrando tu perfil.</p>
+    <p style="opacity:0.8">Tocá un punto en el mapa para ver la dirección y la promo de cada local. Los beneficios de locales se canjean en el local, mostrando tu perfil.</p>
     <div id="mapa-club"></div>
-    <div id="lista-socios">Cargando locales...</div>
+    <p id="sin-socios" style="opacity:0.8; display:none">📍 Estamos sumando veterinarias y pet shops de la zona. Muy pronto vas a verlos acá en el mapa.</p>
     <p style="opacity:0.8; margin-top:20px">¿Tenés un local y querés ser socio del Club?</p>
     <a class="btn-club" href="https://wa.me/5491125310268?text=Hola Riqsin! Quiero ser socio del Club" target="_blank">Quiero ser socio</a>
     <a class="btn2" href="/socios/">🤝 Soy socio</a>
@@ -82,27 +79,26 @@ let miUid = "";
 let misPuntos = 0;
 let miMail = "";
 
+// --- SOCIOS REALES: agregá una línea por local que te acepte ---
+// Ejemplo:
+// { nombre: "Veterinaria X", direccion: "Calle 123, Burzaco", lat: -34.8200, lng: -58.3900, beneficio: "10% OFF en consulta", puntos: 300 },
 const SOCIOS = [
-  { nombre: "Veterinaria Ejemplo Burzaco - PRUEBA", direccion: "Av. Espora 123, Burzaco", lat: -34.8180, lng: -58.3700, beneficio: "10% OFF en consulta", puntos: 300 },
-  { nombre: "Pet Shop Ejemplo Calzada - PRUEBA", direccion: "Av. San Martín 456, Rafael Calzada", lat: -34.7800, lng: -58.3600, beneficio: "15% OFF en alimento", puntos: 500 },
-  { nombre: "Pet Shop Ejemplo Adrogué - PRUEBA", direccion: "Av. Hipólito Yrigoyen 789, Adrogué", lat: -34.8000, lng: -58.3900, beneficio: "20% OFF en baño y corte", puntos: 800 }
 ];
 
 const mapa = L.map("mapa-club").setView([-34.80, -58.37], 12);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(mapa);
 SOCIOS.forEach(s => {
-  L.marker([s.lat, s.lng]).addTo(mapa).bindPopup("<b>" + s.nombre + "</b><br>" + s.direccion + "<br>" + s.beneficio + "<br>" + s.puntos + " puntos");
+  L.marker([s.lat, s.lng]).addTo(mapa).bindPopup(
+    "<b>" + s.nombre + "</b><br>" +
+    "📍 " + s.direccion + "<br>" +
+    "🎁 " + s.beneficio + "<br>" +
+    "<b>" + s.puntos + " puntos</b><br>" +
+    "<a href='https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng + "' target='_blank'>Cómo llegar →</a>"
+  );
 });
-document.getElementById("lista-socios").innerHTML = SOCIOS.map(s => `
-  <div class="socio-fila">
-    <div style="flex:1; min-width:240px">
-      <h3>${s.nombre}</h3>
-      <p>${s.direccion}</p>
-      <p>${s.beneficio} - <b>${s.puntos} puntos</b></p>
-    </div>
-    <a class="btn-club" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank">Cómo llegar →</a>
-  </div>
-`).join("");
+if(!SOCIOS.length){
+  document.getElementById("sin-socios").style.display = "block";
+}
 
 onAuthStateChanged(auth, async (user) => {
   if(!user){
