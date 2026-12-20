@@ -98,7 +98,7 @@
 
     <!-- --- TARJETA DE NUMEROS --- -->
     <div class="stats-riqsin">
-      <h3>La comunidad RIQSIN</h3>
+      <h3>La comunidad RIQSIN:</h3>
       <div class="stat">
         <span class="stat-numero" id="statUsuarios">0</span>
         <span class="stat-texto">usuarios registrados</span>
@@ -113,7 +113,8 @@
         <span class="stat-numero" id="statClub">0</span>
         <span class="stat-texto">mascotas en el Riqsin Club</span>
       </div>
-      <p class="stat-pie" id="statPie">Sumate a la primera tanda de preventa</p>
+      <p class="stat-pie">(ultimo reload: 23:00hs - 19/12/26)</p>
+      <p class="stat-pie">Sumate a la primera tanda de la preventa. No te lo pierdas</p>
     </div>
   </section>
 
@@ -165,7 +166,7 @@
         <div class="tres-card">
           <p class="tres-emoji">🔒</p>
           <h3>¿Es seguro?</h3>
-          <p>Solo se ve lo que vos elegís mostrar: tu 【entity-WhatsApp¦canonical_name=WhatsApp】, tu dirección, las vacunas de tu mascota. Nada más.</p>
+          <p>Solo se ve lo que vos elegís mostrar: tu WhatsApp, tu dirección, las vacunas de tu mascota. Nada más.</p>
         </div>
       </div>
     </div>
@@ -218,27 +219,11 @@
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
 <script src="/aviso.js"></script>
-<script src="/firebase.js"></script>
 <script>
-// --- LEE LOS NUMEROS PUBLICOS ---
-async function cargarStats(){
-  try{
-    const doc = await db.collection("stats").doc("publico").get();
-    if(!doc.exists) return;
-
-    const d = doc.data();
-    animarNumero("statUsuarios", d.usuarios || 0);
-    animarNumero("statMascotas", d.mascotas || 0);
-    animarNumero("statClub", d.club || 0);
-
-    if((d.usuarios || 0) >= 20){
-      document.getElementById("statPie").textContent =
-        "Y sigue creciendo todos los dias";
-    }
-  }catch(e){
-    console.log("No se pudieron cargar los numeros", e);
-  }
-}
+// --- EDITAR NUMEROS ACA ---
+const NUM_USUARIOS = 12;
+const NUM_MASCOTAS = 8;
+const NUM_CLUB = 5;
 
 // --- ANIMACION DE CONTEO ---
 function animarNumero(id, destino){
@@ -255,7 +240,9 @@ function animarNumero(id, destino){
   }, 30);
 }
 
-cargarStats();
+animarNumero("statUsuarios", NUM_USUARIOS);
+animarNumero("statMascotas", NUM_MASCOTAS);
+animarNumero("statClub", NUM_CLUB);
 </script>
 </body>
 </html>

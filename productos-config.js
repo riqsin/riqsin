@@ -15,30 +15,26 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
       "talles": [
         {
           "id": "s",
-          "nombre": "S - Chico",
+          "nombre": "S - 1,5 cm x 30 cm",
           "suma": 0,
           "colores": [
-            { "id": "negro", "nombre": "Negro", "suma": 0 },
-            { "id": "rojo", "nombre": "Rojo", "suma": 0 }
+            { "id": "negro", "nombre": "Negro", "suma": 0 }
           ]
         },
         {
           "id": "m",
-          "nombre": "M - Mediano",
-          "suma": 2000,
+          "nombre": "M - 2 cm x 40 cm",
+          "suma": 1000,
           "colores": [
-            { "id": "negro", "nombre": "Negro", "suma": 0 },
-            { "id": "rojo", "nombre": "Rojo", "suma": 0 },
-            { "id": "azul", "nombre": "Azul", "suma": 0 }
+            { "id": "negro", "nombre": "Negro", "suma": 0 }
           ]
         },
         {
           "id": "l",
-          "nombre": "L - Grande",
-          "suma": 4000,
+          "nombre": "L - 3 cm x 60 cm",
+          "suma": 2000,
           "colores": [
-            { "id": "negro", "nombre": "Negro", "suma": 0 },
-            { "id": "azul", "nombre": "Azul", "suma": 1000 }
+            { "id": "negro", "nombre": "Negro", "suma": 0 }
           ]
         }
       ]
@@ -50,17 +46,16 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
       "talles": [
         {
           "id": "m",
-          "nombre": "M - Mediano",
+          "nombre": "M - 2,5 cm x 60 cm",
           "suma": 0,
           "colores": [
-            { "id": "negro", "nombre": "Negro", "suma": 0 },
-            { "id": "camuflado", "nombre": "Camuflado", "suma": 1500 }
+            { "id": "negro", "nombre": "Negro", "suma": 0 }
           ]
         },
         {
           "id": "l",
-          "nombre": "L - Grande",
-          "suma": 3000,
+          "nombre": "L - 3 cm x 70 cm",
+          "suma": 1000,
           "colores": [
             { "id": "negro", "nombre": "Negro", "suma": 0 }
           ]
@@ -81,39 +76,23 @@ window.CONFIG_RIQSIN = /*CONFIG_START*/ {
           "talles": [
             {
               "id": "corta",
-              "nombre": "2cm x 1,2 m",
+              "nombre": "2cm x 1,20 m",
               "suma": 0,
               "colores": [
-                { "id": "rojo", "nombre": "Rojo", "suma": 1000 },
-                { "id": "negro", "nombre": "Negro", "suma": 0 },
-                { "id": "azul", "nombre": "Azul", "suma": 1000 }
+                { "id": "rojo", "nombre": "Rojo", "suma": 0 }
               ]
             },
             {
               "id": "larga",
               "nombre": "3cm x 1,20 m",
-              "suma": 2000,
+              "suma": 1000,
               "colores": [
-                { "id": "rojo", "nombre": "Rojo", "suma": 1000 },
-                { "id": "negro", "nombre": "Negro", "suma": 0 },
-                { "id": "azul", "nombre": "Azul", "suma": 1000 }
+                { "id": "rojo", "nombre": "Rojo", "suma": 0 }
               ]
             }
           ]
         }
       ]
-    },
-    {
-      "id": "chapita",
-      "nombre": "Chapita personalizado de animal",
-      "precio": 12000,
-      "modelos": []
-    },
-    {
-      "id": "llavero-extra",
-      "nombre": "Llavero NFC para vos",
-      "precio": 12000,
-      "modelos": []
     },
     {
       "id": "tarjeta-nfc",
