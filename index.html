@@ -220,24 +220,18 @@
 <script src="/aviso.js"></script>
 <script src="/firebase.js"></script>
 <script>
-// --- CUENTA USUARIOS Y MASCOTAS DE FIRESTORE ---
+// --- LEE LOS NUMEROS PUBLICOS ---
 async function cargarStats(){
   try{
-    const usuarios = await db.collection("usuarios").get();
-    const mascotas = await db.collection("mascotas").get();
+    const doc = await db.collection("stats").doc("publico").get();
+    if(!doc.exists) return;
 
-    // --- SOLO MASCOTAS ACTIVAS = CLUB ---
-    let club = 0;
-    mascotas.forEach(function(doc){
-      if(doc.data().activa) club++;
-    });
+    const d = doc.data();
+    animarNumero("statUsuarios", d.usuarios || 0);
+    animarNumero("statMascotas", d.mascotas || 0);
+    animarNumero("statClub", d.club || 0);
 
-    animarNumero("statUsuarios", usuarios.size);
-    animarNumero("statMascotas", mascotas.size);
-    animarNumero("statClub", club);
-
-    // --- TEXTO DE ABAJO SEGUN CANTIDAD ---
-    if(usuarios.size >= 20){
+    if((d.usuarios || 0) >= 20){
       document.getElementById("statPie").textContent =
         "Y sigue creciendo todos los dias";
     }
