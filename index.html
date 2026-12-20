@@ -12,9 +12,9 @@
 <link rel="icon" href="/logo-blanco.png">
 <link rel="stylesheet" href="/style.css">
 <style>
-  /* --- PORTADA UNICA --- */
-  .portada{max-width:1100px;margin:0 auto;padding:40px 20px}
-  .portada-caja{position:relative;border-radius:24px;overflow:hidden;min-height:560px;display:flex;align-items:center}
+  /* --- PORTADA + NUMEROS --- */
+  .portada{max-width:1200px;margin:0 auto;padding:40px 20px;display:flex;gap:20px;align-items:stretch}
+  .portada-caja{position:relative;border-radius:24px;overflow:hidden;min-height:560px;display:flex;align-items:center;flex:1}
   .portada-caja img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
   .portada-sombra{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.05) 100%)}
   .portada-contenido{position:relative;z-index:2;padding:40px;max-width:600px;color:#fff}
@@ -25,47 +25,41 @@
   .btn-naranja{display:inline-block;background:#ff8a00;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none}
   .btn-blanco{display:inline-block;background:#fff;color:#000;font-weight:bold;padding:12px 22px;border-radius:30px;text-decoration:none}
 
+  /* --- TARJETA DE NUMEROS --- */
+  .stats-riqsin{background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:24px;padding:28px 24px;width:260px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+  .stats-riqsin h3{margin:0;font-size:20px}
+  .stat{display:flex;flex-direction:column}
+  .stat-numero{font-size:44px;font-weight:900;color:#ff8a00;line-height:1}
+  .stat-texto{opacity:.85;font-size:14px;margin-top:5px}
+  .stat-pie{margin:0;font-size:13px;opacity:.7;line-height:1.5}
+  .stat-linea{height:1px;background:rgba(255,255,255,.15)}
+
   /* --- HISTORIA --- */
   .historia{max-width:820px;margin:0 auto}
   .historia p{color:#ffe8cc;font-size:18px;line-height:1.8;margin:16px 0}
-  .historia .frase{
-    font-size:26px;font-weight:900;color:#fff;line-height:1.35;
-    border-left:5px solid #ff8c00;padding-left:18px;margin:28px 0;
-  }
+  .historia .frase{font-size:26px;font-weight:900;color:#fff;line-height:1.35;border-left:5px solid #ff8c00;padding-left:18px;margin:28px 0}
 
   /* --- CREADOR --- */
-  .creador{
-    display:flex;gap:26px;align-items:center;
-    background:rgba(0,0,0,.75);
-    border:1px solid rgba(255,255,255,.2);
-    border-radius:24px;padding:28px;
-    max-width:820px;margin:0 auto;
-  }
-  .creador-foto{
-    width:180px;aspect-ratio:1/1;flex-shrink:0;
-    border-radius:50%;overflow:hidden;
-    background:#fff;color:#888;
-    display:flex;align-items:center;justify-content:center;
-    text-align:center;font-size:14px;padding:0;
-    border:3px solid #ff8c00;
-  }
-  .creador-foto img{
-    width:100%;height:100%;
-    object-fit:cover;
-    object-position:65% center;
-    transform:scale(1.25);
-    display:block;
-  }
+  .creador{display:flex;gap:26px;align-items:center;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:28px;max-width:820px;margin:0 auto}
+  .creador-foto{width:180px;aspect-ratio:1/1;flex-shrink:0;border-radius:50%;overflow:hidden;background:#fff;color:#888;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:0;border:3px solid #ff8c00}
+  .creador-foto img{width:100%;height:100%;object-fit:cover;object-position:65% center;transform:scale(1.25);display:block}
   .creador-texto h3{font-size:30px;margin:4px 0 10px}
   .creador-texto p{color:#ddd;line-height:1.7;margin:8px 0}
   .creador-rol{color:#ff8c00;font-weight:900;font-size:13px;letter-spacing:1px}
 
-  @media(max-width:750px){
-    .portada{padding:20px 14px}
+  @media(max-width:900px){
+    .portada{flex-direction:column;padding:20px 14px}
     .portada-caja{min-height:540px;align-items:flex-end}
     .portada-sombra{background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
     .portada-contenido{padding:26px}
     .portada-contenido h1{font-size:52px}
+    /* --- NUMEROS EN FILA EN EL CELU --- */
+    .stats-riqsin{width:auto;flex-direction:row;flex-wrap:wrap;gap:14px;text-align:center;padding:20px}
+    .stats-riqsin h3{width:100%}
+    .stat{flex:1;min-width:90px}
+    .stat-numero{font-size:32px}
+    .stat-linea{display:none}
+    .stat-pie{width:100%}
     .creador{flex-direction:column;text-align:center}
     .historia p{font-size:16px}
     .historia .frase{font-size:21px}
@@ -83,7 +77,7 @@
 
 <main class="inicio">
 
-  <!-- PORTADA UNICA: todos los botones juntos -->
+  <!-- PORTADA + NUMEROS -->
   <section class="portada">
     <div class="portada-caja">
       <img src="mascotas.jpg" alt="Perro y gato">
@@ -100,6 +94,26 @@
           <a class="btn-blanco" href="/club/">⭐ Riqsin Club</a>
         </div>
       </div>
+    </div>
+
+    <!-- --- TARJETA DE NUMEROS --- -->
+    <div class="stats-riqsin">
+      <h3>La comunidad RIQSIN</h3>
+      <div class="stat">
+        <span class="stat-numero" id="statUsuarios">0</span>
+        <span class="stat-texto">usuarios registrados</span>
+      </div>
+      <div class="stat-linea"></div>
+      <div class="stat">
+        <span class="stat-numero" id="statMascotas">0</span>
+        <span class="stat-texto">mascotas protegidas</span>
+      </div>
+      <div class="stat-linea"></div>
+      <div class="stat">
+        <span class="stat-numero" id="statClub">0</span>
+        <span class="stat-texto">mascotas en el Riqsin Club</span>
+      </div>
+      <p class="stat-pie" id="statPie">Sumate a la primera tanda de preventa</p>
     </div>
   </section>
 
@@ -118,7 +132,7 @@
         <p style="margin:0" class="chico">Pedimos las partes: collar, medalla y chip NFC</p>
       </div>
       <div style="flex:1; min-width:130px; background:#000; border:1px solid #ff6a00; border-radius:12px; padding:12px; text-align:center">
-        <p style="font-size:26px; margin:0">🛠️</p>
+        <p style="font-size:26px; margin:0">🛠</p>
         <p style="margin:6px 0 2px 0"><b>Días 6 a 8</b></p>
         <p style="margin:0" class="chico">Fabricamos tu collar y lo vinculamos a tu mascota</p>
       </div>
@@ -151,7 +165,7 @@
         <div class="tres-card">
           <p class="tres-emoji">🔒</p>
           <h3>¿Es seguro?</h3>
-          <p>Solo se ve lo que vos elegís mostrar: tu WhatsApp, tu dirección, las vacunas de tu mascota. Nada más.</p>
+          <p>Solo se ve lo que vos elegís mostrar: tu 【entity-WhatsApp¦canonical_name=WhatsApp】, tu dirección, las vacunas de tu mascota. Nada más.</p>
         </div>
       </div>
     </div>
@@ -163,15 +177,10 @@
       <div class="historia">
         <h2>Cómo surgió RIQSIN</h2>
         <p class="sub2">No empezó en una oficina. Empezó después de varios intentos que no salieron.</p>
-
         <p>Antes de RIQSIN probé un montón de cosas. Ideas que arrancaban con toda la energía y se caían a la mitad, proyectos que quedaban a medias, intentos que no funcionaban. Cada vez que uno fallaba, pensaba que el problema era yo.</p>
-
         <p class="frase">Hasta que entendí que no era que no servía para esto. Era que todavía no había encontrado la idea correcta.</p>
-
         <p>El problema estaba ahí, a la vista: un perro se escapa, alguien lo encuentra, y no tiene forma de saber de quién es. Una chapita con un número grabado se borra, se pierde, queda vieja. Y del otro lado, uno anda con el celu en la mano todo el día. La tecnología para resolverlo ya existía, solo faltaba juntarla.</p>
-
         <p>Así que me tiré por esto. Sin saber programar una tienda, sin socios, sin plata de sobra. Fui aprendiendo sobre la marcha: la página, los perfiles de las mascotas, los pagos, todo. Voy armando RIQSIN de a poco. A veces sale, a veces se rompe todo y hay que empezar de nuevo. Pero esta vez no lo solté.</p>
-
         <p>Hoy RIQSIN es esto: un collar para que tu mascota vuelva a casa, y una tarjeta para que te encuentren a vos. De a un producto por vez, hecho en serio.</p>
       </div>
     </div>
@@ -182,11 +191,9 @@
     <div class="seccion-in">
       <h2 style="text-align:center">Quién está detrás</h2>
       <p class="sub2" style="text-align:center">Acá no hay una empresa gigante. Hay una persona.</p>
-
       <div class="creador">
         <div class="creador-foto">
-          <img src="/imagenes/creador.png" alt="Kevin Arozamena"
-            onerror="this.parentElement.textContent='EDITA: tu foto'">
+          <img src="/imagenes/creador.png" alt="Kevin Arozamena" onerror="this.parentElement.textContent='EDITA: tu foto'">
         </div>
         <div class="creador-texto">
           <p class="creador-rol">CREADOR DE RIQSIN</p>
@@ -211,5 +218,50 @@
 <script src="/sidebar.js"></script>
 <script src="/footer.js"></script>
 <script src="/aviso.js"></script>
+<script src="/firebase.js"></script>
+<script>
+// --- CUENTA USUARIOS Y MASCOTAS DE FIRESTORE ---
+async function cargarStats(){
+  try{
+    const usuarios = await db.collection("usuarios").get();
+    const mascotas = await db.collection("mascotas").get();
+
+    // --- SOLO MASCOTAS ACTIVAS = CLUB ---
+    let club = 0;
+    mascotas.forEach(function(doc){
+      if(doc.data().activa) club++;
+    });
+
+    animarNumero("statUsuarios", usuarios.size);
+    animarNumero("statMascotas", mascotas.size);
+    animarNumero("statClub", club);
+
+    // --- TEXTO DE ABAJO SEGUN CANTIDAD ---
+    if(usuarios.size >= 20){
+      document.getElementById("statPie").textContent =
+        "Y sigue creciendo todos los dias";
+    }
+  }catch(e){
+    console.log("No se pudieron cargar los numeros", e);
+  }
+}
+
+// --- ANIMACION DE CONTEO ---
+function animarNumero(id, destino){
+  const el = document.getElementById(id);
+  let actual = 0;
+  const paso = Math.max(1, Math.ceil(destino / 40));
+  const intervalo = setInterval(function(){
+    actual += paso;
+    if(actual >= destino){
+      actual = destino;
+      clearInterval(intervalo);
+    }
+    el.textContent = actual;
+  }, 30);
+}
+
+cargarStats();
+</script>
 </body>
 </html>
