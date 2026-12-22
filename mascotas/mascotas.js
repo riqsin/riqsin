@@ -37,7 +37,7 @@ async function cargarMisMascotas(uid){
       let sus = "Pendiente";
       if(m.suscripcion === "al dia") sus = "Al dia";
       if(m.suscripcion === "vencida") sus = "Vencida";
-      listaMis.innerHTML += '<div class="item-carrito"><div><strong>' + m.nombre + '</strong> - ' + (m.estado === "activa" ? "Activa" : "En revision") + '<br><span>' + (m.raza || "") + '</span><br><span class="chico">Suscripcion: ' + sus + '</span></div><a class="btn-login" href="/mascotas/pets/?id=' + doc.id + '">Ver / Editar</a></div>';
+      listaMis.innerHTML += '<div class="item-carrito"><div><strong>' + m.nombre + '</strong> - ' + (m.estado === "activa" ? "Activa" : "En revision") + '<br><span>' + (m.raza || "") + '</span><br><span class="chico">Suscripcion: ' + sus + (m.proximoPago ? ' - Proximo pago: ' + m.proximoPago : '') + '</span></div><a class="btn-login" href="/mascotas/pets/?id=' + doc.id + '">Ver / Editar</a></div>';
     });
   } catch(err){
     console.log("Error cargando mascotas:", err);
@@ -67,45 +67,55 @@ async function generarIdMascota(){
   return String(siguiente).padStart(8, "0");
 }
 
+// --- Lee un campo sin explotar si no existe ---
+function valor(id){
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if(!usuarioActual){ alert("Tenes que iniciar sesion primero"); return; }
-  if(!window.firebaseDB){ alert("Falta firebase.js"); return; }
-  const { doc, setDoc, collection, query, where, getDocs } = window.firebaseDB;
-  const emailPagoLimpio = document.getElementById("m-email-pago").value.trim().toLowerCase();
-  const operacionLimpia = document.getElementById("m-operacion").value.trim();
-  const datos = {
-    nombre: document.getElementById("m-nombre").value,
-    raza: document.getElementById("m-raza").value,
-    edad: document.getElementById("m-edad").value,
-    color: document.getElementById("m-color").value,
-    sexo: document.getElementById("m-sexo").value,
-    tamano: document.getElementById("m-tamano").value,
-    vacunas: document.getElementById("m-vacunas").value,
-    castrado: document.getElementById("m-castrado").value,
-    ig: document.getElementById("m-ig").value,
-    telefono: document.getElementById("m-telefono").value,
-    direccion: document.getElementById("m-direccion").value,
-    foto: document.getElementById("m-foto").value,
-    nota: document.getElementById("m-nota").value,
-    emailPago: emailPagoLimpio,
-    operacion: operacionLimpia,
-    comprobante: document.getElementById("m-comprobante").value,
-    duenoUid: usuarioActual.uid,
-    duenoEmail: usuarioActual.email,
-    estado: "pendiente",
-    suscripcion: "pendiente",
-    ultimoPago: "",
-    proximoPago: "",
-    creado: new Date().toISOString()
-  };
+  const boton = form.querySelector('button[type="submit"]');
   try{
+    if(!usuarioActual){ alert("Tenes que iniciar sesion primero"); return; }
+    if(!window.firebaseDB){ alert("Falta firebase.js"); return; }
+    boton.disabled = true;
+    boton.textContent = "Creando...";
+
+    const { doc, setDoc, collection, query, where, getDocs } = window.firebaseDB;
+    const emailPagoLimpio = valor("m-email-pago").toLowerCase();
+    const operacionLimpia = valor("m-operacion");
+    const datos = {
+      nombre: valor("m-nombre"),
+      raza: valor("m-raza"),
+      edad: valor("m-edad"),
+      color: valor("m-color"),
+      sexo: valor("m-sexo"),
+      tamano: valor("m-tamano"),
+      vacunas: valor("m-vacunas"),
+      castrado: valor("m-castrado"),
+      ig: valor("m-IG"),
+      telefono: valor("m-telefono"),
+      direccion: valor("m-direccion"),
+      foto: valor("m-foto"),
+      nota: valor("m-nota"),
+      emailPago: emailPagoLimpio,
+      operacion: operacionLimpia,
+      comprobante: valor("m-comprobante"),
+      duenoUid: usuarioActual.uid,
+      duenoEmail: usuarioActual.email,
+      estado: "pendiente",
+      suscripcion: "pendiente",
+      suscripcionDesde: "",
+      ultimoPago: "",
+      proximoPago: "",
+      creado: new Date().toISOString()
+    };
+
     // --- LIMITE 1 COLLAR = 1 MASCOTA ---
-    // 1. Cuantas mascotas ya tengo
     const qMis = query(collection(window.firebaseDB.db, "mascotas"), where("duenoUid", "==", usuarioActual.uid));
     const snapMis = await getDocs(qMis);
     const cantMascotas = snapMis.size;
-    // 2. Cuantos collares compre (pagos de $20.000)
     let cantCollares = 0;
     try{
       const qPagos = query(collection(window.firebaseDB.db, "reclamos"), where("uid", "==", usuarioActual.uid));
@@ -113,7 +123,6 @@ form.addEventListener("submit", async (e) => {
       snapPagos.forEach((d) => {
         if(Number(d.data().monto) === 20000) cantCollares++;
       });
-      // Tambien buscar por email de pago, por si pago con otro mail
       if(emailPagoLimpio){
         const qEmailPago = query(collection(window.firebaseDB.db, "reclamos"), where("email", "==", emailPagoLimpio));
         const snapEmailPago = await getDocs(qEmailPago);
@@ -124,12 +133,11 @@ form.addEventListener("submit", async (e) => {
     } catch(e){
       console.log("No se pudo contar collares:", e);
     }
-    // 3. Permitidas: si no compro todavia, 1 en pendiente. Si compro 1, 1. Si compro 2, 2.
     let permitidas = cantCollares;
     if(permitidas < 1) permitidas = 1;
     if(cantMascotas >= permitidas){
       alert("Ya tenés " + cantMascotas + " mascota(s) y " + cantCollares + " collar(es) comprado(s). Para agregar otra mascota tenés que comprar otro collar.");
-      window.location.href = "/productos/prod-01/";
+      window.location.href = "/productos/collar-nfc/";
       return;
     }
 
@@ -144,9 +152,7 @@ form.addEventListener("submit", async (e) => {
         const snapOp = await getDocs(qOp);
         if(!snapOp.empty){
           yaPago = true;
-          snapOp.forEach((d) => {
-            fechaPago = d.data().fecha || "";
-          });
+          snapOp.forEach((d) => { fechaPago = d.data().fecha || ""; });
         }
       }
       if(!yaPago && emailPagoLimpio){
@@ -154,9 +160,7 @@ form.addEventListener("submit", async (e) => {
         const snapEmail = await getDocs(qEmail);
         if(!snapEmail.empty){
           yaPago = true;
-          snapEmail.forEach((d) => {
-            fechaPago = d.data().fecha || "";
-          });
+          snapEmail.forEach((d) => { fechaPago = d.data().fecha || ""; });
         }
       }
     } catch(e){
@@ -167,15 +171,19 @@ form.addEventListener("submit", async (e) => {
       datos.estado = "activa";
       datos.suscripcion = "al dia";
       datos.ultimoPago = fechaPago;
-      const prox = new Date(Date.now() + 30*24*60*60*1000);
-      datos.proximoPago = prox.toISOString().slice(0,10);
+      // --- PREVENTA: si pago antes del 1/2/2027, la suscripcion arranca el 1/2/2027 ---
+      const inicioPreventa = new Date("2027-02-01T00:00:00");
+      if(new Date() < inicioPreventa){
+        datos.suscripcionDesde = "2027-02-01";
+        datos.proximoPago = "2027-03-01";
+      } else {
+        datos.suscripcionDesde = new Date().toISOString().slice(0,10);
+        const prox = new Date(Date.now() + 30*24*60*60*1000);
+        datos.proximoPago = prox.toISOString().slice(0,10);
+      }
     }
 
     await setDoc(doc(window.firebaseDB.db, "mascotas", idBonito), datos);
-
-    if(yaPago && window.sumarPuntos){
-      await window.sumarPuntos(usuarioActual.uid, 100, "Compra " + datos.nombre);
-    }
 
     if(yaPago){
       alert("Listo! Como ya habias pagado, tu mascota quedo activada al toque.");
@@ -185,5 +193,7 @@ form.addEventListener("submit", async (e) => {
     window.location.href = "/mascotas/pets/?id=" + idBonito;
   } catch(err){
     alert("Error: " + err.message);
+    boton.disabled = false;
+    boton.textContent = "Crear página de mi mascota";
   }
 });
