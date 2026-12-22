@@ -1,115 +1,4 @@
-<!DOCTYPE html>
-<html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>RIQSIN | Mi Perfil</title><link rel="stylesheet" href="/style.css"></head>
-<body>
-<main class="main-cuenta">
-
-  <h1>Mi Perfil</h1>
-  <p class="sub-cuenta" id="saludo">Cargando...</p>
-
-  <div id="aviso-activacion" style="display:none; background:#00ff88; color:#000; padding:12px; border-radius:12px; margin-bottom:12px; font-weight:bold"></div>
-
-  <!-- --- TU ID PARA EL SOCIO --- -->
-  <div class="card-perfil" style="background:#000; border:1px solid #ff6a00;">
-    <p style="margin:0; opacity:0.7;">Tu ID para canjear en locales</p>
-    <p style="font-size:28px; font-weight:bold; margin:4px 0 0 0; color:#00ff88;" id="codigo-perfil">Cargando...</p>
-    <p class="chico" style="margin:6px 0 0 0;">Mostrale este ID al socio en el local, o decile tu mail. Con eso te canjea los puntos.</p>
-  </div>
-
-  <div class="card-perfil">
-    <h2>Tus datos</h2>
-    <p><b>Nombre:</b> <span id="p-nombre">-</span></p>
-    <p><b>Mail:</b> <span id="p-mail">-</span></p>
-    <p><b>WhatsApp:</b> <span id="p-wa">-</span></p>
-    <button class="btn2" onclick="editarNombre()">Editar nombre</button>
-  </div>
-
-  <!-- --- MI DIRECCION PARA ENVIOS --- -->
-  <div class="card-perfil">
-    <h2>Mi dirección para envíos</h2>
-    <p class="chico">Esta es la dirección a donde te mandamos tus compras por Correo Argentino. Si no la ponés, no te podemos mandar nada.</p>
-    <label>Calle y número<input id="dir-calle" type="text" placeholder="Ej: Av. Espora 123" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
-    <label>Localidad<input id="dir-localidad" type="text" placeholder="Ej: Burzaco" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
-    <label>Código Postal<input id="dir-cp" type="text" placeholder="Ej: 1852" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
-    <label>Provincia<input id="dir-provincia" type="text" placeholder="Ej: Buenos Aires" value="Buenos Aires" style="width:100%; padding:10px; border-radius:10px; margin:6px 0"></label>
-    <button class="btn1" onclick="guardarDireccion()">Guardar mi dirección</button>
-    <p id="msg-direccion" class="chico" style="display:none; color:#00ff88">Guardada!</p>
-  </div>
-
-  <div class="card-perfil">
-    <h2>Mis mascotas</h2>
-    <div id="lista-mascotas">Cargando...</div>
-    <a class="btn1" href="/mascotas/">Agregar mascota</a>
-  </div>
-
-  <div class="card-perfil">
-    <h2>Mis compras y envíos</h2>
-    <div id="lista-compras">Cargando...</div>
-    <p class="chico">Si tu compra dice "En preparación", todavía no la despachamos. Cuando la despachemos te va a aparecer el código de seguimiento acá.</p>
-  </div>
-
-  <div class="card-perfil">
-    <h2>Mis puntos</h2>
-    <p><b><span id="p-puntos">0</span> puntos</b></p>
-    <p id="p-historial" class="chico">Todavía no tenés movimientos.</p>
-    <p class="chico">1000 puntos = 50% OFF en 1 mes. 2000 puntos = 1 mes gratis. 5000 puntos = Collar NFC gratis.</p>
-    <a class="btn1" href="/club/">Ir a Riqsin Club</a>
-  </div>
-
-  <div class="card-perfil">
-    <h2>Mis canjes</h2>
-    <div id="lista-canjes">Cargando...</div>
-    <p class="chico">Cuando canjeás, queda en pendiente hasta que lo aprobemos y te restemos los puntos.</p>
-  </div>
-
-  <button class="btn-salir" onclick="salir()">Cerrar sesión</button>
-
-</main>
-<script src="/sidebar.js"></script>
-<script src="/footer.js"></script>
-<script src="/carrito.js"></script>
-<script type="module">
-import { auth, db } from "/firebase.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { doc, getDoc, updateDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-onAuthStateChanged(auth, async (user) => {
-  if(!user){ window.location.href = "/cuenta/"; return; }
-
-  const snap = await getDoc(doc(db, "usuarios", user.uid));
-  const data = snap.data();
-  if(data){
-    document.getElementById("saludo").textContent = "Hola " + data.nombre + ", este es tu perfil.";
-    document.getElementById("p-nombre").textContent = data.nombre;
-    document.getElementById("p-mail").textContent = data.mail;
-    document.getElementById("p-wa").textContent = data.wa || "-";
-    if(data.codigo){
-      document.getElementById("codigo-perfil").textContent = data.codigo;
-    } else {
-      document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
-    }
-    if(data.direccion){
-      document.getElementById("dir-calle").value = data.direccion.calle || "";
-      document.getElementById("dir-localidad").value = data.direccion.localidad || "";
-      document.getElementById("dir-cp").value = data.direccion.cp || "";
-      document.getElementById("dir-provincia").value = data.direccion.provincia || "Buenos Aires";
-    }
-  } else {
-    document.getElementById("codigo-perfil").textContent = "Sin ID todavía";
-  }
-
-  try{
-    const qAviso = query(collection(db, "notificaciones"), where("uid", "==", user.uid), where("leido", "==", false));
-    const snapAviso = await getDocs(qAviso);
-    if(!snapAviso.empty){
-      const d = snapAviso.docs[0].data();
-      const el = document.getElementById("aviso-activacion");
-      el.style.display = "block";
-      el.textContent = d.mensaje;
-    }
-  } catch(e){}
-
-  // --- Mis mascotas, con boton de renovar suscripcion ---
+  // --- Mis mascotas, con toda la info de suscripcion ---
   try{
     const qM = query(collection(db, "mascotas"), where("duenoUid", "==", user.uid));
     const snapM = await getDocs(qM);
@@ -118,111 +7,42 @@ onAuthStateChanged(auth, async (user) => {
       listaM.innerHTML = "Todavía no tenés mascotas registradas.";
     } else {
       const hoy = new Date().toISOString().slice(0,10);
+      // --- Pasa 2027-02-01 a 1/2/2027 ---
+      const fechaLinda = (f) => {
+        if(!f) return "-";
+        const p = String(f).slice(0,10).split("-");
+        return p.length === 3 ? Number(p[2]) + "/" + Number(p[1]) + "/" + p[0] : f;
+      };
       listaM.innerHTML = snapM.docs.map(docM => {
         const m = docM.data();
         let fotoHtml = "";
         if(m.foto) fotoHtml = "<img src='" + m.foto + "' style='width:80px; height:80px; object-fit:cover; border-radius:12px; margin-bottom:8px'>";
-        // --- Boton renovar: vencida o faltan 7 dias o menos ---
-        let renovarHtml = "";
         let dias = null;
         if(m.proximoPago){
           dias = Math.round((new Date(m.proximoPago) - new Date(hoy)) / 86400000);
         }
-        if(m.estado === "vencida" || (dias !== null && dias <= 7)){
-          const aviso = m.estado === "vencida" || dias < 0
-            ? "⚠ Suscripción vencida, el perfil no se muestra"
-            : "⏰ Tu suscripción vence en " + dias + " día" + (dias === 1 ? "" : "s");
-          renovarHtml = "<p style='color:#ff6a00; font-weight:bold'>" + aviso + "</p>"
-            + "<button class='btn1' onclick=\"renovarSuscripcion('" + (m.nombre || "Mascota") + "')\">Renovar suscripción $5.000</button>";
+        const estadoTxt = m.estado === "activa" ? "✅ Activa" : (m.estado === "vencida" ? "⚠ Vencida" : "⏳ En revisión");
+        const susTxt = m.suscripcion === "al dia" ? "Al día" : (m.suscripcion === "vencida" ? "Vencida" : "Pendiente");
+        const desdeTxt = m.suscripcionDesde
+          ? (m.suscripcionDesde > hoy ? "Empieza el " + fechaLinda(m.suscripcionDesde) + " (preventa)" : "Desde el " + fechaLinda(m.suscripcionDesde))
+          : "-";
+        const diasTxt = dias === null ? "" : (dias < 0 ? " (venció hace " + Math.abs(dias) + " días)" : " (faltan " + dias + " días)");
+        let renovarHtml = "";
+        if(m.estado === "vencida" || (dias !== null && dias <= 7 && m.suscripcionDesde <= hoy)){
+          renovarHtml = "<button class='btn1' onclick=\"renovarSuscripcion('" + (m.nombre || "Mascota") + "')\">Renovar suscripción $5.000</button>";
         }
-        return "<div style='border:1px solid #333; padding:12px; border-radius:12px; margin-bottom:10px'>" + fotoHtml + "<p><b>" + (m.nombre || "Sin nombre") + "</b> - ID: " + docM.id + "<br>Raza: " + (m.raza || "-") + " - Edad: " + (m.edad || "-") + " - Color: " + (m.color || "-") + "<br>Estado: " + (m.estado || "pendiente") + " - Suscripción: " + (m.suscripcion || "") + "<br><small>Próximo pago: " + (m.proximoPago || "-") + "</small><br><a href='/mascotas/pets/?id=" + docM.id + "'>Ver / Editar perfil</a></p>" + renovarHtml + "</div>";
+        return "<div style='border:1px solid #333; padding:12px; border-radius:12px; margin-bottom:10px'>"
+          + fotoHtml
+          + "<p><b>" + (m.nombre || "Sin nombre") + "</b> - ID: " + docM.id + "<br>"
+          + "Raza: " + (m.raza || "-") + " - Edad: " + (m.edad || "-") + " - Color: " + (m.color || "-") + "<br>"
+          + "Estado: <b>" + estadoTxt + "</b><br>"
+          + "Suscripción: <b>" + susTxt + "</b> - " + desdeTxt + "<br>"
+          + "Último pago: " + fechaLinda(m.ultimoPago) + "<br>"
+          + "Próximo pago: <b>" + fechaLinda(m.proximoPago) + "</b>" + diasTxt + "<br>"
+          + "<a href='/mascotas/pets/?id=" + docM.id + "'>Ver / Editar perfil</a></p>"
+          + renovarHtml + "</div>";
       }).join("");
     }
   } catch(e){
     document.getElementById("lista-mascotas").textContent = "No se pudieron cargar las mascotas.";
   }
-
-  try{
-    const qC = query(collection(db, "reclamos"), where("uid", "==", user.uid));
-    const snapC = await getDocs(qC);
-    const listaC = document.getElementById("lista-compras");
-    if(snapC.empty){
-      listaC.innerHTML = "Todavía no tenés compras.";
-    } else {
-      listaC.innerHTML = snapC.docs.map(docC => {
-        const c = docC.data();
-        const envio = c.envio || "En preparación";
-        const codigo = c.codigoSeguimiento ? "<br>Código: " + c.codigoSeguimiento : "";
-        return "<p><b>" + (c.producto || "Compra") + "</b> - $" + (c.monto || 0) + " - " + (c.fecha || "") + "<br>Envío: " + envio + codigo + "</p>";
-      }).join("");
-    }
-  } catch(e){
-    document.getElementById("lista-compras").textContent = "No se pudieron cargar las compras.";
-  }
-
-  try{
-    const snapP = await getDoc(doc(db, "puntos", user.uid));
-    if(snapP.exists()){
-      const p = snapP.data();
-      document.getElementById("p-puntos").textContent = p.total || 0;
-      if(p.historial && p.historial.length > 0){
-        document.getElementById("p-historial").innerHTML = p.historial.slice(-5).reverse().map(h => "<br>" + (h.puntos >= 0 ? "+" : "") + h.puntos + " - " + h.motivo).join("");
-      }
-    }
-  } catch(e){}
-
-  try{
-    const qCanje = query(collection(db, "canjes"), where("uid", "==", user.uid));
-    const snapCanje = await getDocs(qCanje);
-    const listaCanje = document.getElementById("lista-canjes");
-    if(snapCanje.empty){
-      listaCanje.innerHTML = "Todavía no canjeaste nada.";
-    } else {
-      listaCanje.innerHTML = snapCanje.docs.map(docC => {
-        const c = docC.data();
-        return "<p><b>" + (c.beneficio || "") + "</b> - " + (c.puntos || 0) + " puntos - " + (c.estado || "pendiente") + " - " + (c.fecha || "") + "</p>";
-      }).join("");
-    }
-  } catch(e){
-    document.getElementById("lista-canjes").textContent = "No se pudieron cargar los canjes.";
-  }
-});
-
-// --- Renovar: manda la suscripcion al carrito y paga como compra ---
-window.renovarSuscripcion = (nombreMascota) => {
-  agregarAlCarrito("Suscripcion Riqsin - " + nombreMascota, 5000, "suscripcion");
-};
-
-window.editarNombre = async () => {
-  const nuevo = prompt("Nuevo nombre:");
-  if(!nuevo) return;
-  await updateDoc(doc(db, "usuarios", auth.currentUser.uid), { nombre: nuevo });
-  location.reload();
-};
-
-window.guardarDireccion = async () => {
-  const direccion = {
-    calle: document.getElementById("dir-calle").value.trim(),
-    localidad: document.getElementById("dir-localidad").value.trim(),
-    cp: document.getElementById("dir-cp").value.trim(),
-    provincia: document.getElementById("dir-provincia").value.trim()
-  };
-  if(!direccion.calle || !direccion.localidad || !direccion.cp){
-    alert("Completá calle, localidad y código postal");
-    return;
-  }
-  try{
-    await updateDoc(doc(db, "usuarios", auth.currentUser.uid), { direccion: direccion });
-    document.getElementById("msg-direccion").style.display = "block";
-  } catch(e){
-    alert("Error: " + e.message);
-  }
-};
-
-window.salir = async () => {
-  await signOut(auth);
-  window.location.href = "/cuenta/";
-};
-</script>
-</body>
-</html>
